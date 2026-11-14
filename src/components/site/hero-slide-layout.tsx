@@ -12,6 +12,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import "./hero-slide-layout.css";
 import "./hero-transition.css";
+import "./hero-mobile-route.css";
 
 export type HeroSlideImage =
   | string
@@ -128,6 +129,11 @@ export interface HeroSlideLayoutProps {
   /** Contrôle pause/lecture rendu à côté des indicateurs (même nœud partagé). */
   pauseControl?: ReactNode;
   reserveCarZone?: boolean;
+  /**
+   * Entrée du titre MOT PAR MOT dans un masque (slide 1 uniquement).
+   * Sans cette prop, le balisage du titre est celui d'avant, à l'octet.
+   */
+  wordIn?: boolean;
 }
 
 /** États de la chorégraphie (voir `hero-transition.css`). */
@@ -190,6 +196,65 @@ function splitAccentWord(raw: string): { prefix: string; accent: string } {
     prefix: sentence.slice(0, lastSpaceIndex + 1),
     accent: sentence.slice(lastSpaceIndex + 1),
   };
+}
+
+/**
+ * Découpe une phrase en mots animables, SANS jamais toucher aux caractères :
+ * la découpe se fait sur les espaces uniquement. Un découpage lettre par
+ * lettre casserait la liaison de l'écriture arabe (les lettres ne se
+ * joignent plus) — c'est pourquoi les phrases arabes ne sont pas découpées
+ * du tout et gardent leur balisage d'origine.
+ *
+ * Le rendu reste du TEXTE normal : les espaces sont conservés entre les
+ * mots (lecteur d'écran, copier-coller, moteur de recherche), seule leur
+ * enveloppe change.
+ */
+function splitIntoWords(text: string): string[] {
+  return text.split(/(\s+)/).filter((token) => token.length > 0);
+}
+
+/** Vrai si la chaîne contient des lettres latines (donc découpable). */
+function isLatinText(text: string): boolean {
+  return /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(text);
+}
+
+/**
+ * Rendu d'une phrase en mots animables (voir `splitIntoWords`).
+ * `enabled` à `false` renvoie la phrase telle quelle : aucun changement de
+ * balisage pour les slides 2 et 3, ni pour aucun rendu non visé.
+ */
+function renderWords(
+  text: string,
+  enabled: boolean,
+  startIndex = 0,
+  accent = false,
+): ReactNode {
+  if (!enabled) {
+    return accent ? <em className="hero-slide__accent">{text}</em> : text;
+  }
+  const tokens = splitIntoWords(text);
+  return tokens.map((token, tokenIndex) => {
+    if (/^\s+$/.test(token)) {
+      // L'espace reste un nœud texte réel : la copie et la lecture sont intactes.
+      return (
+        <span key={`gap-${tokenIndex}`} className="hero-slide__word-gap">
+          {token}
+        </span>
+      );
+    }
+    const wordIndex = startIndex + tokenIndex;
+    return (
+      <span
+        key={`word-${tokenIndex}`}
+        className="hero-slide__word"
+        style={{ "--hero-word-index": String(wordIndex) } as CSSProperties}
+      >
+        <span className={accent ? "hero-slide__accent" : undefined}>
+          {token}
+        </span>
+      </span>
+    );
+  });
 }
 
 /**
@@ -278,6 +343,7 @@ export function HeroSlideLayout({
   indicators,
   pauseControl,
   reserveCarZone = false,
+  wordIn = false,
 }: HeroSlideLayoutProps) {
   // Un seul <h1> actif dans le Hero, fusionnant les deux phrases à taille identique.
   // La slide qui sort garde son <h1> le temps du fondu enchaîné : le permuter
@@ -340,6 +406,22 @@ export function HeroSlideLayout({
       : null;
 
   const isHashPrimary = primaryCta.href.startsWith("#");
+
+  /**
+   * Entrée mot par mot : réservée à la slide 1 (`wordIn`) ET aux titres
+   * latins. En arabe, `isLatinText` est faux : le balisage reste exactement
+   * celui d'avant, donc la liaison des lettres est préservée.
+   */
+  const wordsEnabled = Boolean(wordIn) && isLatinText(titleLine1);
+
+  /**
+   * Nombre de mots de la première phrase : sert à numéroter les délais de la
+   * seconde (la cascade continue, elle ne repart pas à zéro). Compté sur les
+   * jetons non blancs — les espaces ne sont pas des mots.
+   */
+  const phase1WordCount = wordsEnabled
+    ? splitIntoWords(editorialLine1).filter((token) => !/^\s+$/.test(token)).length
+    : 0;
 
   const renderSlidePhoto = () => {
     const fetchPriority = priority ? "high" : undefined;
@@ -478,18 +560,41 @@ export function HeroSlideLayout({
             dir="auto"
             style={titleVars}
             className="hero-slider__title hero-slide__title"
+            data-word-in={wordsEnabled ? "true" : undefined}
           >
             <span className="hero-slide__phrase hero-slide__phrase--1">
               <span className="hero-slide__phrase-inner">
-                {editorialLine1}
+                {wordsEnabled
+                  ? renderWords(editorialLine1, true)
+                  : editorialLine1}
               </span>
             </span>{" "}
             <span className="hero-slide__phrase hero-slide__phrase--2">
               <span className="hero-slide__phrase-inner">
-                {editorialLine2.prefix}
-                <em className="hero-slide__accent">
-                  {editorialLine2.accent}
-                </em>
+                {wordsEnabled ? (
+                  <>
+                    {renderWords(editorialLine2.prefix, true, phase1WordCount)}
+                    {/* Le mot accentué entre lui aussi dans son masque : il
+                        fait partie de la phrase, il ne « flashe » pas après. */}
+                    <span
+                      className="hero-slide__word"
+                      style={
+                        { "--hero-word-index": String(phase1WordCount + 1) } as CSSProperties
+                      }
+                    >
+                      <em className="hero-slide__accent">
+                        {editorialLine2.accent}
+                      </em>
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    {editorialLine2.prefix}
+                    <em className="hero-slide__accent">
+                      {editorialLine2.accent}
+                    </em>
+                  </>
+                )}
               </span>
             </span>
           </HeadingTag>

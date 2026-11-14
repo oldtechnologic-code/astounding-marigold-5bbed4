@@ -613,6 +613,7 @@ export function HeroSlider() {
         active={firstSlide}
         mounted={mounted.includes(0)}
         priority
+        wordIn
         headingAs="h1"
         state={stateOf(0)}
         image={{

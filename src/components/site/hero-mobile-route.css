@@ -1,0 +1,270 @@
+/* ============================================================
+   HERO — SLIDE 1 SEULEMENT : LA ROUTE QUI AVANCE
+   ------------------------------------------------------------
+   Périmètre STRICT : `(max-width: 1023px)` ET
+   `[data-slide-id="suv-rouge"]` (la slide 1). Les slides 2 et 3
+   et le desktop ne reçoivent AUCUNE de ces règles : leur rendu
+   reste identique au pixel.
+
+   Quatre intentions, dégradées proprement :
+   1. la route avance — zoom lent 1 → 1.08 sur la durée de la
+      slide, ancré sur le point de fuite (≈ 50 % 48 % ; la vraie
+      fuite de la photo est à 52 % 45 %) ;
+   2. au défilement la photo continue jusqu'à 1.12 et le contenu
+      monte de 24 px en s'effaçant (`animation-timeline: scroll()`) ;
+   3. lisibilité — double scrim haut/bas + grain 3 % qui supprime
+      le banding du ciel ;
+   4. le titre entre MOT PAR MOT dans un masque, en CSS pur, avec
+      un état par défaut VISIBLE (keyframes en `from` + `backwards`).
+
+   Deux calques, jamais la même propriété :
+   · `.hero-slide__kb`   → le zoom temporel (animation) ;
+   · `.hero-slide__upper`→ le parallaxe de défilement (scroll-driven).
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  /* ------------------------------------------------------------------
+     1 · LA ROUTE QUI AVANCE — zoom ancré sur le point de fuite
+     ------------------------------------------------------------------
+     `transform-origin` au point de fuite de la photo : le zoom ne
+     recadre pas le sujet, il l'éloigne — c'est exactement la
+     sensation d'avancer. Durée = celle de la slide (6,5 s), linéaire,
+     et l'animation se remet à zéro à chaque passage en `active`
+     (l'attribut `data-state` rejoue l'animation).
+     ------------------------------------------------------------------ */
+  .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__kb {
+    transform-origin: 52% 45%;
+    animation: hero-road-advance 6500ms linear both;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+
+  /* La slide affichée avance ; les autres sont figées (aucune peinture
+     inutile quand elles sont invisibles). */
+  .hero-slider
+    .hero-slide[data-slide-id="suv-rouge"][data-state="active"]
+    .hero-slide__kb {
+    animation-play-state: running;
+  }
+
+  /* Diaporama en pause (survol, focus, contrôle, onglet caché) : la route
+     s'arrête aussi. Un seul attribut, porté par la section. */
+  .hero-slider[data-paused="true"]
+    .hero-slide[data-slide-id="suv-rouge"]
+    .hero-slide__kb {
+    animation-play-state: paused;
+  }
+
+  /* ------------------------------------------------------------------
+     2 · AU DÉFILEMENT — jusqu'à 1.12, contenu qui monte et s'efface
+     ------------------------------------------------------------------
+     `animation-timeline: scroll()` ne s'active QUE si le navigateur
+     l'annonce (`@supports`) : ailleurs, le hero reste exactement tel
+     qu'aujourd'hui (rendu statique).
+     ------------------------------------------------------------------ */
+  @supports (animation-composition: accumulate) {
+    /* DEUX animations sur le même nœud, deux propriétés distinctes :
+       — `hero-road-advance` reste le zoom TEMPOREL de la slide (1 → 1.08) ;
+       — `hero-road-scroll` ajoute le zoom de DÉFILEMENT, composé par
+         `animation-composition: accumulate` (les échelles s'additionnent :
+         1.08 + 0.04 en fin de course, on ne dépasse jamais 1.12).
+       Dans un navigateur sans composition, seule la première s'applique :
+       on retombe sur le zoom temporel, jamais sur un rendu cassé. */
+    .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__kb {
+      animation:
+        hero-road-advance 6500ms linear both,
+        hero-road-scroll linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0 80svh;
+      animation-composition: replace, accumulate;
+    }
+
+  }
+
+  /* Le contenu accompagne le défilement : 24 px de montée, fondu au-delà.
+     Testé séparément — `animation-timeline` peut manquer là où
+     `animation-composition` existe, et inversement. */
+  @supports (animation-timeline: scroll()) {
+    .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__upper,
+    .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__lower {
+      animation: hero-content-scroll-out linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 80svh;
+      will-change: transform, opacity;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Mouvement réduit : ni zoom, ni parallaxe, ni entrées.
+   ------------------------------------------------------------------ */
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__kb {
+    animation: none;
+    will-change: auto;
+  }
+
+  .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__upper,
+  .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__lower {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@keyframes hero-road-advance {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* Le surplus de défilement (0 → 4 %) s'AJOUTE au zoom temporel via
+   `animation-composition: accumulate` : 1.08 + 0.04 = 1.12 en fin de course. */
+@keyframes hero-road-scroll {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(0.04);
+  }
+}
+
+/* Le contenu accompagne le défilement : 24 px de montée, fondu au-delà. */
+@keyframes hero-content-scroll-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0);
+  }
+}
+
+/* ============================================================
+   LISIBILITÉ — DOUBLE SCRIM + GRAIN (slide 1, mobile)
+   ------------------------------------------------------------
+   Mesures faites sur la photo réelle : la zone de titre (barre de
+   ciel au-dessus de la crête) monte à rgb(116,146,167), L = 0.271 ;
+   pour tenir 4,5:1 avec du blanc il faut au moins 32 % de noir à cet
+   endroit. Le voile haut est donc RENFORCÉ là où le titre vit, et le
+   bas reste franchement sombre sous les boutons (L = 0.010, déjà
+   conforme). Rien d'autre ne change : même teinte, même géométrie.
+   ============================================================ */
+@media (max-width: 1023px) {
+  .hero-slider[data-active-slide="suv-rouge"] > .hero-slider__veil {
+    background:
+      radial-gradient(
+        ellipse 92% 74% at 50% 54%,
+        transparent 52%,
+        hsl(var(--hero-bg) / 0.42) 100%
+      ),
+      linear-gradient(
+        180deg,
+        hsl(var(--hero-bg) / 0.96) 0%,
+        hsl(var(--hero-bg) / 0.82) 14%,
+        hsl(var(--hero-bg) / 0.52) 26%,
+        hsl(var(--hero-bg) / 0.34) 36%,
+        hsl(var(--hero-bg) / 0.16) 46%,
+        hsl(var(--hero-bg) / 0.2) 62%,
+        hsl(var(--hero-bg) / 0.8) 82%,
+        hsl(var(--hero-bg) / 0.95) 92%,
+        hsl(var(--hero-bg)) 100%
+      );
+  }
+
+  /* Grain statique 3 % : un bruit fractal monochrome en data-URI, AUCUNE
+     requête, AUCUNE animation. Il casse le banding du ciel dégradé (le
+     symptôme le plus visible d'une photo sombre étirée sur 720 px). */
+  .hero-slider[data-active-slide="suv-rouge"]
+    .hero-slide[data-slide-id="suv-rouge"]
+    .hero-slide__tone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+  }
+}
+
+/* ============================================================
+   TITRE — ENTRÉE MOT PAR MOT DANS UN MASQUE (CSS pur)
+   ------------------------------------------------------------
+   · Les mots sont découpés AU RENDU SERVEUR, jamais caractère par
+     caractère : un découpage par lettre casse la liaison arabe
+     (les lettres ne se joignent plus). Le découpage se fait donc
+     sur les espaces, et seulement pour le latin.
+   · État par défaut VISIBLE : les keyframes ne déclarent qu'un
+     `from`, avec `animation-fill-mode: backwards`. Sans animation
+     (navigateur ancien, `prefers-reduced-motion`, moteur coupé),
+     le titre est simplement là — jamais invisible.
+   ============================================================ */
+@media (max-width: 1023px) {
+  .hero-slider
+    .hero-slide[data-slide-id="suv-rouge"]
+    .hero-slide__title[data-word-in="true"] {
+    /* Interlignage serré + équilibrage des lignes : la consigne, sur le
+       seul titre de la slide 1. */
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  /* Le masque : débordement coupé, un mot par ligne de boîte. */
+  .hero-slide__word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    /* Le jambage des bas-de-casse (g, p, y) et les accents ne doivent pas
+       être rognés par le masque. */
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+  }
+
+  .hero-slide__word > span,
+  .hero-slide__word > em {
+    display: inline-block;
+    animation: hero-word-in 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--hero-word-index, 0) * 55ms);
+    will-change: transform, opacity;
+  }
+
+  /* L'espace entre deux mots reste un vrai espace du document (le
+     lecteur d'écran et le copier-coller ne voient aucun changement). */
+  .hero-slide__word-gap {
+    display: inline;
+    white-space: pre;
+  }
+
+  /* Le rouge de la marque ne s'interlettre pas en arabe. */
+  [dir="ltr"] .hero-slide__word > span,
+  [dir="ltr"] .hero-slide__word > em {
+    letter-spacing: -0.012em;
+  }
+
+  [dir="rtl"] .hero-slide__word > span,
+  [dir="rtl"] .hero-slide__word > em {
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .hero-slide__word > span,
+  .hero-slide__word > em {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+@keyframes hero-word-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+}
