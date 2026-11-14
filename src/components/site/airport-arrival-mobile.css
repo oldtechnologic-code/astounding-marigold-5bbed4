@@ -89,6 +89,107 @@
       );
   }
 
+  /* Parallax du glissement : porté par la carte, jamais par la mise en page.
+     `translate3d` seul, donc zéro reflow pendant le geste. */
+  .airport-card[data-swiping="true"] .airport-card__zoom {
+    transform: translate3d(var(--airport-swipe-dx, 0), 0, 0);
+  }
+
+  /* --- LE TEXTE ---------------------------------------------------------- */
+
+  /* Une seule cellule, quatre contenus : la hauteur est celle du texte le plus
+     long et ne bouge donc plus jamais. `130 %` de marge au-dessus pour que le
+     plus long respire sans rogner. */
+  .airport-card__stack {
+    display: grid;
+    grid-template-areas: "step";
+    min-block-size: calc(var(--airport-stack-lines, 4) * 1.3em);
+  }
+
+  .airport-card__stack > .airport-card__step {
+    grid-area: step;
+  }
+
+  /* Sortie 0–220 ms vers le haut, entrée dès 280 ms (600 ms à l'arrivée). */
+  .airport-card__step {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+    transition:
+      opacity 220ms ease-in,
+      transform 220ms ease-in;
+    will-change: opacity, transform;
+  }
+
+  .airport-card__step[data-state="active"] {
+    opacity: 1;
+    /* 600 ms, courbe d'arrivée : le texte se pose, il ne claque pas. */
+    transition:
+      opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) 280ms,
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 280ms;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Le numéro roule dans un masque : le cadre coupe, le chiffre glisse. */
+  .airport-card__num-mask {
+    display: block;
+    block-size: 1em;
+    inline-size: 1.9ch;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    font-size: 2rem;
+    line-height: 0.95;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-text-on-dark);
+    align-self: baseline;
+  }
+
+  .airport-card__num {
+    display: block;
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 240ms;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .airport-card__step[data-state="idle"] .airport-card__num {
+    transform: translate3d(0, 110%, 0);
+    transition-duration: 200ms;
+    transition-delay: 0ms;
+  }
+
+  /* Titre : remonte de 14 px pendant que son opacité arrive. */
+  .airport-card__title {
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .airport-card__step[data-state="idle"] .airport-card__title {
+    opacity: 0;
+    transform: translate3d(0, 0.875rem, 0);
+  }
+
+  /* La description suit de 80 ms : deux plans, pas un bloc qui bascule. */
+  .airport-card__step[data-state="active"] .airport-card__desc {
+    transition:
+      opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) 360ms,
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 360ms;
+  }
+
+  .airport-card__step[data-state="idle"] .airport-card__desc {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+    transition:
+      opacity 200ms ease-in,
+      transform 200ms ease-in;
+  }
+
+  /* Le texte se coupe proprement : pas de veuve de trois lettres. */
+  .airport-card__title,
+  .airport-card__desc {
+    text-wrap: balance;
+  }
+
   /* L'appui maintenu ne doit jamais tomber sur l'image : le geste appartient
      à la carte (pause / reprise, swipe), pas au navigateur. */
   .airport-card__slide,
@@ -118,5 +219,32 @@
     animation: none;
     transform: none;
     will-change: auto;
+  }
+
+  /* Aucun déplacement : les quatre textes se contentent d'apparaître. */
+  .airport-card__step,
+  .airport-card__step[data-state="active"],
+  .airport-card__title,
+  .airport-card__num,
+  .airport-card__step[data-state="idle"] .airport-card__title,
+  .airport-card__step[data-state="idle"] .airport-card__desc,
+  .airport-card__step[data-state="active"] .airport-card__desc {
+    transform: none;
+    will-change: auto;
+  }
+
+  .airport-card__step,
+  .airport-card__step[data-state="active"] {
+    transition: opacity 200ms linear;
+  }
+
+  .airport-card__title,
+  .airport-card__desc,
+  .airport-card__step[data-state="active"] .airport-card__desc {
+    transition: opacity 200ms linear;
+  }
+
+  .airport-card[data-swiping="true"] .airport-card__zoom {
+    transform: none;
   }
 }

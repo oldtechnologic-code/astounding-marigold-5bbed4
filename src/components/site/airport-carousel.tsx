@@ -17,7 +17,16 @@ import {
 export const FIRST_STEP_DURATION_MS = 3000;
 export const NEXT_STEP_DURATION_MS = 4500;
 export const SLIDE_CROSSFADE_MS = 700;
+/** Distance à franchir pour changer d'étape (après verrou de direction). */
 const SWIPE_THRESHOLD_PX = 36;
+/** Verrou de direction : en dessous, on ne sait pas encore si c'est un swipe. */
+const SWIPE_LOCK_PX = 8;
+/** Ratio de parallax : la photo suit le doigt à un quart du déplacement. */
+const SWIPE_PARALLAX = 0.25;
+/** Bornes du parallax, pour que rien ne « sorte » de la carte. */
+const SWIPE_PARALLAX_MAX_PX = 18;
+/** Durée d'appui avant de considérer que l'usager veut mettre en pause. */
+const PRESS_HOLD_MS = 220;
 
 export type AirportKey = "rba" | "cmn";
 
@@ -91,6 +100,8 @@ export function AirportCarousel({
     pointerId: number;
     x: number;
     y: number;
+    lockedAxis: "x" | "y" | null;
+    dx: number;
   } | null>(null);
 
   const [mode, setMode] = useState<"tour" | "locked">("tour");
@@ -104,15 +115,28 @@ export function AirportCarousel({
   );
   const [userInitiated, setUserInitiated] = useState(false);
   const [nudging, setNudging] = useState(false);
+  const [swipeDx, setSwipeDx] = useState(0);
 
-  // Même logique d'autoplay et de pause que ShowroomWheel.
-  const [paused, setPaused] = useState(false);
+  /**
+   * ÉTAT UNIQUE de la pause. Le carrousel ne connaît plus cinq booléens
+   * dispersés : il tient le CONTRÔLE (`paused`, le bouton) et le CONTEXTE
+   * (survol, appui, focus clavier, visibilité onglet), et n'en dérive qu'une
+   * valeur : `isPaused`. Toute raison de pause est donc nommable à l'écran
+   * comme dans les tests.
+   */
+  const [paused, setPaused] = useState(false); // action explicite de l'usager
   const [hovered, setHovered] = useState(false);
   const [touching, setTouching] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
+  /**
+   * Délai de lecture d'un appui maintenu. En dessous, c'est une tape : on
+   * n'affiche jamais un état « pause » pour un geste de 80 ms.
+   */
+  const [heldDown, setHeldDown] = useState(false);
+  const holdTimerRef = useRef<number | null>(null);
 
   const currentSlideId = slideId(activeAirport, activeStep);
 
@@ -203,14 +227,27 @@ export function AirportCarousel({
   }, [activeAirport, activeStep, airports, images, mode, totalSteps]);
 
   const canAutoplay = !reducedMotion && totalSteps > 1;
-  const autoplay =
-    canAutoplay &&
-    !paused &&
-    !hovered &&
-    !touching &&
-    !keyboardFocus &&
-    visible &&
-    pageVisible;
+
+  /**
+   * Les raisons de pause, nommées. L'ordre va de la plus « humaine » à la plus
+   * technique ; `hover` ne vaut que pour une souris (voir `handlePointerDown`).
+   */
+  const pauseReasons = [
+    paused && "control",
+    hovered && "hover",
+    (touching || heldDown) && "press",
+    keyboardFocus && "focus",
+    !visible && "offscreen",
+    !pageVisible && "hidden-tab",
+  ].filter(Boolean) as string[];
+
+  /**
+   * `isPaused` est la SEULE vérité, lue par le DOM (`data-paused`) et par les
+   * effets. Un seul attribut pilote donc `animation-play-state` du segment
+   * actif ET du Ken Burns : les deux ne peuvent plus se désynchroniser.
+   */
+  const isPaused = pauseReasons.length > 0;
+  const autoplay = canAutoplay && !isPaused;
 
   const transitionTo = useCallback(
     (nextAirport: AirportKey, nextStep: number, byUser: boolean) => {
@@ -278,11 +315,23 @@ export function AirportCarousel({
 
   const handlePointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (e.pointerType !== "mouse") {
-      setTouching(true);
-    }
+    if (e.pointerType === "mouse") setHovered(true);
+    else setTouching(true);
+
     const target = e.target as HTMLElement | null;
-    if (target?.closest("button")) {
+    const onControl = Boolean(target?.closest("button, a"));
+
+    // Le doigt posé sur la PHOTO met en pause, sans changer d'étape : c'est le
+    // geste naturel pour « laisser respirer » une image. Sur un bouton, on ne
+    // fait rien — l'appui doit rester un tap.
+    if (!onControl) {
+      holdTimerRef.current = window.setTimeout(() => {
+        holdTimerRef.current = null;
+        setHeldDown(true);
+      }, PRESS_HOLD_MS);
+    }
+
+    if (onControl) {
       swipeStartRef.current = null;
       return;
     }
@@ -290,23 +339,66 @@ export function AirportCarousel({
       pointerId: e.pointerId,
       x: e.clientX,
       y: e.clientY,
+      lockedAxis: null,
+      dx: 0,
     };
   }, []);
+
+  const handlePointerMove = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      const start = swipeStartRef.current;
+      if (!start || start.pointerId !== e.pointerId) return;
+
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+
+      // VERROU DE DIRECTION à 8 px : on ne décide qu'une fois, et on ne
+      // revient jamais dessus. Un geste vertical rend la main au navigateur
+      // (défilement), un geste horizontal reste au carrousel.
+      if (!start.lockedAxis) {
+        if (Math.abs(dx) < SWIPE_LOCK_PX && Math.abs(dy) < SWIPE_LOCK_PX) return;
+        start.lockedAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        if (start.lockedAxis === "y") {
+          swipeStartRef.current = null;
+          setSwipeDx(0);
+          return;
+        }
+        // Un vrai glissement annule la pause d'appui : on ne fait pas les deux.
+        setHeldDown(false);
+        if (holdTimerRef.current !== null) {
+          window.clearTimeout(holdTimerRef.current);
+          holdTimerRef.current = null;
+        }
+      }
+
+      // PARALLAX : la photo suit le doigt à 0,25 × le déplacement. Assez pour
+      // que le geste « prenne » sous le pouce, trop peu pour distraire.
+      const damped = Math.max(-SWIPE_PARALLAX_MAX_PX, Math.min(SWIPE_PARALLAX_MAX_PX, dx * SWIPE_PARALLAX));
+      setSwipeDx(damped);
+    },
+    [],
+  );
 
   const handlePointerEnd = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
       setTouching(false);
+      setHeldDown(false);
+      if (holdTimerRef.current !== null) {
+        window.clearTimeout(holdTimerRef.current);
+        holdTimerRef.current = null;
+      }
+      setSwipeDx(0);
+
       const start = swipeStartRef.current;
       swipeStartRef.current = null;
       if (!start || start.pointerId !== e.pointerId || totalSteps <= 1) return;
       const dx = e.clientX - start.x;
       const dy = e.clientY - start.y;
-      if (
-        Math.abs(dx) < SWIPE_THRESHOLD_PX ||
-        Math.abs(dx) <= Math.abs(dy) * 1.2
-      ) {
-        return;
-      }
+      if (start.lockedAxis !== "x") return;
+      if (Math.abs(dx) < SWIPE_THRESHOLD_PX) return;
+
+      // Sens du geste : côté droit d'un côté, côté gauche de l'autre — donc
+      // inversé en RTL, où l'écriture elle-même va de droite à gauche.
       const swipedForward = isRtl ? dx > 0 : dx < 0;
       const nextStep = swipedForward
         ? (activeStep + 1) % totalSteps
@@ -322,6 +414,12 @@ export function AirportCarousel({
 
   const handlePointerCancel = useCallback(() => {
     setTouching(false);
+    setHeldDown(false);
+    setSwipeDx(0);
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
     swipeStartRef.current = null;
   }, []);
 
@@ -342,9 +440,18 @@ export function AirportCarousel({
       <div
         ref={cardRef}
         className="airport-card relative mx-auto flex aspect-[4/5] w-full max-w-[28rem] flex-col justify-between overflow-hidden rounded-[1.375rem] bg-[hsl(var(--ink-photo))] select-none touch-pan-y md:rounded-[1.75rem]"
-        data-paused={autoplay ? "false" : "true"}
+        data-paused={isPaused ? "true" : "false"}
         data-nudge={nudging ? "true" : undefined}
-        style={timingStyle}
+        data-press={heldDown ? "true" : undefined}
+        data-swiping={swipeDx === 0 ? undefined : "true"}
+        style={
+          swipeDx === 0
+            ? timingStyle
+            : ({
+                ...timingStyle,
+                "--airport-swipe-dx": `${swipeDx}px`,
+              } as CSSProperties)
+        }
         onAnimationEnd={(e) => {
           if (e.target === e.currentTarget && nudging) {
             setNudging(false);
@@ -353,8 +460,10 @@ export function AirportCarousel({
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerCancel}
+        onPointerLeave={handlePointerCancel}
         onFocusCapture={(e) => {
           if ((e.target as HTMLElement).matches?.(":focus-visible")) {
             setKeyboardFocus(true);
@@ -363,6 +472,32 @@ export function AirportCarousel({
         onBlurCapture={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
             setKeyboardFocus(false);
+          }
+        }}
+        onKeyDown={(e) => {
+          // Flèches = étape précédente / suivante (sens logique, donc inversé
+          // en RTL). Espace = pause, comme partout ailleurs sur le Web.
+          const target = e.target as HTMLElement;
+          const onControl = Boolean(target.closest("button, a, input"));
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            if (onControl) return;
+            e.preventDefault();
+            const forward =
+              (e.key === "ArrowRight" && !isRtl) || (e.key === "ArrowLeft" && isRtl);
+            const nextStep = forward
+              ? (activeStep + 1) % totalSteps
+              : (activeStep - 1 + totalSteps) % totalSteps;
+            const nextAirport =
+              mode === "tour"
+                ? airportForTourStep(nextStep, airports)
+                : activeAirport;
+            transitionTo(nextAirport, nextStep, true);
+            return;
+          }
+          if ((e.key === " " || e.key === "Spacebar") && !onControl) {
+            if (!canAutoplay) return;
+            e.preventDefault();
+            setPaused((p) => !p);
           }
         }}
       >
@@ -490,28 +625,51 @@ export function AirportCarousel({
 
         {/* Bloc texte remonté + barres de progression + compteur condensé + bouton pause */}
         <div className="relative z-[4] mt-auto ps-5 pe-5 pt-8 pb-5 text-start sm:ps-6 sm:pe-6 sm:pb-6">
-          <div
-            className="airport-card__step flex flex-col gap-1.5"
-            data-anim={stepAnimParity}
-          >
-            <div className="flex items-baseline gap-2.5">
-              <span
-                aria-hidden="true"
-                className="shrink-0 font-[family-name:var(--font-heading)] text-[2rem] leading-[0.95] font-semibold tabular-nums text-brand-text-on-dark"
-              >
-                {formattedStepNum}
-              </span>
-              <h3
-                aria-live={userInitiated ? "polite" : "off"}
-                className="m-0 font-[family-name:var(--font-sans)] text-[clamp(1.125rem,4.6vw,1.3125rem)] leading-[1.22] font-semibold tracking-normal normal-case text-[hsl(var(--neutral-100))] rtl:font-[family-name:var(--font-arabic)]"
-              >
-                {currentStep.title}
-              </h3>
-            </div>
-            <p className="airport-card__desc m-0 max-w-[36ch] font-[family-name:var(--font-sans)] text-[0.9375rem] leading-[1.42] text-[hsl(var(--neutral-100)/0.88)] rtl:font-[family-name:var(--font-arabic)]">
-              {currentStep.description}
-            </p>
+          {/*
+            Les QUATRE contenus sont rendus, empilés dans la même cellule
+            (`grid-area: 1/1`) : la hauteur du bloc est donc celle du texte le
+            plus long, et elle ne bouge plus d'une étape à l'autre. Les inactifs
+            sont `inert` (donc hors de l'arbre d'accessibilité et hors du focus)
+            en plus d'être transparents.
+          */}
+          <div className="airport-card__stack">
+            {steps.map((step, index) => {
+              const isCurrent = index === activeStep;
+              return (
+                <div
+                  key={index}
+                  className="airport-card__step flex flex-col gap-1.5"
+                  data-state={isCurrent ? "active" : "idle"}
+                  data-anim={isCurrent ? stepAnimParity : undefined}
+                  inert={!isCurrent}
+                  aria-hidden={!isCurrent}
+                >
+                  <div className="flex items-baseline gap-2.5">
+                    {/* Numéro roulant dans un masque : il glisse, il ne « saute » pas. */}
+                    <span aria-hidden="true" className="airport-card__num-mask">
+                      <span className="airport-card__num">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </span>
+                    <h3 className="airport-card__title m-0 font-[family-name:var(--font-sans)] text-[clamp(1.125rem,4.6vw,1.3125rem)] leading-[1.22] font-semibold tracking-normal normal-case text-[hsl(var(--neutral-100))] rtl:font-[family-name:var(--font-arabic)]">
+                      {step.title}
+                    </h3>
+                  </div>
+                  <p className="airport-card__desc m-0 max-w-[36ch] font-[family-name:var(--font-sans)] text-[0.9375rem] leading-[1.42] text-[hsl(var(--neutral-100)/0.88)] rtl:font-[family-name:var(--font-arabic)]">
+                    {step.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
+
+          {/* `aria-live` reste dans le DOM même quand le texte est masqué : une
+              région annoncée doit exister avant son changement. `off` pendant
+              l'autoplay (on ne parle pas par-dessus l'usager), `polite` dès
+              qu'il agit lui-même. */}
+          <p className="sr-only" aria-live={userInitiated ? "polite" : "off"} aria-atomic="true">
+            {`${formattedCounter} — ${currentStep.title}. ${currentStep.description}`}
+          </p>
 
           <div className="mt-2.5 flex items-center gap-2.5">
             <div
