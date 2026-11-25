@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 import { Fuel, Settings2, Users, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatMAD } from "@/lib/format";
+import { formatMAD, formatPlural } from "@/lib/format";
 import { useI18n } from "@/components/site/i18n-provider";
 import { specLabels, vehicleAlt } from "@/lib/vehicle-labels";
 import type { PublicVehicle } from "@/lib/types";
@@ -406,7 +406,7 @@ function UnifiedVehicleCard({
               </p>
               {pricing?.total != null && pricing?.days && (
                 <p className="vcard__total tnum mt-2">
-                  {pricing.days > 1 ? t.fleetCardPerDay : t.home.fleetCardPerDay} · {t.cardTotalTTC.replace("{amount}", formatMAD(pricing.total, locale))}
+                  {formatPlural(pricing.days, locale, t.booking.durationDays)} · {t.booking.cardTotalTTC.replace("{amount}", formatMAD(pricing.total, locale))}
                 </p>
               )}
             </div>
