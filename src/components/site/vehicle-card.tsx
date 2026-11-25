@@ -314,13 +314,14 @@ function UnifiedVehicleCard({
         aria-label={`${vehicleName} — ${statusLabel}`}
       />
       {/* Photo — 7:5, object-cover, cadrage centré inchangé pour TOUTE la flotte. */}
-      <div className="card-vehicle__media relative aspect-[4/3] w-full overflow-hidden">
+      <div className="card-vehicle__media relative aspect-[7/5] w-full overflow-hidden">
         <VehicleImage
           vehicle={vehicle}
           className="h-full w-full"
           sizes="(max-width: 640px) 86vw, (max-width: 1024px) 46vw, 33vw"
           priority={priority}
           imgClassName="will-change-transform"
+
         />
         {/* Balayage de lumière : une seule passe au survol. */}
         <span className="card-vehicle__sheen z-[1]" aria-hidden="true" />
@@ -403,6 +404,11 @@ function UnifiedVehicleCard({
                 <span className="vcard__price tnum">{formatMAD(dailyPrice, locale)}</span>
                 <span className="vcard__per">{t.home.fleetCardPerDay}</span>
               </p>
+              {pricing?.total != null && pricing?.days && (
+                <p className="vcard__total tnum mt-2">
+                  {pricing.days > 1 ? t.fleetCardPerDay : t.home.fleetCardPerDay} · {t.cardTotalTTC.replace("{amount}", formatMAD(pricing.total, locale))}
+                </p>
+              )}
             </div>
             <span
               className={cn(
@@ -418,12 +424,6 @@ function UnifiedVehicleCard({
               />
             </span>
           </div>
-          {/* Total pour les résultats de recherche (dates connues). */}
-          {pricing?.total != null && pricing?.days && (
-            <p className="vcard__total tnum mt-2">
-              {pricing.days} {pricing.days > 1 ? "jours" : "jour"} · Total {formatMAD(pricing.total, locale)} TTC
-            </p>
-          )}
         </div>
       </div>
     </Card>
