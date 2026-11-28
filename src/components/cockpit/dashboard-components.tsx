@@ -17,7 +17,7 @@ import { AppIcon, type AppIconName } from "@/components/shared/app-icon";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
-import { Amount, LinkAction } from "@/components/shared/semantic-colors";
+import { Amount } from "@/components/shared/semantic-colors";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatusBadge } from "@/components/shared/badges";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -618,8 +618,25 @@ export function FleetSplit({
 
   return (
     <div className="ck-card flex h-full flex-col p-4">
+      {/* Titre cliquable (consolidation des CTA, décision PR #622) :
+          le titre ouvre la flotte, comme « Vue d'ensemble », « Activité
+          récente » et « À traiter maintenant » ; le `LinkAction`
+          « Flotte » disparaît (un seul affordance de navigation par
+          section, la carte n'emporte plus de lien redondant). */}
       <PageHeader level="h2"
-        title={lang === "fr" ? "Répartition de la flotte" : "توزيع الأسطول"}
+        title={
+          onOpen ? (
+            <button
+              type="button"
+              onClick={onOpen}
+              className="ck-h2 font-semibold text-ck-ink transition-colors duration-[var(--ck-dur-1)] ease-[var(--ck-ease)] hover:text-ck-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:ring-offset-2 rounded-ck-xs"
+            >
+              {lang === "fr" ? "Répartition de la flotte" : "توزيع الأسطول"}
+            </button>
+          ) : (
+            lang === "fr" ? "Répartition de la flotte" : "توزيع الأسطول"
+          )
+        }
         hint={
           <span className="text-ck-sm font-medium text-ck-muted">
             {lang === "fr"
@@ -627,7 +644,6 @@ export function FleetSplit({
               : `${formatCount(total)} مركبة نشطة · ${formatCount(available)} متوفرة اليوم`}
           </span>
         }
-        action={onOpen ? <LinkAction onClick={onOpen}>{lang === "fr" ? "Flotte" : "الأسطول"}</LinkAction> : undefined}
       />
       <div className="mt-3">
         <StackedBar
@@ -771,10 +787,26 @@ export function PlanningGantt({
 
   return (
     <section className="ck-card flex flex-col" aria-labelledby="ck-planning-title">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-ck-line px-4 py-3">
+      {/* En-tête aligné sur les autres cartes de liste du dashboard
+          (« Activité récente », « À traiter maintenant ») : filet bas +
+          lavis creusé, même assise verticale. Titre cliquable (décision
+          PR #622, consolidation des CTA) : le `LinkAction` « Ouvrir le
+          calendrier » disparaît, le titre est l'unique affordance
+          d'ouverture — même recette que les autres sections. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-ck-line bg-ck-sunken/50 px-4 py-2.5">
         <div className="min-w-0">
           <h2 id="ck-planning-title" className="ck-h2">
-            {lang === "fr" ? "Planning de la flotte · 7 jours" : "تخطيط الأسطول · 7 أيام"}
+            {onOpen ? (
+              <button
+                type="button"
+                onClick={onOpen}
+                className="ck-h2 font-semibold text-ck-ink transition-colors duration-[var(--ck-dur-1)] ease-[var(--ck-ease)] hover:text-ck-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:ring-offset-2 rounded-ck-xs"
+              >
+                {lang === "fr" ? "Planning de la flotte · 7 jours" : "تخطيط الأسطول · 7 أيام"}
+              </button>
+            ) : (
+              lang === "fr" ? "Planning de la flotte · 7 jours" : "تخطيط الأسطول · 7 أيام"
+            )}
           </h2>
           <p className="mt-0.5 text-ck-sm font-medium text-ck-muted">
             {lang === "fr"
@@ -811,16 +843,16 @@ export function PlanningGantt({
               · {rows.length - visible.length} {lang === "fr" ? "autres véhicules" : "مركبات أخرى"}
             </span>
           ) : null}
-          {onOpen ? (
-            <LinkAction onClick={onOpen}>{lang === "fr" ? "Ouvrir le calendrier" : "فتح التقويم"}</LinkAction>
-          ) : null}
         </div>
       </div>
 
       <div className="ck-timeline overflow-x-auto ck-scroll" dir="ltr">
         <div className="min-w-180 px-4 pb-1 pt-2">
-          {/* En-tête des jours — mêmes colonnes que les barres */}
-          <div className="grid grid-cols-[208px_minmax(0,1fr)] gap-0">
+          {/* En-tête des jours — mêmes colonnes que les barres. Correctif
+              d'alignement : la colonne libellé dérivait à 208 px ici contre
+              168 px dans la grille des lignes ci-dessous — les colonnes de
+              jours étaient désalignées de 40 px par rapport aux barres. */}
+          <div className="grid grid-cols-[168px_minmax(0,1fr)] gap-0">
             <div />
             <div className="grid" style={{ gridTemplateColumns: `repeat(${dayCount}, minmax(0, 1fr))` }}>
               {days.map((day) => (
