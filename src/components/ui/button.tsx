@@ -72,9 +72,55 @@ const buttonVariants = cva(
   }
 )
 
-function Button({ className, variant, size, asChild = false, ...props }: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+/* ÉTAT DE CHARGE (le seul qui manquait au système d'états : défaut,
+   survol, focus-visible, actif, désactivé, erreur étaient couverts).
+   `loading` :
+   - coupe les interactions (`disabled`) sans prendre l'opacité 45 %
+     de l'état désactivé — un bouton occupé n'est pas un bouton
+     indisponible, il reste visuellement à pleine intensité ;
+   - pose `aria-busy` pour les lecteurs d'écran ;
+   - affiche un indicateur purement CSS (anneau `border-current`),
+     placé dans le créneau de l'icône de tête (size-4) : aucune
+     dépendance d'icône ajoutée — `icon-registry.ts` demeure le seul
+     importeur de lucide-react, et l'indicateur hérite de la couleur
+     de la variante (blanc sur aplat marqué, encre sur `outline`) ;
+   - `cursor-progress` remplace `cursor-not-allowed` : l'action est
+     en cours, pas refusée.
+   Avec `asChild`, l'indicateur n'est pas injecté (le Slot exige un
+   enfant unique) mais l'état occupé reste transmis. */
+function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  loading = false,
+  disabled,
+  ...props
+}: React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean
+    loading?: boolean
+  }) {
   const Comp = asChild ? Slot : "button"
-  return <Comp data-slot="button" data-size={size ?? "default"} className={cn(buttonVariants({ variant, size, className }))} {...props} />
+  return (
+    <Comp
+      data-slot="button"
+      data-size={size ?? "default"}
+      aria-busy={loading || undefined}
+      disabled={loading || disabled}
+      className={cn(buttonVariants({ variant, size, className }), loading && "cursor-progress")}
+      {...props}
+    >
+      {loading && !asChild ? (
+        <span
+          aria-hidden="true"
+          data-slot="button-spinner"
+          className="pointer-events-none inline-block size-4 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent"
+        />
+      ) : null}
+      {props.children}
+    </Comp>
+  )
 }
 
 export { Button, buttonVariants }
