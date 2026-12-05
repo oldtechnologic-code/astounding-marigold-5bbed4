@@ -2,19 +2,31 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * CARTE — surface blanche posée sur le canevas BLANC (#FFFFFF).
+ * CARTE — point d'entrée unique des surfaces.
  *
- * Recette unique du design system (cf. globals.css) : fond blanc, filet
- * `--line`, rayon `xl` et ombre de contact très basse
- * (`shadow-xs` → `--elevation-xs`, 0 1px 2px rgba(23,23,23,0.06)) : comme
- * le canevas et la carte sont tous deux blancs, c'est le FILET qui porte la
- * séparation, l'ombre ne fait que décoller la surface. Le thème sombre
- * conserve ses surfaces dédiées (paliers de ton, sans ombre).
+ * La matière (rayon, filet, ombres, lumière, interaction) est portée par
+ * `src/app/cards.css` (système « Atelier »). Les classes utilitaires ci-dessous
+ * restent le repli de structure (flex, gap) et de couleur de fond.
+ *
+ * Variantes (attribut `data-variant`, optionnel) :
+ * - surface    : panneau élevé, grand rayon
+ * - ledger     : registre plat, sans relief (listes, tableaux, journaux)
+ * - spotlight  : dalle graphite, une seule par écran
+ * - alert      : bandeau d'alerte, filet de danger
+ * Sans variante : carte générique légèrement élevée (comportement historique,
+ * les teintes posées par les écrans sont conservées).
  */
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+export type CardVariant = "surface" | "ledger" | "spotlight" | "alert"
+
+function Card({
+  className,
+  variant,
+  ...props
+}: React.ComponentProps<"div"> & { variant?: CardVariant }) {
   return (
     <div
       data-slot="card"
+      data-variant={variant}
       className={cn(
         "bg-surface-card text-card-foreground flex flex-col gap-3 rounded-card border border-border dark:border-line dark:bg-surface-card",
         "transition-colors duration-[var(--ck-dur-1)] ease-[var(--ck-ease)]",
