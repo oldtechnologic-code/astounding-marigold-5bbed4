@@ -1,0 +1,139 @@
+/* ==========================================================================
+   AHMED RED CARS — CARD SYSTEM « Atelier » — application au tableau de bord
+   --------------------------------------------------------------------------
+   Importé juste après cards.css (mêmes tokens --cx-*, même poids
+   `:root:not(#cx)`). Il traite les composants que cards.css ne peut pas
+   deviner : lignes d'action, panneau flotte, bande KPI, panneaux imbriqués.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PLUS DE CARTE DANS LA CARTE
+      FleetSplit et FleetPlanning rendent leur propre <section.dispatch-panel>
+      dans un .rb-panel : la surface intérieure est neutralisée pour qu'il n'y
+      ait qu'un seul niveau de matière (et un seul padding).
+   -------------------------------------------------------------------------- */
+:root:not(#cx) .rb-panel > .dispatch-panel.dispatch-panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* La bande KPI est un objet à part dans le panneau analytique : filet seul. */
+:root:not(#cx) .rb-panel .dispatch-kpis {
+  border-radius: var(--cx-r-md);
+  background-image: none;
+  box-shadow: var(--cx-ring);
+}
+
+/* --------------------------------------------------------------------------
+   2. ACTIONS À TRAITER : chaque ligne est une fiche d'alerte.
+      --queue-severity est déjà posé par dispatch.css (info / warning / danger).
+      Structure : dos de sévérité à l'épaule, teinte légère, filet, relief léger.
+   -------------------------------------------------------------------------- */
+:root:not(#cx) .rb-action-list > .action-queue-row {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--cx-r-md);
+  background-color: color-mix(in srgb, var(--queue-severity) 5%, var(--cx-card-bg));
+  background-image: var(--cx-sheen);
+  box-shadow: var(--cx-ring), var(--cx-hl), var(--cx-sh-1);
+  transition: box-shadow 240ms var(--cx-ease), transform 200ms var(--cx-ease);
+}
+
+/* Dos de sévérité : 4 px, collé au bord logique (RTL natif). */
+:root:not(#cx) .rb-action-list > .action-queue-row::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: var(--queue-severity);
+  pointer-events: none;
+}
+
+/* Critique : la fiche se détache franchement du reste de la liste. */
+:root:not(#cx) .rb-action-list > .action-queue-row[data-severity="critical"] {
+  background-color: color-mix(in srgb, var(--queue-severity) 9%, var(--cx-card-bg));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--queue-severity) 30%, transparent),
+    var(--cx-hl),
+    0 6px 14px -6px color-mix(in srgb, var(--queue-severity) 32%, transparent),
+    var(--cx-sh-1);
+}
+
+:root:not(#cx) .rb-action-list > .action-queue-row:focus-within {
+  box-shadow: 0 0 0 2px var(--cx-accent), var(--cx-hl), var(--cx-sh-2);
+}
+
+@media (hover: hover) {
+  :root:not(#cx) .rb-action-list > .action-queue-row:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--cx-ring), var(--cx-hl), var(--cx-sh-2);
+  }
+}
+
+/* Échéance : chiffres tabulaires, graisse nette. */
+:root:not(#cx) .rb-action-list .action-queue-deadline {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+/* Bouton d'action : pastille à filet, s'illumine au survol. */
+:root:not(#cx) .rb-action-list .action-queue-open {
+  border-radius: 10px;
+  background-color: var(--cx-card-bg);
+  box-shadow: var(--cx-ring), var(--cx-hl);
+  transition: box-shadow 200ms var(--cx-ease), color 200ms var(--cx-ease);
+}
+
+@media (hover: hover) {
+  :root:not(#cx) .rb-action-list .action-queue-open:hover {
+    box-shadow: 0 0 0 1px var(--cx-accent), var(--cx-hl);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. PANNEAU FLOTTE : étiquette en capitales fines, notes en registre.
+   -------------------------------------------------------------------------- */
+:root:not(#cx) .dispatch-fleet .dispatch-label {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cx-muted);
+}
+
+:root:not(#cx) .dispatch-fleet-note {
+  margin-block-start: 14px;
+  padding: 12px 14px;
+  border-radius: var(--cx-r-md);
+  background: var(--cx-flat-bg);
+  box-shadow: var(--cx-ring);
+}
+
+/* --------------------------------------------------------------------------
+   4. EN-TÊTE GRAVÉ : fil symétrique, identique en LTR et en RTL.
+   -------------------------------------------------------------------------- */
+:root:not(#cx) :is(.rb-panel-header, [dir="rtl"] .rb-panel-header) {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--cx-hair-strong) 10%,
+    var(--cx-hair-strong) 90%,
+    transparent
+  );
+}
+
+/* --------------------------------------------------------------------------
+   5. ARABE : pas de capitales ni d'espacement sur les étiquettes de carte.
+   -------------------------------------------------------------------------- */
+:root[dir="rtl"] .rb-dashboard *,
+:root:lang(ar) .rb-dashboard *,
+:root:not(#cx) :is(:lang(ar), [dir="rtl"]) :is(.rb-instrument-label, .dispatch-fleet .dispatch-label) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
