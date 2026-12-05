@@ -7,7 +7,9 @@ import "./navigation-surfaces.css";
 import "./dashboard-surfaces.css";
 import "./midnight-showroom.css";
 import "./rebirth-v2.css";
-import "./cards.css"; /* Système de cartes « Atelier » : DOIT rester le dernier import CSS. */
+/* Système de cartes « Atelier » : ces deux imports DOIVENT rester les derniers. */
+import "./cards.css";
+import "./cards-dashboard.css";
 import { Providers } from "@/components/providers";
 
 /* Polices auto-hébergées : voir typography.css. */
