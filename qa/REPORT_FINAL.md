@@ -15,7 +15,7 @@ La branche contient le harnais de capture Playwright, un audit initial, des corr
 
 La matrice Playwright finale rapporte 12/12 variantes capturées, 0 erreur JavaScript, une largeur document et main égale au viewport à 375/768/1440, et les directions LTR/RTL attendues. Le conteneur interne du Gantt reste horizontalement défilant par conception.
 
-Le script d’assertion a passé les 12 combinaisons : contrôles de doublons sur plaques/actions/statuts visibles, overflow du document/main, direction RTL, focus clavier initial et axe-core WCAG 2.1 AA. Aucune violation axe-core sérieuse/critique restante dans la matrice évaluée.
+Le script d’assertion a passé les 12 combinaisons : contrôles de doublons sur plaques/actions/statuts visibles, overflow du document/main, direction RTL, focus clavier initial et axe-core WCAG 2.1 AA. La toute dernière matrice après retouche du texte avatar rapporte 0 violation axe-core (aucun impact de gravité).
 
 ## Résultats des vérifications
 
@@ -31,22 +31,22 @@ Le script d’assertion a passé les 12 combinaisons : contrôles de doublons su
 
 1. **Empilement finance** : la barre `.desk-filter` n’est plus sticky ; elle ne recouvre donc plus le début des panneaux quand l’utilisateur rejoint une section.
 2. **Lecture du planning** : l’indice de défilement est renforcé en mobile, l’identité du véhicule est ancrée avec propriétés logiques et le track reçoit une hauteur minimale de 44 px.
-3. **Accents et thèmes** : ajouts bordeaux sur des états actifs de navigation et de période, et neutralisation du fond vert bouteille du bandeau principal. Signature reçoit des surfaces claires dans le rail via les variables dédiées.
-4. **Accessibilité** : contraste AA du petit libellé de marque et nom accessible du bouton profil de prévisualisation.
+3. **Accents et thèmes** : ajouts bordeaux sur des états actifs de navigation et de période, neutralisation du fond vert bouteille du bandeau principal, et différenciation des surfaces Midnight (gris argenté froid) et Signature (gris rosé, non ivoire). Le rail Signature partage maintenant la surface claire de son thème.
+4. **Accessibilité** : contraste du petit libellé de marque et du texte d’avatar sur fond bordeaux ; nom accessible du bouton profil de prévisualisation. La dernière analyse axe-core ne relève aucune violation.
 5. **CI** : ajout de `.github/workflows/ci.yml` avec install, lint, TypeScript, tests, build et artefact de matrice visuelle/accessibilité.
 
 ## Défauts du brief non reproduits ou encore ouverts
 
 Les cas concrets « 3 280 MAD » dupliqué, Disponible en double, Merlin Saurik écrit deux fois, les véhicules répétés/casse incohérente, et « 8 sur 14 » ne se reproduisent pas dans les données fictives de la base #673. Les données visibles sont cohérentes (27+6+3+2=38 véhicules et 8 lignes de planning). Aucun correctif spéculatif n’a été apporté aux données ni aux règles métier.
 
-**Résidu visuel à reprendre avant de qualifier la refonte complète** : malgré les remplacements d’accent, des éléments de styles d’édition anciens restent visibles dans les captures finales, notamment les couleurs de sémantique du graphe de flotte et certains détails du rail/bandeau. Le libellé de thème visible dans la coque n’est pas toujours concordant avec le thème attendu par le harnais. Le problème semble venir de la cascade et du mécanisme de sélection/hydratation des thèmes ; il doit être investigué avant de prétendre que toutes les couleurs historiques ont disparu. Le rendu final est donc une amélioration ciblée, pas une refonte terminée au niveau des attentes visuelles du brief.
+**Dernière passe visuelle validée** : le rail Midnight est maintenant gris argenté avec accent bordeaux, le rail Signature est gris rosé clair avec un bordeaux distinct, sans accent lime ni vert bouteille d’habillage. La surface de visualisation du parc est claire dans les deux thèmes et conserve ses couleurs sémantiques (loué, réservé, disponible, maintenance). Le bandeau principal reste une surface graphite contrastée. Les deux thèmes ont été recapturés après correction finale du contraste avatar. Le libellé « Signature Light » visible sur la capture Midnight est la destination de la bascule (pas le thème actif). Le harnais attend l’unique classe de thème effectivement appliquée avant chaque capture.
 
 Le scénario `permission refusée` n’a pas pu être exercé dans `/cockpit` public sans contexte d’autorisations live. Les contrôles de doublons s’appuient sur le snapshot fictif nominal et ne remplacent pas une validation sur flux live non client.
 
 ## PR et commits
 
-Deux commits atomiques ont été créés sur la branche : `136e0f7` (`test(cockpit): add visual and accessibility QA harness`) pour l’audit, le harnais, les dépendances de développement et la CI ; puis `91437c2` (`fix(cockpit): improve hierarchy and accessibility details`) pour les changements de composants/styles et le correctif lint. Le brief demande aussi une PR distincte par vague, avec captures avant/après jointes. Aucune PR n’a été créée dans ce passage : le résidu visuel identifié doit être résolu avant de présenter ces vagues comme validées. Les PNG de QA sont exclus de Git par le `.gitignore` existant ; ils restent livrés dans l’espace de travail pour revue et pourront être attachés aux PR préparées ensuite.
+Les commits de la branche sont `136e0f7` (harnais visuel/accessibilité), `91437c2` (hiérarchie et accessibilité), `be40ba7` (constat intermédiaire), `58f158e` (palettes et contrastes finaux), `7592f75` (assertions du harnais) et le commit documentaire de ce rapport. Deux PR brouillon empilées ont été ouvertes : [Wave 1 — audit et harnais QA (#675)](https://github.com/oldtechnologic-code/astounding-marigold-5bbed4/pull/675) vers `main`, puis [Wave 2 — finition produit (#676)](https://github.com/oldtechnologic-code/astounding-marigold-5bbed4/pull/676) vers `feature/cockpit-qa-wave1` ; fusionner la première avant la seconde. Les PNG de QA sont exclus de Git par le `.gitignore` existant ; ils restent disponibles dans l’espace de travail pour revue et attachement aux PR. Aucune dépendance runtime n’a été ajoutée. Les deux PR sont en brouillon car 15 tests préexistants échouent encore sur les dates/fuseaux horaires.
 
 ## Fichiers principaux touchés
 
-`package.json`, `package-lock.json`, `scripts/capture-cockpit.mjs`, `scripts/assert-cockpit.mjs`, `.github/workflows/ci.yml`, `src/app/cockpit-elevation.css`, `src/components/cockpit/workspace.css`, `src/components/cockpit/cockpit-app.tsx`, `src/components/views/maintenance-view.tsx`, `qa/AUDIT_COCKPIT.md`.
+`package.json`, `package-lock.json`, `scripts/capture-cockpit.mjs`, `scripts/assert-cockpit.mjs`, `.github/workflows/ci.yml`, `src/app/command-shell.css`, `src/app/cockpit-elevation.css`, `src/components/cockpit/workspace.css`, `src/components/cockpit/cockpit-app.tsx`, `src/components/views/maintenance-view.tsx`, `qa/AUDIT_COCKPIT.md`, `qa/REPORT_FINAL.md`.
