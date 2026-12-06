@@ -3007,6 +3007,8 @@ html.signature .ck.dispatch-shell {
 #contenu-principal .rb-dashboard {
   --park-night: #f5f7fa;
   --park-deep: #e9edf3;
+  --priority-paper: #e8ecf2;
+  --priority-edge: rgb(54 66 83 / .18);
   --park-grid: rgb(54 66 83 / .12);
   --park-text: #20242b;
   --park-caption: #555e6b;
@@ -3020,6 +3022,8 @@ html.signature .ck.dispatch-shell {
 html.signature #contenu-principal .rb-dashboard {
   --park-night: #faf6f8;
   --park-deep: #efe6eb;
+  --priority-paper: #efe8ec;
+  --priority-edge: rgb(85 48 62 / .18);
   --park-grid: rgb(85 48 62 / .12);
   --park-text: #2a2026;
   --park-caption: #62565d;
