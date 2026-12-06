@@ -45,7 +45,7 @@ Le scénario `permission refusée` n’a pas pu être exercé dans `/cockpit` pu
 
 ## PR et commits
 
-Le brief demande un commit atomique par sous-lot et une PR distincte par vague, avec captures avant/après jointes. Les changements actuels couvrent des lots transverses et contiennent encore un résidu visuel identifié ; aucune PR n’a été créée dans ce passage pour éviter de présenter le travail comme complet ou de publier une vague non validée. Les PNG de QA sont exclus de Git par le `.gitignore` existant ; ils sont livrés dans l’espace de travail et devront être attachés aux PR lorsqu’elles seront préparées.
+Deux commits atomiques ont été créés sur la branche : `136e0f7` (`test(cockpit): add visual and accessibility QA harness`) pour l’audit, le harnais, les dépendances de développement et la CI ; puis `91437c2` (`fix(cockpit): improve hierarchy and accessibility details`) pour les changements de composants/styles et le correctif lint. Le brief demande aussi une PR distincte par vague, avec captures avant/après jointes. Aucune PR n’a été créée dans ce passage : le résidu visuel identifié doit être résolu avant de présenter ces vagues comme validées. Les PNG de QA sont exclus de Git par le `.gitignore` existant ; ils restent livrés dans l’espace de travail pour revue et pourront être attachés aux PR préparées ensuite.
 
 ## Fichiers principaux touchés
 
