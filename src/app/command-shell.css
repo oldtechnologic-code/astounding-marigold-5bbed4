@@ -18,13 +18,14 @@
   --arc-identity-accent:var(--arc-wordmark);
   --arc-passport-ground:#202724;
 }
-/* Restore the pearl / lime materials of Midnight Showroom. Edition keys,
-   focus roles and preferences remain shared with the rest of the application. */
+/* Midnight keeps its cool silver identity while using the product's burgundy accent.
+   Edition keys, focus roles and preferences remain shared with the application. */
 html.midnight {
-  --arc-rail:var(--showroom-pearl);--arc-rail-raised:var(--showroom-silver);
-  --arc-rail-ink:var(--ds-ink);--arc-rail-muted:var(--ds-muted);--arc-rail-line:var(--ds-line-strong);
-  --arc-nav-selected:var(--showroom-lime);--arc-selected-ink:var(--ds-ink);
-  --arc-identity-accent:var(--showroom-lime);
+  --arc-rail:#f0f3f7;--arc-rail-raised:#e6eaf0;
+  --arc-rail-ink:#242830;--arc-rail-muted:#59616d;--arc-rail-line:#d5dbe4;
+  --arc-wordmark:#20242b;--arc-passport-ground:#e4e8ef;
+  --arc-nav-selected:rgb(142 27 43 / .1);--arc-selected-ink:#8e1b2b;
+  --arc-identity-accent:#8e1b2b;
 }
 :root:has(.dispatch-rail[data-compact=true]) { --arc-rail-width: 68px; }
 
@@ -72,7 +73,7 @@ html.midnight {
   box-shadow:none;
 }
 :root .dispatch-shell .arc-mast .dispatch-tools :is(.dispatch-preview-user,[data-slot=dropdown-menu-trigger]) > span:first-child:not(:has(img)) {
-  color:var(--arc-wordmark);
+  color:#ffffff;
   background:var(--arc-burgundy);
   border-radius:9px;
 }
@@ -239,9 +240,9 @@ body:has(.dispatch-shell) [data-slot=dialog-content] [data-slot=table-header] {
 
 /* The agency plaque and the active locator are the rail's two identity marks. */
 html.signature {
-  --arc-rail:#17221f;--arc-rail-raised:#26342e;--arc-rail-muted:#b2c2b9;--arc-rail-line:#35443c;
-  --arc-identity-accent:#c8f03c;--arc-nav-selected:var(--arc-identity-accent);--arc-selected-ink:#192511;
-  --arc-passport-ground:#22372d;
+  --arc-rail:#f3edef;--arc-rail-raised:#e9e1e5;--arc-rail-ink:#2a2026;--arc-rail-muted:#655b61;--arc-rail-line:#d9cdd3;
+  --arc-wordmark:#2a2026;--arc-identity-accent:#7d2036;--arc-nav-selected:rgb(125 32 54 / .1);--arc-selected-ink:#7d2036;
+  --arc-passport-ground:#e9e1e5;
 }
 .rail-passport {padding-block:15px;border-radius:9px}
 .rail-passport::after {display:none}
