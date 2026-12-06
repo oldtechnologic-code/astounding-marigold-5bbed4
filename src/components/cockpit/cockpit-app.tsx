@@ -383,6 +383,7 @@ export function CockpitApp({
                 type="button"
                 /* Phase 4 — courbe tokenisée + anneau de focus grenat. */
                 className="dispatch-preview-user"
+                aria-label={`${snapshot.user.fullName} · ${t(snapshot.user.role)} · ${snapshot.user.agency}`}
                 onClick={() => toast(t({ fr: "Profil : aperçu", ar: "الملف: معاينة" }))}
               >
                 <span
