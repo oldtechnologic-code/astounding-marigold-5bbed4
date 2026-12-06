@@ -15,12 +15,18 @@ try {
         const page = await context.newPage();
         await page.goto(`${origin}/cockpit`, { waitUntil: "domcontentloaded" });
         await page.waitForSelector("main#contenu-principal .rb-dashboard");
+        await page.waitForFunction((expected) => {
+          const editions = ["midnight", "signature", "vivid"];
+          const applied = editions.filter((edition) => document.documentElement.classList.contains(edition));
+          return localStorage.getItem("arc-studio-theme") === expected && applied.length === 1 && applied[0] === expected;
+        }, theme, { timeout: 15000 });
         if (lang === "ar") {
           await page.getByRole("button", { name: "العربية", exact: true }).click();
           await page.waitForFunction(() => document.documentElement.dir === "rtl");
         }
         const result = await page.evaluate(() => {
           const main = document.querySelector("main#contenu-principal");
+          const dashboard = document.querySelector("#contenu-principal .rb-dashboard");
           const normalize = (text) => text.replace(/\s+/g, " ").trim().toLocaleLowerCase();
           const unique = (items) => new Set(items.map(normalize)).size === items.length;
           const plates = [...document.querySelectorAll(".fleet-planning-table tbody th[scope=row] .ck-plate")].map((el) => normalize(el.textContent));
@@ -30,6 +36,8 @@ try {
             documentOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
             mainOverflow: main.scrollWidth > main.clientWidth,
             direction: document.documentElement.dir,
+            theme: ["midnight", "signature", "vivid"].filter((edition) => document.documentElement.classList.contains(edition)),
+            fleetSurface: getComputedStyle(dashboard).getPropertyValue("--park-deep").trim(),
             duplicatePlates: !unique(plates),
             duplicateActionRows: !unique(actionIds),
             duplicateFleetLabels: !unique(fleetLabels),
@@ -38,6 +46,8 @@ try {
         assert.equal(result.documentOverflow, false, `${viewport.width}/${lang}/${theme}: débordement horizontal document`);
         assert.equal(result.mainOverflow, false, `${viewport.width}/${lang}/${theme}: débordement horizontal main`);
         assert.equal(result.direction, lang === "ar" ? "rtl" : "ltr");
+        assert.deepEqual(result.theme, [theme], `${lang}/${theme}: l’édition active doit être unique et exacte`);
+        assert.match(result.fleetSurface, /^#(?:e9edf3|efe6eb)$/i, `${lang}/${theme}: la surface du parc doit rester claire`);
         assert.equal(result.duplicatePlates, false, `${lang}/${theme}: plaque véhicule répétée dans le Gantt`);
         assert.equal(result.duplicateActionRows, false, `${lang}/${theme}: ligne d’action répétée`);
         assert.equal(result.duplicateFleetLabels, false, `${lang}/${theme}: statut de flotte répété`);

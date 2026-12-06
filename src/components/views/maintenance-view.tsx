@@ -825,7 +825,7 @@ export function MaintenanceView({ createForVehicle }: { createForVehicle?: strin
 
   useEffect(() => {
     const signal = { cancelled: false };
-    void fetchMaintenanceAndVehicles(signal);
+    void Promise.resolve().then(() => fetchMaintenanceAndVehicles(signal));
     return () => {
       signal.cancelled = true;
     };

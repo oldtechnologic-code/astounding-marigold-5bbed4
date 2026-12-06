@@ -2744,4 +2744,309 @@ html .ck.dispatch-shell .dispatch-command {
   background: var(--vj-panel-2);
   color: var(--vj-brand);
 }
+
+/* Cohérence produit : les états actifs restent bordeaux dans chaque édition.
+   Signature est un thème clair ; son rail ne doit pas hériter du graphite. */
+:root.signature:not(.dark) :is(.dispatch-rail, .dispatch-drawer) {
+  --dispatch-paper: #ffffff;
+  --dispatch-canvas: #f4f6fa;
+  --dispatch-ink: #15171b;
+  --dispatch-muted: #5b626d;
+  --dispatch-line: rgb(17 24 39 / 0.12);
+  --dispatch-tint: rgb(142 27 43 / 0.06);
+  --dispatch-selected: rgb(142 27 43 / 0.1);
+  --dispatch-signal: #8e1b2b;
+  --dispatch-signal-ink: #ffffff;
+  --ds-canvas: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-raised: #f4f6fa;
+  --ds-sunken: #e8ecf2;
+  --ds-tint: rgb(142 27 43 / 0.06);
+  --ds-hover: rgb(142 27 43 / 0.06);
+  --ds-selected: rgb(142 27 43 / 0.1);
+  --ds-ink: #15171b;
+  --ds-text: #15171b;
+  --ds-muted: #5b626d;
+  --ds-subtle: #5b626d;
+  --ds-nav-bg: #ffffff;
+  --ds-nav-ink: #15171b;
+  --ds-nav-text: #15171b;
+  --ds-nav-muted: #5b626d;
+  --ds-nav-subtle: #5b626d;
+  --ds-nav-hover: rgb(142 27 43 / 0.06);
+  --ds-nav-active: #8e1b2b;
+  --ds-nav-focus: #8e1b2b;
+  --ds-focus: #8e1b2b;
+  background: #ffffff;
+  color: #15171b;
+}
+
+html .ck.dispatch-shell {
+  --nav-accent: var(--vj-brand);
+  --nav-active: var(--vj-brand-soft-2);
+  --nav-active-hover: var(--vj-brand-soft-2);
+}
+
+#contenu-principal .rb-dashboard {
+  --board-night: #292b31;
+  --board-well: #1c1e24;
+  --board-mint: #d17b88;
+}
+
+#contenu-principal .rb-dashboard .forest-hero.product-mast {
+  --hero-base-1: #292b31;
+  --hero-base-2: #1c1e24;
+  --hero-accent: var(--vj-brand);
+  background: linear-gradient(110deg, #292b31, #1c1e24);
+}
+
+#contenu-principal .rb-dashboard .forest-nav a[aria-current="location"] {
+  background: var(--vj-brand);
+  color: #ffffff;
+}
+
+:root.signature:not(.dark) .dispatch-rail {
+  border-inline-end: 1px solid rgb(17 24 39 / 0.1);
+  box-shadow: 8px 0 24px -24px rgb(17 24 39 / 0.45);
+}
+
+:root.signature:not(.dark) .dispatch-nav-group button[aria-current="page"] {
+  background: rgb(142 27 43 / 0.1);
+  color: #8e1b2b;
+  box-shadow: inset 2px 0 0 #8e1b2b;
+}
+
+:root[dir="rtl"].signature:not(.dark) .dispatch-nav-group button[aria-current="page"] {
+  box-shadow: inset -2px 0 0 #8e1b2b;
+}
+
+#contenu-principal .fleet-planning-scroll {
+  scrollbar-color: var(--vj-line-strong) transparent;
+  scrollbar-width: thin;
+  scroll-padding-inline: var(--vj-space-3);
+}
+
+#contenu-principal .fleet-planning-table tr > th:first-child {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  border-inline-end: 1px solid var(--vj-line-strong);
+}
+
+#contenu-principal .fleet-planning-table .fleet-planning-track {
+  min-block-size: 44px;
+}
+
+@media (max-width: 1023px) {
+  #contenu-principal .fleet-planning-scroll-hint {
+    display: block;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-block-end: 6px;
+    padding: 5px 9px;
+    border: 1px solid var(--vj-brand-line);
+    border-radius: 999px;
+    background: var(--vj-brand-soft);
+    color: var(--vj-brand);
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+}
+
+/* Final cascade bridge: legacy edition sheets are intentionally unlayered. */
+html .ck.dispatch-shell {
+  --nav-accent: #8e1b2b;
+  --nav-active: rgb(142 27 43 / 0.1);
+  --nav-active-hover: rgb(142 27 43 / 0.14);
+}
+
+#contenu-principal .forest-hero.product-mast {
+  background: linear-gradient(110deg, #292b31, #1c1e24);
+  box-shadow: inset 3px 0 #8e1b2b;
+}
+
+[dir="rtl"] #contenu-principal .forest-hero.product-mast {
+  box-shadow: inset -3px 0 #8e1b2b;
+}
+
+#contenu-principal .forest-nav a[aria-current="location"] {
+  background: #8e1b2b;
+  color: #ffffff;
+}
+
+#contenu-principal .desk-index-links a[aria-current="location"] {
+  background: rgb(142 27 43 / 0.1);
+  color: #8e1b2b;
+}
+
+#contenu-principal .rb-period-btn[aria-pressed="true"] {
+  background: #8e1b2b;
+  color: #ffffff;
+}
+
+:root.signature .dispatch-rail,
+:root.signature .dispatch-drawer {
+  --dispatch-paper: #ffffff;
+  --dispatch-canvas: #f4f6fa;
+  --dispatch-ink: #15171b;
+  --dispatch-muted: #5b626d;
+  --dispatch-line: rgb(17 24 39 / 0.12);
+  --dispatch-tint: rgb(142 27 43 / 0.06);
+  --dispatch-selected: rgb(142 27 43 / 0.1);
+  --dispatch-signal: #8e1b2b;
+  --dispatch-signal-ink: #ffffff;
+  --ds-canvas: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-raised: #f4f6fa;
+  --ds-sunken: #e8ecf2;
+  --ds-tint: rgb(142 27 43 / 0.06);
+  --ds-hover: rgb(142 27 43 / 0.06);
+  --ds-selected: rgb(142 27 43 / 0.1);
+  --ds-ink: #15171b;
+  --ds-text: #15171b;
+  --ds-muted: #5b626d;
+  --ds-subtle: #5b626d;
+  --ds-nav-bg: #ffffff;
+  --ds-nav-ink: #15171b;
+  --ds-nav-text: #15171b;
+  --ds-nav-muted: #5b626d;
+  --ds-nav-subtle: #5b626d;
+  --ds-nav-hover: rgb(142 27 43 / 0.06);
+  --ds-nav-active: #8e1b2b;
+  --ds-nav-focus: #8e1b2b;
+  --ds-focus: #8e1b2b;
+  background: #ffffff;
+  color: #15171b;
+}
+
+:root.signature .dispatch-rail {
+  border-inline-end: 1px solid rgb(17 24 39 / 0.1);
+}
+
+.dispatch-brand > span > small {
+  color: #59635d;
+}
+
+html.dark .dispatch-brand > span > small {
+  color: #c4d0ca;
+}
+
+:root .dispatch-shell .arc-mast .dispatch-brand small {
+  color: #c4d0ca;
+}
+
+html .ck.dispatch-shell .dispatch-masthead .dispatch-brand > span > small {
+  color: #59635d;
+}
+
+html.dark .ck.dispatch-shell .dispatch-masthead .dispatch-brand > span > small {
+  color: #c4d0ca;
+}
+
+html .ck.dispatch-shell .dispatch-rail .dispatch-nav-group button[aria-current="page"] {
+  background: rgb(142 27 43 / 0.1);
+  color: #8e1b2b;
+  box-shadow: inset 2px 0 0 #8e1b2b;
+}
+
+html[dir="rtl"] .ck.dispatch-shell .dispatch-rail .dispatch-nav-group button[aria-current="page"] {
+  box-shadow: inset -2px 0 0 #8e1b2b;
+}
+
+#contenu-principal .desk-index-links a[aria-current="location"] svg {
+  color: #8e1b2b;
+}
+
+html .ck.dispatch-shell .arc-mast .dispatch-brand > span > small {
+  color: #c4d0ca;
+}
+
+html .ck.dispatch-shell .arc-mast .dispatch-brand > span > small {
+  padding-inline: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #33483d;
+}
+
+/* Theme finishes: two light editions with separate cool/wine identities. */
+html.midnight .ck.dispatch-shell {
+  --vj-canvas: #e8ecf2;
+  --vj-canvas-edge: #dde3ec;
+  --vj-panel: #ffffff;
+  --vj-panel-2: #f3f5f8;
+  --vj-well: #e4e8ef;
+  --vj-brand: #8e1b2b;
+  --vj-brand-soft: rgb(142 27 43 / .07);
+  --vj-brand-soft-2: rgb(142 27 43 / .12);
+}
+
+html.signature .ck.dispatch-shell {
+  --vj-canvas: #efeaed;
+  --vj-canvas-edge: #e2d9de;
+  --vj-panel: #fffdfd;
+  --vj-panel-2: #f7f2f4;
+  --vj-well: #e9e0e4;
+  --vj-ink: #261e23;
+  --vj-ink-2: #484047;
+  --vj-muted: #625960;
+  --vj-brand: #7d2036;
+  --vj-brand-soft: rgb(125 32 54 / .07);
+  --vj-brand-soft-2: rgb(125 32 54 / .12);
+  --vj-brand-line: rgb(125 32 54 / .24);
+  --rb-canvas: var(--vj-canvas);
+  --rb-surface-1: var(--vj-panel-2);
+  --rb-surface-2: var(--vj-well);
+  --rb-ink: var(--vj-ink);
+  --rb-ink-2: var(--vj-ink-2);
+  --rb-muted: var(--vj-muted);
+  --rb-brand: var(--vj-brand);
+  --rb-brand-soft: var(--vj-brand-soft);
+  --rb-brand-border: var(--vj-brand-line);
+}
+
+#contenu-principal .rb-dashboard {
+  --park-night: #f5f7fa;
+  --park-deep: #e9edf3;
+  --priority-paper: #e8ecf2;
+  --priority-edge: rgb(54 66 83 / .18);
+  --park-grid: rgb(54 66 83 / .12);
+  --park-text: #20242b;
+  --park-caption: #555e6b;
+  --park-rented: #75879e;
+  --park-reserved: #9076b0;
+  --park-free: #3d8965;
+  --park-service: #a36a19;
+  --park-out: #707987;
+}
+
+html.signature #contenu-principal .rb-dashboard {
+  --park-night: #faf6f8;
+  --park-deep: #efe6eb;
+  --priority-paper: #efe8ec;
+  --priority-edge: rgb(85 48 62 / .18);
+  --park-grid: rgb(85 48 62 / .12);
+  --park-text: #2a2026;
+  --park-caption: #62565d;
+  --park-rented: #71849a;
+  --park-reserved: #8e729e;
+  --park-free: #3e805f;
+  --park-service: #9b6419;
+  --park-out: #706a72;
+}
+
+#contenu-principal .forest-hero.product-mast {
+  --hero-accent: #e78f9a;
+  --hero-base-0: #292b31;
+  --hero-base-1: #22242a;
+  --hero-base-2: #1c1e24;
+}
+
+html .ck.dispatch-shell .arc-mast .dispatch-brand > span > small {
+  background: rgb(142 27 43 / .08);
+  color: #8e1b2b;
+}
+
+html.signature .ck.dispatch-shell .arc-mast .dispatch-brand > span > small {
+  background: rgb(125 32 54 / .08);
+  color: #7d2036;
 }

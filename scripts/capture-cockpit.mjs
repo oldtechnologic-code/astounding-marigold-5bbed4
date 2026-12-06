@@ -83,7 +83,11 @@ try {
           const element = document.querySelector("main#contenu-principal");
           return Boolean(element && element.innerText.length > 1000 && element.querySelectorAll("h2").length >= 5);
         }, null, { timeout: 15000 });
-        await page.waitForFunction((expected) => document.documentElement.classList.contains(expected), theme);
+        await page.waitForFunction((expected) => {
+          const editions = ["midnight", "signature", "vivid"];
+          const applied = editions.filter((edition) => document.documentElement.classList.contains(edition));
+          return localStorage.getItem("arc-studio-theme") === expected && applied.length === 1 && applied[0] === expected;
+        }, theme, { timeout: 15000 });
         if (lang === "ar") {
           await page.getByRole("button", { name: "العربية", exact: true }).click();
           await page.waitForFunction(() => document.documentElement.lang === "ar" && document.documentElement.dir === "rtl");
@@ -108,6 +112,7 @@ try {
             theme: ["midnight", "signature", "vivid"].find((candidate) => document.documentElement.classList.contains(candidate)) ?? "unknown",
           };
         });
+        assert.equal(layout.theme, theme, `${name}: le thème capturé doit correspondre à l’édition demandée`);
         results.push({ file: foldFile, contentFile: `${name}-contenu-complet.png`, viewport: viewport.name, lang, theme, content, layout, pageErrors });
         console.log(`${name}: premier écran + contenu complet capturés`);
         await context.close();
