@@ -71,7 +71,16 @@ export function FleetPlanning({ now, lang, live, allowed, preview, onOpen }: {
       lane: 0, client: row.client }] }))
     : [];
   const visible = expanded ? rows : rows.slice(0, 8);
-  const rowCount = lang === "fr" ? `${visible.length} véhicule${visible.length === 1 ? "" : "s"} sur ${rows.length}` : `${visible.length} مركبة من ${rows.length}`;
+  /* « 8 véhicules sur 8 » ne veut rien dire : on distingue « tout est
+     affiché » de « tronqué à 8 lignes sur 14 ». */
+  const allVisible = visible.length >= rows.length;
+  const rowCount = lang === "fr"
+    ? allVisible
+      ? `${rows.length} véhicule${rows.length === 1 ? "" : "s"}`
+      : `${visible.length} véhicules affichés sur ${rows.length}`
+    : allVisible
+      ? `${rows.length} مركبة`
+      : `${visible.length} من ${rows.length} مركبة`;
   const changeWeek = (offset: number) => { setWeek(offset); viewport.current?.scrollTo({ left: 0 }); };
   const loading = live && allowed && payload === undefined;
   const activeLegends: PlanningTone[] = ["free", "rented", "reserved", "pending", "overdue", "unavailable"];

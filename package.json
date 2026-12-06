@@ -15,7 +15,8 @@
     "db:export": "bun run scripts/export-sqlite-data.ts",
     "db:import": "bun run scripts/import-postgres-data.ts",
     "test": "vitest run",
-    "check:fuseau": "bun run scripts/verifier-fuseau-casablanca.ts"
+    "check:fuseau": "bun run scripts/verifier-fuseau-casablanca.ts",
+    "check:types": "node scripts/ci-types.mjs"
   },
   "dependencies": {
     "@dnd-kit/sortable": "^10.0.0",

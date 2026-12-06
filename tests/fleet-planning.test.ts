@@ -42,6 +42,13 @@ describe("dashboard fleet planning", () => {
     expect(past.segments).toHaveLength(0);
   });
 
+  it("keeps one row per plate even when the API returns the same vehicle twice", () => {
+    const duplicate: PlanningVehicle = { ...vehicle, id: "a-bis", plate: " 123-a-1 " };
+    const rows = layoutFleetPlanning([vehicle, duplicate], { events: [], blocks: [] }, keys, keys[0]);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].plate).toBe("123-A-1");
+  });
+
   it("shows an open immobilisation and does not mark a maintenance vehicle available", () => {
     const [row] = layoutFleetPlanning([{ ...vehicle, status: "maintenance" }], { events: [],
       blocks: [{ id: "X", reference: "Dossier", vehicle, ...range("2026-12-31", "2027-01-04"), openEnded: true }],

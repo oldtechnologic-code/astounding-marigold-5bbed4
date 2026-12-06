@@ -74,7 +74,18 @@ export function layoutFleetPlanning(vehicles: PlanningVehicle[], calendar: Plann
   const eventsByPlate = byPlate(reservations.values());
   const blocksByPlate = byPlate(blocks.values());
 
-  return vehicles.map(vehicle => {
+  /* Défense en profondeur : une réponse API contenant deux fois le même
+     véhicule (jointure, pagination, doublon de base) affichait deux lignes
+     identiques dans le planning. Une plaque est unique : on filtre. */
+  const seenPlates = new Set<string>();
+  const uniqueVehicles = vehicles.filter(vehicle => {
+    const plate = vehicle.plate.trim().toUpperCase();
+    if (seenPlates.has(plate)) return false;
+    seenPlates.add(plate);
+    return true;
+  });
+
+  return uniqueVehicles.map(vehicle => {
     const segments: PlanningSegment[] = [];
     const add = (segment: Omit<PlanningSegment, "start" | "end" | "lane">, startKey: string, endKey: string) => {
       if (endKey < first || startKey > last || endKey < startKey) return;

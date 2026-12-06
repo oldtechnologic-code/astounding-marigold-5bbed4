@@ -502,7 +502,11 @@ export function FleetSplit({
 }) {
   const reduceMotion = useReducedMotion();
   const [highlight, setHighlight] = React.useState<FleetSlice["id"] | null>(null);
-  const highlighted = slices.find(slice => slice.id === highlight);
+  /* Défense en profondeur : une source de données qui renverrait deux fois le
+     même statut produisait deux lignes de légende identiques (bug constaté en
+     production). On déduplique par identifiant avant tout calcul. */
+  const list = slices.filter((slice, index, all) => all.findIndex(candidate => candidate.id === slice.id) === index);
+  const highlighted = list.find(slice => slice.id === highlight);
   const segmentColors: Record<FleetSlice["id"], string> = {
     rented: "var(--fleet-color-rented, var(--ds-info))", reserved: "var(--fleet-color-reserved, var(--ds-reserved))",
     available: "var(--fleet-color-available, var(--ds-forest))", maintenance: "var(--fleet-color-maintenance, var(--ds-warning))",
@@ -510,7 +514,7 @@ export function FleetSplit({
   };
   const radius = 43;
   const perimeter = 2 * Math.PI * radius;
-  const segments = slices.reduce<{ start: number; length: number; slice: FleetSlice }[]>((arcs, slice) => {
+  const segments = list.reduce<{ start: number; length: number; slice: FleetSlice }[]>((arcs, slice) => {
     if (slice.count <= 0 || total <= 0) return arcs;
     const previous = arcs.at(-1);
     arcs.push({ start: previous ? previous.start + previous.length : 0, length: slice.count / total * perimeter, slice });
@@ -545,7 +549,7 @@ export function FleetSplit({
           </div>
         </div>
         <ul className="dispatch-fleet-legend">
-          {slices.map(slice => {
+          {list.map(slice => {
             const content = <>
               <span className="size-2 shrink-0 rounded-full" style={{ background: segmentColors[slice.id] }} aria-hidden="true" />
               <span>{tr(slice.label, lang)}</span>

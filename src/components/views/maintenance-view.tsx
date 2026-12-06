@@ -825,6 +825,11 @@ export function MaintenanceView({ createForVehicle }: { createForVehicle?: strin
 
   useEffect(() => {
     const signal = { cancelled: false };
+    /* Les setState de fetchMaintenanceAndVehicles arrivent tous après un
+       `await` : aucun rendu en cascade au montage. Le drapeau `signal`
+       protège les mises à jour différées, il ne s'agit pas d'un setState
+       synchrone dans l'effet (faux positif de react-hooks/set-state-in-effect). */
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void fetchMaintenanceAndVehicles(signal);
     return () => {
       signal.cancelled = true;
