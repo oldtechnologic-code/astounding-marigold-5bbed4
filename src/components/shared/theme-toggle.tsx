@@ -15,7 +15,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   const fr = lang !== "ar";
   const action = midnight
     ? (fr ? "Thème : passer à Signature" : "المظهر: التبديل إلى سيغناتور")
-    : (fr ? "Thème : passer au thème principal" : "المظهر: التبديل إلى المظهر الرئيسي");
+    : (fr ? "Thème : passer à Midnight Showroom" : "المظهر: التبديل إلى ميدنايت شوروم");
   return <button type="button" className={`studio-theme ${className}`} onClick={() => setTheme(midnight ? "signature" : "midnight")}
     title={action} aria-label={action}><Palette size={17} aria-hidden="true" />
     <span>{fr ? "Thème" : "المظهر"}</span></button>;

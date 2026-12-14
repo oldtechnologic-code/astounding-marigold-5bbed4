@@ -52,8 +52,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#0A0C0F",
+  colorScheme: "light",
+  themeColor: "#0C1627",
 };
 
 export default function RootLayout({
@@ -62,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning className="midnight bg-ck-bg text-ck-ink">
+    <html lang="fr" suppressHydrationWarning className="signature bg-ck-bg text-ck-ink">
       {/* Fond et couleur de texte du thème, définis UNE SEULE FOIS ici :
           bg-ck-bg (clair #F7F8FA · sombre #06080B) et text-ck-ink.
           Aucune page ne doit redéfinir son propre fond de page. */}
