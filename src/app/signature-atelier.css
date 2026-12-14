@@ -1,60 +1,58 @@
-/* Signature: a light workspace using the agency’s lime, ink and white palette. */
+/* Signature · palette du comptoir. Les tons métier restent indépendants. */
 html.signature:not(.dark) {
-  --signature-canvas: #f5f6f8;
+  --signature-canvas: #f3f5f8;
   --signature-paper: #fff;
-  --signature-ink: #111318;
-  --signature-muted: #626773;
-  --signature-slate: #737782;
-  --signature-navy: #060a27;
-  --signature-cyan: #38d9e8;
-  --signature-line: #e1e4e9;
-  --signature-accent: #c3ff2e;
-  --signature-accent-hover: #b3e927;
-  --signature-accent-soft: #eff8d5;
-  --arc-rail: #f8f9f6;
-  --arc-rail-raised: #eff1ec;
-  --arc-rail-ink: #171b2d;
-  --arc-rail-muted: #626571;
-  --arc-rail-line: #e0e3dd;
-  --arc-nav-selected: #c3ff2e;
-  --arc-selected-ink: #060a27;
-  --arc-identity-accent: #c3ff2e;
-  --arc-passport-ground: #060a27;
+  --signature-soft: #f2f5f8;
+  --signature-ink: #111c30;
+  --signature-muted: #5b697e;
+  --signature-navy: #0c1627;
+  --signature-line: #e2e6ec;
+  --signature-accent: #c1fa47;
+  --signature-accent-hover: color-mix(in srgb, var(--signature-accent), white 18%);
+  --signature-accent-soft: color-mix(in srgb, var(--signature-accent) 11%, var(--signature-paper));
+  --signature-night-gradient: linear-gradient(185deg, #111f34, #0a1323 70%);
+  --signature-rail-text: #a7b4c9;
+  --signature-on-navy: #eff3fb;
+  --signature-focus: #08785c;
   --arc-toolbar: #fff;
   --arc-toolbar-text: var(--signature-ink);
   --arc-toolbar-muted: var(--signature-muted);
-  --arc-toolbar-wash: #f2f4ef;
+  --arc-toolbar-wash: var(--signature-soft);
 }
 html.signature:not(.dark) .dispatch-shell {
+  background-color: var(--signature-canvas);
   --arc-tarmac: var(--signature-canvas);
   --ds-ink: var(--signature-ink);
-  --ds-text: #333744;
+  --ds-text: var(--signature-ink);
   --ds-muted: var(--signature-muted);
   --ds-subtle: var(--signature-muted);
   --ds-line: var(--signature-line);
-  --ds-line-strong: #cdd2c8;
-  --ds-brand-ink: #060a27;
+  --ds-line-strong: #ced5df;
+  --ds-brand-ink: var(--signature-ink);
   --ds-brand-solid: var(--signature-accent);
   --ds-on-brand: var(--signature-ink);
   --ds-selected: var(--signature-accent-soft);
 }
 html.signature:not(.dark) :is(.dispatch-rail,.dispatch-drawer).arc-directory {
   --arc-rail: var(--signature-navy);
-  --arc-rail-raised: #19203b;
-  --arc-rail-ink: #f5f6f8;
-  --arc-rail-muted: #b9c1d1;
-  --arc-rail-line: #313951;
-  --arc-nav-selected: var(--signature-accent);
-  --arc-selected-ink: var(--signature-ink);
-  background: var(--arc-rail);
+  --arc-rail-raised: #192234;
+  --arc-wordmark: var(--signature-on-navy);
+  --arc-rail-ink: var(--signature-rail-text);
+  --arc-rail-muted: var(--signature-rail-text);
+  --arc-rail-line: #323e52;
+  --arc-nav-selected: #ffffff12;
+  --arc-selected-ink: var(--signature-accent);
+  --arc-identity-accent: var(--signature-accent);
+  --arc-passport-ground: var(--signature-navy);
+  background: var(--signature-night-gradient);
 }
 html.signature:not(.dark) .arc-directory .rail-passport {
-  background: linear-gradient(130deg, #060a27, #161b39);
+  background: var(--signature-navy);
   border-radius: 10px;
-  box-shadow: 0 6px 16px rgb(38 58 83 / .14);
+  box-shadow: inset 0 0 0 1px var(--arc-rail-line);
 }
-html.signature:not(.dark) .arc-directory .passport-mark { color: #c3ff2e; }
-html.signature:not(.dark) .arc-directory .passport-copy small { color: #e9f9bb; }
+html.signature:not(.dark) .arc-directory .passport-mark { color: var(--signature-accent); }
+html.signature:not(.dark) .arc-directory .passport-copy small { color: var(--signature-on-navy); }
 html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page] {
   background: var(--arc-nav-selected);
   color: var(--arc-selected-ink);
@@ -62,78 +60,85 @@ html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current
   box-shadow: none;
 }
 html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page] svg { color: var(--arc-selected-ink); }
+html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page] .dispatch-nav-count {
+  background: var(--signature-accent);
+  color: var(--signature-navy);
+}
+html.signature:not(.dark) .arc-directory .dispatch-nav-group button:not([aria-current=page]) svg { color: inherit; }
 html.signature:not(.dark) .arc-directory .nav-position { width: 5px; height: 5px; border-radius: 50%; }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace {
   --ds-canvas: var(--signature-canvas);
   --ds-surface: var(--signature-paper);
   --ds-raised: var(--signature-paper);
-  --ds-sunken: #f4f5f2;
-  --ds-tint: #f4f5f2;
-  --ds-hover: #eef1e9;
+  --ds-sunken: var(--signature-canvas);
+  --ds-tint: var(--signature-canvas);
+  --ds-hover: var(--signature-line);
   --ds-line: var(--signature-line);
-  --ds-line-soft: #e9ece6;
-  --ds-line-strong: #cdd2c8;
+  --ds-line-soft: var(--signature-soft);
+  --ds-line-strong: #ced5df;
   --dispatch-line: var(--signature-line);
-  --dispatch-tint: #f4f5f2;
+  --dispatch-tint: var(--signature-canvas);
   --surface-card: var(--signature-paper);
   --surface-canvas: var(--signature-canvas);
-  --surface-subtle: #f4f5f2;
+  --surface-subtle: var(--signature-canvas);
   background: var(--signature-canvas);
 }
 html.signature:not(.dark) .dispatch-shell .dispatch-scroll { background: var(--signature-canvas); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-header.arc-mast { --arc-toolbar-muted: var(--signature-muted); }
 html.signature:not(.dark) .dispatch-shell .dispatch-header.arc-mast,
 html.signature:not(.dark) .dispatch-shell .arc-mast .dispatch-masthead { background: #fff; }
-html.signature:not(.dark) .dispatch-shell .arc-mast .dispatch-masthead .dispatch-search { background: #f5f6f3; border-color: #e2e5df; }
+html.signature:not(.dark) .dispatch-shell .arc-mast .dispatch-masthead .dispatch-search { background: var(--signature-soft); border-color: var(--signature-line); color: var(--signature-muted); }
 
-/* Dashboard: a calm instrument panel with the vehicle set into a silver field. */
+/* Dégradé du bandeau derrière le véhicule existant. */
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero {
-  background: #fff;
-  border: 1px solid #e0e3dd;
+  background: var(--signature-navy);
+  border: 1px solid var(--signature-navy);
   border-radius: 14px;
   box-shadow: 0 8px 28px -23px rgb(35 55 81 / .45);
 }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-scene { padding: 28px 30px 16px; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-panorama {
   background:
-    linear-gradient(90deg, #fff 0%, #fff 45%, rgb(255 255 255 / .4) 64%, transparent 80%),
-    repeating-linear-gradient(120deg, transparent 0 32px, rgb(85 103 53 / .07) 33px 34px),
-    linear-gradient(120deg, #f9faf7, #e7efda);
+    linear-gradient(92deg, #0c1729fa, #101d30eb 18%, #102136bb 34%, transparent 68%),
+    linear-gradient(0deg, #0a132661, transparent 45%),
+    repeating-linear-gradient(120deg, transparent 0 32px, rgb(255 255 255 / .07) 33px 34px),
+    linear-gradient(165deg, #111f34 15%, #6289aa 48%, #ffddb6 72%, #5b697e);
 }
 html.signature:not(.dark) [dir=rtl] #contenu-principal .rb-dashboard .command-panorama { transform: scaleX(-1); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle { filter: drop-shadow(0 9px 7px rgb(39 54 71 / .23)); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle > span { background: #fff; color: #5b5f69; border: 1px solid #dde2d9; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle b { color: #4d6600; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-eyebrow { color: #5b5f69; letter-spacing: .09em; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle > span { background: var(--signature-navy); color: #fff; border: 1px solid #323e52; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle b { color: var(--signature-accent); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-eyebrow { color: var(--signature-on-navy); letter-spacing: .09em; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-eyebrow > span { width: 24px; height: 3px; background: var(--signature-accent); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero h1 {
-  color: #060a27;
+  color: var(--signature-paper);
   font-family: var(--type-font-heading);
   font-size: clamp(32px, 3vw, 44px);
   font-weight: 700;
   letter-spacing: -.045em;
 }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-welcome { color: #5e626b; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-welcome { color: #e5ecf5; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero :is(.hero-movement,.hero-refresh) {
-  background: #f7f8f5;
-  color: #242838;
-  border-color: #dfe3dc;
+  background: #192234;
+  color: var(--signature-on-navy);
+  border-color: #ffffff38;
   border-radius: 9px;
 }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero :is(.hero-movement,.hero-refresh):hover:not(:disabled) { background: #edf1e8; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .hero-movement :is(strong,.hero-movement-copy span,.hero-movement-copy small) { color: #242838; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero :is(.hero-movement,.hero-refresh):hover:not(:disabled) { background: #323e52; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .hero-movement :is(strong,.hero-movement-copy span,.hero-movement-copy small) { color: var(--signature-on-navy); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .hero-create { background: var(--signature-accent); color: var(--signature-ink); border-color: var(--signature-accent); border-radius: 9px; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .hero-create:hover { background: var(--signature-accent-hover); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief { background: #f7f8f5; border-color: #dfe3dc; color: #2e3240; box-shadow: none; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief :is(h2,p,.attention-meta > :not(.attention-label),button) { color: #2e3240; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief button { border-color: #cdd2c8; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief button:hover { background: #eef1e9; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief { background: var(--signature-soft); border-color: var(--signature-line); color: var(--signature-ink); box-shadow: none; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief :is(h2,p,.attention-meta > :not(.attention-label),button) { color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief button { border-color: #ced5df; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief button:hover { background: #e2e6ec; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief[data-attention=critical] { --attention-accent: #963e36; --attention-surface: #fae4dd; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .attention-brief[data-attention=high] { --attention-accent: #80521e; --attention-surface: #f9ecd7; }
 
 /* One surface per indicator, with a quiet rule and a clear reading hierarchy. */
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi {
   background: #fff;
-  border: 1px solid #e0e3dd;
+  border: 1px solid var(--signature-line);
   border-radius: 14px;
   box-shadow: 0 6px 22px -22px rgb(39 62 89 / .55);
   padding: 16px;
@@ -142,69 +147,62 @@ html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover {
   min-height: 112px;
   padding: 0 0 13px;
   border: 0;
-  border-bottom: 1px solid #e7eae3;
+  border-bottom: 1px solid var(--signature-line);
   border-radius: 0;
   background: transparent;
 }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover::before { display: none; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover h3 { color: #5b5f69; font-size: 13px; font-weight: 600; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover .pilot-kpi-value { color: #060a27; font-weight: 700; letter-spacing: -.025em; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover .pilot-kpi-icon { background: #eff3e9; color: #303623; border-radius: 9px; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover h3 { color: var(--signature-muted); font-size: 13px; font-weight: 600; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover .pilot-kpi-value { color: var(--signature-navy); font-weight: 700; letter-spacing: -.025em; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover .pilot-kpi-icon { background: var(--signature-soft); color: var(--signature-ink); border-radius: 9px; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-details > :not(.pilot-kpi-details-label) { margin-inline: 0; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-details > :last-child:not(.pilot-kpi-details-label) { margin-bottom: 0; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi .pilot-cta-light { background: var(--signature-ink); border-color: var(--signature-ink); color: #fff; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi .pilot-cta-light:hover { background: #252b4a; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command,.ops-journal,.finance-mini,.gantt-panel) { border-color: #e0e3dd; background: #fff; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command > .priority-head,.ops-journal > .journal-bridge,.gantt-head,.finance-mini > header) { background: #f4f6f0; color: #171b2d; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-head,.journal-bridge,.gantt-head,.finance-mini > header) :is(h2,h3,p,small) { color: #2e3240; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-filter-disclosure summary { background: #f8f9f6; border-color: #dfe3dc; color: #4f535c; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command,.ops-journal,.finance-mini,.gantt-panel) { border-color: var(--signature-line); background: #fff; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command > .priority-head,.ops-journal > .journal-bridge,.gantt-head,.finance-mini > header) { background: var(--signature-soft); color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-head,.journal-bridge,.gantt-head,.finance-mini > header) :is(h2,h3,p,small) { color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-filter-disclosure summary { background: var(--signature-canvas); border-color: var(--signature-line); color: var(--signature-muted); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-controls .rb-pill-btn,.ops-journal .rb-tab-btn):is([aria-pressed=true],[aria-selected=true]) { background: var(--signature-accent); border-color: var(--signature-accent); color: var(--signature-ink); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini { --finance-current: #4d6600; --finance-previous: #898d91; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini { --finance-current: #08785c; --finance-previous: #898d91; }
 
 /* Carry the same surfaces through the registers and their summary cards. */
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.dispatch-module-header[data-variant=page],.dispatch-module-banner) {
-  background: linear-gradient(110deg, #fff 35%, #f0f3ec);
-  border-color: #e0e3dd;
+  background: linear-gradient(110deg, #fff 35%, var(--signature-canvas));
+  border-color: var(--signature-line);
   border-radius: 14px;
 }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.dispatch-filter,.dispatch-register-filters,.dispatch-register-controls,.register-result[data-slot=card],.reservation-record-card[data-slot=card],.tasrih-vehicle-card[data-slot=card],[data-sinistre-card],.module-record-card,.fleet-client-card[data-slot=card],.fleet-client-row) { background: #fff; border-color: #e0e3dd; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview { background: #f8f9f6; border-color: #e0e3dd; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.dispatch-filter,.dispatch-register-filters,.dispatch-register-controls,.register-result[data-slot=card],.reservation-record-card[data-slot=card],.tasrih-vehicle-card[data-slot=card],[data-sinistre-card],.module-record-card,.fleet-client-card[data-slot=card],.fleet-client-row) { background: #fff; border-color: var(--signature-line); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview { background: var(--signature-canvas); border-color: var(--signature-line); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.dispatch-metrics,.reservation-summary,.register-summary,.register-segments) > *,
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item { background: #f2f4ec; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item { background: var(--signature-soft); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.dispatch-metrics,.reservation-summary,.register-summary,.register-segments) > :nth-child(4n + 2),
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item:nth-child(4n + 2) { background: #f0f5e8; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item:nth-child(4n + 2) { background: var(--signature-soft); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.dispatch-metrics,.reservation-summary,.register-summary,.register-segments) > :nth-child(4n + 3),
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item:nth-child(4n + 3) { background: #f3f4ef; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.dispatch-metrics,.reservation-summary,.register-summary,.register-segments,.calendar-summary) :is(dt,dd,small,strong,b,.h-eyebrow,.h-amount-lg,.h-amount-xl,.register-card-icon,.app-icon-pill,.calendar-summary-item span) { color: #171b2d; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item:nth-child(4n + 3) { background: var(--signature-soft); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.dispatch-metrics,.reservation-summary,.register-summary,.register-segments,.calendar-summary) :is(dt,dd,small,strong,b,.h-eyebrow,.h-amount-lg,.h-amount-xl,.register-card-icon,.app-icon-pill,.calendar-summary-item span) { color: var(--signature-ink); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.register-card-icon,.app-icon-pill) { background: rgb(255 255 255 / .65); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module button.bg-brand-solid { background: var(--signature-accent); color: var(--signature-ink); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module button.bg-brand-solid:hover { background: var(--signature-accent-hover); }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-metric { --module-cover-start: #eff3e7; --module-cover-end: #f8f9f6; background: #fff; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-metric:nth-child(4n + 2) { --module-cover-start: #edf3e5; --module-cover-end: #f8faf6; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-metric:nth-child(4n + 3) { --module-cover-start: #f0f2ec; --module-cover-end: #fbfcfa; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-metric:nth-child(4n) { --module-cover-start: #f2f2ea; --module-cover-end: #fcfcf9; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-metric { --module-cover-start: var(--signature-soft); --module-cover-end: var(--signature-canvas); background: #fff; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-metric:nth-child(4n + 2) { --module-cover-start: var(--signature-soft); --module-cover-end: var(--signature-canvas); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-metric:nth-child(4n + 3) { --module-cover-start: var(--signature-soft); --module-cover-end: var(--signature-canvas); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-metric:nth-child(4n) { --module-cover-start: var(--signature-soft); --module-cover-end: var(--signature-canvas); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-metric::after { background: linear-gradient(140deg,var(--module-cover-start),var(--module-cover-end)); }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .fleet-client-avatar { background: #f0f4ea; color: #394531; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .fleet-client-avatar { background: var(--signature-soft); color: var(--signature-ink); }
 
 @media (max-width: 640px) {
   html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero { padding-inline: 0; }
   html.signature:not(.dark) #contenu-principal .rb-dashboard .command-scene { padding: 20px 16px 14px; }
   html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero h1 { font-size: 30px; }
-  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover { padding: 12px; min-height: 104px; border: 1px solid #e0e3dd; border-radius: 12px; background: #fff; }
+  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-cover { padding: 12px; min-height: 104px; border: 1px solid var(--signature-line); border-radius: 12px; background: #fff; }
 }
 html.signature:not(.dark) :lang(ar) #contenu-principal .rb-dashboard .command-hero h1 { font-family: var(--type-font-arabic); letter-spacing: normal; }
 
 /* Neon Pulse is reserved for actions and highlights; ink provides contrast. */
 html.signature:not(.dark) .dispatch-shell {
-  --ds-focus: #4d6600;
-  --ds-focus-brand: rgb(115 150 0 / .35);
-}
-html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page] {
-  border-inline-start-color: #111318;
-}
-html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page] .dispatch-nav-count {
-  background: #060a27;
-  color: #c3ff2e;
+  --ds-focus: var(--signature-focus);
+  --ds-focus-brand: rgb(8 120 92 / .35);
 }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .hero-create {
   box-shadow: 0 4px 14px rgb(94 124 0 / .16);
@@ -213,266 +211,230 @@ html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=a
   padding: 14px;
   border: 0;
   border-radius: 9px;
-  background: #c3ff2e;
+  background: var(--signature-accent);
 }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover :is(h3,.pilot-kpi-value,.pilot-kpi-of) { color: #060a27; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover .pilot-kpi-icon { background: rgb(255 255 255 / .45); color: #060a27; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-head,.journal-bridge) .module-hero-icon { background: #eef6d9; color: #24320a; border-color: #d9e7b9; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover :is(h3,.pilot-kpi-value,.pilot-kpi-of) { color: var(--signature-navy); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover .pilot-kpi-icon { background: rgb(255 255 255 / .45); color: var(--signature-navy); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-head,.journal-bridge) .module-hero-icon { background: var(--signature-accent-soft); color: var(--signature-ink); border-color: var(--signature-line); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-controls .rb-pill-btn,.ops-journal .rb-tab-btn):is([aria-pressed=true],[aria-selected=true]) > span:last-child { color: inherit; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module button.bg-brand-solid { border-color: #c3ff2e; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module button.bg-brand-solid { border-color: var(--signature-accent); }
 @media (max-width: 640px) {
   html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover { padding: 12px; }
 }
 
 /* Neutral operational surfaces keep status colors meaningful. */
 html.signature:not(.dark) #contenu-principal .rb-dashboard .ops-journal .rb-timeline-row[data-tone=brand] {
-  background: #f7f8f5;
-  border-color: #dfe3dc;
-  border-inline-start-color: #899f4b;
+  background: var(--signature-soft);
+  border-color: var(--signature-line);
+  border-inline-start-color: var(--signature-focus);
 }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .movement-art { background: #edf1e8; color: #535a50; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .movement-open { background: #060a27; color: #fff; box-shadow: 0 0 0 6px #e5e9df; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.movement-contact a,.ops-journal .journal-links button) { color: #242838; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .movement-summary { background: #f1f4eb; border-color: #dfe5d6; color: #242838; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-timeline-marker::before { background: #d5dcd1; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-timeline-footer { background: #f8f9f6; border-color: #dfe3dc; color: #343943; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-timeline-footer svg { color: #4d6600; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-timeline-footer .rb-show-more-btn { background: #edf1e8; border-color: #dfe3dc; color: #242838; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header .metric-link { background: #fff; color: #060a27; border-color: #d6dcd1; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header .metric-link:hover { background: #eff5df; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .movement-art { background: var(--signature-line); color: var(--signature-muted); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .movement-open { background: var(--signature-navy); color: #fff; box-shadow: 0 0 0 6px var(--signature-line); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.movement-contact a,.ops-journal .journal-links button) { color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .movement-summary { background: var(--signature-soft); border-color: var(--signature-line); color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-timeline-marker::before { background: var(--signature-line); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-timeline-footer { background: var(--signature-canvas); border-color: var(--signature-line); color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-timeline-footer svg { color: var(--signature-focus); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-timeline-footer .rb-show-more-btn { background: var(--signature-line); border-color: var(--signature-line); color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header .metric-link { background: #fff; color: var(--signature-navy); border-color: var(--signature-line); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header .metric-link:hover { background: var(--signature-accent-soft); }
 
 /* Portaled dialogs share the edition even though they sit outside the shell. */
 html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] {
-  --ds-focus: #4d6600;
-  --ds-focus-brand: rgb(115 150 0 / .35);
-  border-color: #dfe2dc;
+  --ds-focus: var(--signature-focus);
+  --ds-focus-brand: rgb(8 120 92 / .35);
+  border-color: var(--signature-line);
 }
 html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] > [data-slot=dialog-header] {
-  background: #f5f7f1;
-  border-color: #dfe2dc;
-  border-inline-start: 4px solid #c3ff2e;
+  background: var(--signature-canvas);
+  border-color: var(--signature-line);
+  border-inline-start: 4px solid var(--signature-accent);
 }
-html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] [data-slot=dialog-title] { color: #060a27; }
-html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid { background: #c3ff2e; color: #060a27; }
-html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid:hover { background: #b3e927; }
+html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] [data-slot=dialog-title] { color: var(--signature-navy); }
+html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid { background: var(--signature-accent); color: var(--signature-navy); }
+html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid:hover { background: var(--signature-accent-hover); }
 
 @media (min-width: 641px) and (max-width: 900px) {
   html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle { width: 25%; bottom: 78px; }
 }
 
-/* Definitive edition palette: light workspace, navy navigation, focused accents. */
-html.signature:not(.dark) {
-  --signature-accent: #c3ff2e;
-  --signature-accent-hover: #b3e927;
-  --signature-accent-soft: #eff7d9;
-  --arc-rail: #060a27;
-  --arc-rail-raised: #19203b;
-  --arc-rail-ink: #f5f6f8;
-  --arc-rail-muted: #b9c1d1;
-  --arc-rail-line: #313951;
-  --arc-nav-selected: #c3ff2e;
-  --arc-selected-ink: #111318;
-}
-html.signature:not(.dark) .dispatch-shell {
-  --ds-ink: #111318;
-  --ds-text: #343843;
-  --ds-muted: #626773;
-  --ds-subtle: #626773;
-  --ds-brand-ink: #111318;
-  --ds-on-brand: #111318;
-  --ds-brand-solid: #c3ff2e;
-  --ds-selected: #eff7d9;
-}
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace {
-  --ds-canvas: #f5f6f8;
-  --ds-surface: #fff;
-  --ds-raised: #fff;
-  --ds-sunken: #f5f6f8;
-  --ds-tint: #f5f6f8;
-  --ds-hover: #edf0f3;
-  --ds-line: #e1e4e9;
-  --ds-line-soft: #eaecf0;
-  --ds-line-strong: #cbd0d8;
-  --dispatch-line: #e1e4e9;
-  --dispatch-tint: #f5f6f8;
-  --surface-canvas: #f5f6f8;
-  --surface-card: #fff;
-  --surface-subtle: #f5f6f8;
-  background: #f5f6f8;
-}
-html.signature:not(.dark) .arc-directory .rail-passport { background: #111318; box-shadow: inset 0 0 0 1px #313951; }
-html.signature:not(.dark) .arc-directory .passport-mark { color: #c3ff2e; }
-html.signature:not(.dark) .arc-directory .passport-copy small { color: #e9f8be; }
-html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page] { background: #c3ff2e; color: #111318; border-inline-start-color: #111318; }
-html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page] svg { color: #111318; }
-html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page] .dispatch-nav-count { background: #111318; color: #c3ff2e; }
 html.signature:not(.dark) .arc-directory :is(.dispatch-nav-group button,.rail-collapse,.dispatch-plain-icon,summary):focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page]:focus-visible { outline-color: #111318; }
+html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page]:focus-visible { outline-color: var(--signature-accent); }
 
 /* The strategic revenue card and financial chart get the premium surface. */
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] {
-  background: #111318;
-  border-color: #111318;
+  background: var(--signature-navy);
+  border-color: var(--signature-navy);
   color: #fff;
 }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover { background: transparent; border-color: #393d47; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover { background: transparent; border-color: #323e52; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover :is(h3,.pilot-kpi-value) { color: #fff; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover .pilot-kpi-icon { background: #29343a; color: #38d9e8; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] :is(.pilot-kpi-context,.pilot-kpi-note,.pilot-kpi-foot) { color: #d2d7df; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-spark path { stroke: #38d9e8; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover { background: #c3ff2e; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover :is(h3,.pilot-kpi-value,.pilot-kpi-of) { color: #111318; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover .pilot-kpi-icon { background: #ffffff12; color: var(--signature-accent); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] :is(.pilot-kpi-context,.pilot-kpi-note,.pilot-kpi-foot) { color: var(--signature-on-navy); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-spark path { stroke: var(--signature-accent); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover { background: var(--signature-accent); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover :is(h3,.pilot-kpi-value,.pilot-kpi-of) { color: var(--signature-ink); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .hero-create,
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-controls .rb-pill-btn,.ops-journal .rb-tab-btn):is([aria-pressed=true],[aria-selected=true]) { background: #c3ff2e; color: #111318; border-color: #c3ff2e; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-controls .rb-pill-btn,.ops-journal .rb-tab-btn):is([aria-pressed=true],[aria-selected=true]) { background: var(--signature-accent); color: var(--signature-ink); border-color: var(--signature-accent); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini {
-  --finance-current: #38d9e8;
-  --finance-previous: #6475b9;
-  background: #111318;
-  border-color: #111318;
+  --finance-current: var(--signature-accent);
+  --finance-previous: var(--signature-rail-text);
+  background: var(--signature-navy);
+  border-color: var(--signature-navy);
   color: #fff;
 }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header { background: #111318; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header :is(h2,p,small) { color: #f5f6f8; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header .metric-link { background: #c3ff2e; border-color: #c3ff2e; color: #111318; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header .metric-link:hover { background: #b3e927; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini :is(.finance-legend,.finance-y-axis,.finance-x-axis) { color: #cdd4df; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header { background: var(--signature-navy); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header :is(h2,p,small) { color: var(--signature-on-navy); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header .metric-link { background: var(--signature-accent); border-color: var(--signature-accent); color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini > header .metric-link:hover { background: var(--signature-accent-hover); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini :is(.finance-legend,.finance-y-axis,.finance-x-axis) { color: var(--signature-on-navy); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini .finance-grid { stroke: #515b68; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini .finance-dot { stroke: #111318; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini .finance-reading { background: #20242c; border-color: #393e47; color: #fff; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini .finance-reading :is(dt,dd) { color: #f5f6f8; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini .finance-tooltip { background: #fff; color: #111318; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini .finance-dot { stroke: var(--signature-navy); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini .finance-reading { background: #192234; border-color: #323e52; color: #fff; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini .finance-reading :is(dt,dd) { color: var(--signature-on-navy); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini .finance-tooltip { background: #fff; color: var(--signature-ink); }
+
+/* Mêmes couleurs pour les deux relevés, sans toucher aux statuts de location. */
+html.signature:not(.dark) #contenu-principal .rb-dashboard .dashboard-performance {
+  --report-ink: var(--signature-ink);
+  --report-muted: var(--signature-muted);
+  --report-rule: var(--signature-line);
+  --report-header: var(--signature-night-gradient);
+  --report-wash: var(--signature-soft);
+  --report-stripe: var(--signature-canvas);
+  --report-total: var(--signature-line);
+}
+html.signature:not(.dark) #contenu-principal .rb-dashboard .dispatch-reservation-calendar {
+  --planning-ink: var(--signature-ink);
+  --planning-muted: var(--signature-muted);
+  --planning-rule: var(--signature-line);
+  --planning-header: var(--signature-night-gradient);
+  --planning-grid-head: var(--signature-soft);
+  --planning-stripe: var(--signature-canvas);
+}
 
 /* Readable neutral summary cards; selected status still has its text and count. */
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.dispatch-metrics,.reservation-summary,.register-summary,.register-segments) > *,
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item { background: #f5f6f8; border-color: #e1e4e9; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item { background: var(--signature-canvas); border-color: var(--signature-line); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.register-segments,.register-summary) > * > span:not(.register-card-icon),
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.dispatch-metrics,.reservation-summary,.register-summary,.register-segments) :is(dt,dd,small,strong,b,.h-eyebrow,.h-amount-lg,.h-amount-xl),
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=invoices] .register-overview .dispatch-metrics [data-tone] .h-amount-lg,
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item :is(span,strong) { color: #111318; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.register-card-icon,.app-icon-pill) { background: #fff; color: #111318; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview .register-segments button[aria-pressed=true] { outline-color: #637e0a; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item :is(span,strong) { color: var(--signature-ink); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.register-card-icon,.app-icon-pill) { background: #fff; color: var(--signature-ink); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview .register-segments button[aria-pressed=true] { outline-color: var(--signature-focus); }
 
 /* Detail sheets are portaled, so scope them through the page's shell. */
-html.signature:not(.dark) body:has(.dispatch-shell) .detail-overview { background: #fff; border-color: #e1e4e9; }
-html.signature:not(.dark) body:has(.dispatch-shell) .detail-overview h3 { color: #111318; }
-html.signature:not(.dark) body:has(.dispatch-shell) .detail-overview .detail-overview-item { background: #f5f6f8; color: #111318; }
-html.signature:not(.dark) body:has(.dispatch-shell) .detail-overview .detail-overview-item :is(dt,dd) { color: #111318; }
-html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid { background: #c3ff2e; color: #111318; }
-html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid:hover { background: #b3e927; }
-html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] > [data-slot=dialog-header] { background: #f5f6f8; border-inline-start-color: #c3ff2e; }
+html.signature:not(.dark) body:has(.dispatch-shell) .detail-overview { background: #fff; border-color: var(--signature-line); }
+html.signature:not(.dark) body:has(.dispatch-shell) .detail-overview h3 { color: var(--signature-ink); }
+html.signature:not(.dark) body:has(.dispatch-shell) .detail-overview .detail-overview-item { background: var(--signature-canvas); color: var(--signature-ink); }
+html.signature:not(.dark) body:has(.dispatch-shell) .detail-overview .detail-overview-item :is(dt,dd) { color: var(--signature-ink); }
+html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid { background: var(--signature-accent); color: var(--signature-ink); }
+html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid:hover { background: var(--signature-accent-hover); }
+html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] > [data-slot=dialog-header] { background: var(--signature-canvas); border-inline-start-color: var(--signature-accent); }
 @media (max-width: 640px) {
-  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover { background: #111318; border-color: #111318; }
-  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover { background: #c3ff2e; }
+  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover { background: var(--signature-navy); border-color: var(--signature-navy); }
+  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover { background: var(--signature-accent); }
 }
 
-html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini.rb-panel > header { background: #111318; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini.rb-panel > header { background: var(--signature-navy); }
 
 /* Canonical aliases also reach portaled sheets and shared primitives. */
 html.signature:not(.dark) {
-  --ds-canvas: #f5f6f8;
+  --ds-canvas: var(--signature-canvas);
   --ds-surface: #fff;
   --ds-raised: #fff;
-  --ds-sunken: #f5f6f8;
-  --ds-tint: #f5f6f8;
-  --ds-hover: #edf0f3;
-  --ds-selected: #eff7d9;
-  --ds-line: #e1e4e9;
-  --ds-line-soft: #eaecf0;
-  --ds-line-strong: #cbd0d8;
-  --ds-ink: #111318;
-  --ds-text: #343843;
+  --ds-sunken: var(--signature-canvas);
+  --ds-tint: var(--signature-canvas);
+  --ds-hover: var(--signature-line);
+  --ds-selected: var(--signature-accent-soft);
+  --ds-line: var(--signature-line);
+  --ds-line-soft: var(--signature-soft);
+  --ds-line-strong: #ced5df;
+  --ds-ink: var(--signature-ink);
+  --ds-text: var(--signature-ink);
   /* Slate is retained as a token; small text uses a darker shade for contrast. */
-  --ds-muted: #626773;
-  --ds-subtle: #626773;
-  --ds-brand: #111318;
-  --ds-brand-ink: #111318;
-  --ds-brand-700: #111318;
-  --ds-brand-800: #111318;
-  --ds-brand-solid: #c3ff2e;
-  --ds-on-brand: #111318;
-  --ds-focus: #405600;
-  --ds-focus-brand: #405600;
-  --brand-solid: #c3ff2e;
-  --brand-solid-hover: #b3e927;
-  --brand-solid-active: #a4d91c;
-  --brand-text: #111318;
-  --brand-hover: #343843;
-  --primary: #c3ff2e;
-  --primary-foreground: #111318;
-  --ring: #405600;
+  --ds-muted: var(--signature-muted);
+  --ds-subtle: var(--signature-muted);
+  --ds-brand: var(--signature-ink);
+  --ds-brand-ink: var(--signature-ink);
+  --ds-brand-700: var(--signature-ink);
+  --ds-brand-800: var(--signature-ink);
+  --ds-brand-solid: var(--signature-accent);
+  --ds-on-brand: var(--signature-ink);
+  --ds-focus: var(--signature-focus);
+  --ds-focus-brand: var(--signature-focus);
+  --brand-solid: var(--signature-accent);
+  --brand-solid-hover: var(--signature-accent-hover);
+  --brand-solid-active: color-mix(in srgb, var(--signature-accent), black 10%);
+  --brand-text: var(--signature-ink);
+  --brand-hover: var(--signature-ink);
+  --primary: var(--signature-accent);
+  --primary-foreground: var(--signature-ink);
+  --ring: var(--signature-focus);
 }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview :is(.dispatch-metrics,.reservation-summary,.register-summary,.register-segments) > :nth-child(n),
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item:nth-child(n) { background: #f5f6f8; border-color: #e1e4e9; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module] :is(.dispatch-filter,.dispatch-register-filters,.dispatch-register-controls,.register-result[data-slot=card],.reservation-record-card[data-slot=card],.tasrih-vehicle-card[data-slot=card],[data-sinistre-card],.module-record-card,.fleet-client-card[data-slot=card],.fleet-client-row) { background: #fff; border-color: #e1e4e9; }
-html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] [data-slot=dialog-footer] button.bg-ink { background: #c3ff2e; color: #111318; }
-html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] [data-slot=dialog-footer] button.bg-ink:hover { background: #b3e927; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace [data-module=calendar] .register-overview .calendar-summary-item:nth-child(n) { background: var(--signature-canvas); border-color: var(--signature-line); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module] :is(.dispatch-filter,.dispatch-register-filters,.dispatch-register-controls,.register-result[data-slot=card],.reservation-record-card[data-slot=card],.tasrih-vehicle-card[data-slot=card],[data-sinistre-card],.module-record-card,.fleet-client-card[data-slot=card],.fleet-client-row) { background: #fff; border-color: var(--signature-line); }
+html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] [data-slot=dialog-footer] button.bg-ink { background: var(--signature-accent); color: var(--signature-ink); }
+html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] [data-slot=dialog-footer] button.bg-ink:hover { background: var(--signature-accent-hover); }
 
 /* Les surfaces de registre restent claires ; les couleurs de statut sont conservées. */
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module] :is([data-slot=card]:not(.dispatch-metrics > [data-slot=card]),.module-record-card,[data-sinistre-card],.dispatch-register-controls) {
-  border-block-start: 1px solid #e1e4e9;
+  border-block-start: 1px solid var(--signature-line);
   background-image: none;
 }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .infraction-overview {
   background: #fff;
-  border-color: #e1e4e9;
+  border-color: var(--signature-line);
 }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .infraction-overview .infraction-summary > div:nth-child(n) {
-  background: #f5f6f8;
-  border-color: #e1e4e9;
+  background: var(--signature-canvas);
+  border-color: var(--signature-line);
   box-shadow: none;
 }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .infraction-overview .infraction-summary :is(.infraction-summary-label,strong,small,.studio-status-link) {
-  color: #111318;
+  color: var(--signature-ink);
 }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .infraction-overview .infraction-summary .studio-status-link { text-decoration-color: currentColor; }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .infraction-overview .infraction-summary > div:nth-child(n) .infraction-summary-icon {
   background: #fff;
-  color: #111318;
+  color: var(--signature-ink);
   box-shadow: none;
 }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .infraction-overview .infraction-summary .studio-status-link:focus-visible {
-  outline-color: #405600;
+  outline-color: var(--signature-focus);
 }
-html.signature:not(.dark) [data-slot=switch][data-state=checked] [data-slot=switch-thumb] { background: #111318; }
+html.signature:not(.dark) [data-slot=switch][data-state=checked] [data-slot=switch-thumb] { background: var(--signature-ink); }
 
 /* L'échantillon annonce la palette Signature même lorsqu'un autre thème est actif. */
-.studio-editions [data-edition=signature] i { background: linear-gradient(120deg, #060a27 0 40%, #c3ff2e 40% 65%, #f5f6f8 65%); }
+.studio-editions [data-edition=signature] i { background: linear-gradient(120deg, #0c1627 0 40%, #c1fa47 40% 65%, #f3f5f8 65%); }
 .studio-editions [data-edition=midnight] i { background: linear-gradient(120deg, #e9ecf2 0 50%, #a8d900 50% 68%, #f8f9fc 68%); }
-html.signature:not(.dark) .studio-editions button[aria-pressed=true] { outline-color: #405600; }
+html.signature:not(.dark) .studio-editions button[aria-pressed=true] { outline-color: var(--signature-focus); }
 
 html.signature:not(.dark) {
-  --cx-brand: #405600;
-  --cx-brand-soft: rgb(64 86 0 / .14);
+  --cx-brand: var(--signature-focus);
+  --cx-brand-soft: rgb(8 120 92 / .14);
 }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-panorama {
-  background:
-    linear-gradient(90deg, #fff 0%, #fff 45%, rgb(255 255 255 / .4) 64%, transparent 80%),
-    repeating-linear-gradient(120deg, transparent 0 32px, rgb(115 119 130 / .07) 33px 34px),
-    #f5f6f8;
-}
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command > .priority-head,.ops-journal > .journal-bridge,.gantt-head) { background: #f5f6f8; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi:not([data-kpi=available], [data-kpi=revenue]) .pilot-kpi-icon { background: #f5f6f8; color: #111318; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.dispatch-module-header[data-variant=page],.dispatch-module-banner) { background: linear-gradient(110deg, #fff 35%, #f5f6f8); border-color: #e1e4e9; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview { background: #fff; border-color: #e1e4e9; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command > .priority-head,.ops-journal > .journal-bridge,.gantt-head) { background: var(--signature-canvas); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi:not([data-kpi=available], [data-kpi=revenue]) .pilot-kpi-icon { background: var(--signature-canvas); color: var(--signature-ink); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.dispatch-module-header[data-variant=page],.dispatch-module-banner) { background: linear-gradient(110deg, #fff 35%, var(--signature-canvas)); border-color: var(--signature-line); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview { background: #fff; border-color: var(--signature-line); }
 
 /* Accent strokes and icons only: preserve the approved surfaces. */
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=occupancy] .pilot-kpi-icon svg,
-html.signature:not(.dark) #contenu-principal .rb-dashboard .ops-journal .journal-bridge .module-hero-icon svg { color: #6475b9; }
-html.signature:not(.dark) :is(.dispatch-rail,.dispatch-drawer).arc-directory .dispatch-nav-group button:not([aria-current=page]) svg.lucide-wrench { color: #d9a441; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .ops-journal .journal-bridge .module-hero-icon svg { color: var(--signature-muted); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .rb-panel-command .priority-timeline-row:is([data-kind=maintenance],[data-severity=medium]) .priority-timeline-icon { border-color: #d9a441; }
 
 /* Shared accents for section controls and dossier details. */
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.register-overview,.infraction-overview) :is(.register-card-icon,.infraction-summary-icon,.app-icon-pill) svg:not(:is(.lucide-triangle-alert,.lucide-shield-alert,.lucide-circle-alert,.lucide-circle-check,.lucide-circle-x,.lucide-ban,.lucide-wrench)) { color: #6475b9; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.register-overview,.infraction-overview) :is(.register-card-icon,.infraction-summary-icon,.app-icon-pill) svg:not(:is(.lucide-triangle-alert,.lucide-shield-alert,.lucide-circle-alert,.lucide-circle-check,.lucide-circle-x,.lucide-ban,.lucide-wrench)) { color: var(--signature-muted); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module svg.lucide-search:not(button svg),
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-client-avatar svg.lucide-car-front,
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-settings-tabs [role=tab] svg { color: #6475b9; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview .register-segments button[aria-pressed=true]:not(:focus-visible) { outline-color: #6475b9; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-settings-tabs [role=tab] svg { color: var(--signature-muted); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview .register-segments button[aria-pressed=true]:not(:focus-visible) { outline-color: var(--signature-muted); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.register-card-icon,.app-icon-pill):has(> svg.lucide-wrench),
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module=maintenance] .register-overview .app-icon-pill:has(> svg.lucide-clock) { outline: 1px solid #d9a441; outline-offset: 1px; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module=maintenance] button.text-info { color: #4e5d95; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module=maintenance] button.text-info > svg { color: #6475b9; }
-html.signature:not(.dark) body:has(.dispatch-shell) :is(.maintenance-icon--service,.maintenance-icon--admin) > svg { color: #6475b9; }
-html.signature:not(.dark) body:has(.dispatch-shell) .maintenance-type-chip:is(.tone-info,.tone-admin) { color: #4e5d95; }
-html.signature:not(.dark) body:has(.dispatch-shell) [role=dialog]:has(.detail-overview) :is(p,dt,dd) > svg:is(.lucide-calendar,.lucide-car,.lucide-phone,.lucide-map-pin,.lucide-user-round,.lucide-mail) { color: #6475b9; }
-html.signature:not(.dark) :is(.dispatch-rail,.dispatch-drawer).arc-directory .dispatch-nav-group button:not([aria-current=page]) svg.lucide-calendar { color: #6475b9; }
-html.signature:not(.dark) :is(.dispatch-rail,.dispatch-drawer).arc-directory .dispatch-nav-group button:not([aria-current=page]) svg.lucide-file-text { color: #38d9e8; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module=maintenance] button.text-info { color: var(--signature-muted); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module=maintenance] button.text-info > svg { color: var(--signature-muted); }
+html.signature:not(.dark) body:has(.dispatch-shell) :is(.maintenance-icon--service,.maintenance-icon--admin) > svg { color: var(--signature-muted); }
+html.signature:not(.dark) body:has(.dispatch-shell) .maintenance-type-chip:is(.tone-info,.tone-admin) { color: var(--signature-muted); }
+html.signature:not(.dark) body:has(.dispatch-shell) [role=dialog]:has(.detail-overview) :is(p,dt,dd) > svg:is(.lucide-calendar,.lucide-car,.lucide-phone,.lucide-map-pin,.lucide-user-round,.lucide-mail) { color: var(--signature-muted); }
