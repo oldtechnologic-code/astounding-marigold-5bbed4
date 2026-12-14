@@ -89,7 +89,7 @@ html.signature:not(.dark) .dispatch-shell .dispatch-header.arc-mast,
 html.signature:not(.dark) .dispatch-shell .arc-mast .dispatch-masthead { background: #fff; }
 html.signature:not(.dark) .dispatch-shell .arc-mast .dispatch-masthead .dispatch-search { background: var(--signature-soft); border-color: var(--signature-line); color: var(--signature-muted); }
 
-/* Dégradé du bandeau derrière le véhicule existant. */
+/* Le paysage du comptoir reste derrière le véhicule et les commandes existantes. */
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero {
   background: var(--signature-navy);
   border: 1px solid var(--signature-navy);
@@ -99,13 +99,12 @@ html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero {
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-scene { padding: 28px 30px 16px; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-panorama {
   background:
-    linear-gradient(92deg, #0c1729fa, #101d30eb 18%, #102136bb 34%, transparent 68%),
+    linear-gradient(92deg, #0c1729fa, #101d30eb 18%, #102136bb 34%, #10213600 64%),
     linear-gradient(0deg, #0a132661, transparent 45%),
-    repeating-linear-gradient(120deg, transparent 0 32px, rgb(255 255 255 / .07) 33px 34px),
-    linear-gradient(165deg, #111f34 15%, #6289aa 48%, #ffddb6 72%, #5b697e);
+    url("/studio/atlas-signature.webp") center / 100% 100% no-repeat;
 }
 html.signature:not(.dark) [dir=rtl] #contenu-principal .rb-dashboard .command-panorama { transform: scaleX(-1); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle { filter: drop-shadow(0 9px 7px rgb(39 54 71 / .23)); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle { filter: drop-shadow(0 9px 7px rgb(8 15 27 / .55)); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle > span { background: var(--signature-navy); color: #fff; border: 1px solid #323e52; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-vehicle b { color: var(--signature-accent); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .command-eyebrow { color: var(--signature-on-navy); letter-spacing: .09em; }
@@ -160,10 +159,10 @@ html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi-details > 
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi .pilot-cta-light { background: var(--signature-ink); border-color: var(--signature-ink); color: #fff; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi .pilot-cta-light:hover { background: #252b4a; }
 html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command,.ops-journal,.finance-mini,.gantt-panel) { border-color: var(--signature-line); background: #fff; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command > .priority-head,.ops-journal > .journal-bridge,.gantt-head,.finance-mini > header) { background: var(--signature-soft); color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command > .priority-head,.ops-journal > .journal-bridge,.gantt-head,.finance-mini > header) { background: var(--signature-paper); color: var(--signature-ink); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-head,.journal-bridge,.gantt-head,.finance-mini > header) :is(h2,h3,p,small) { color: var(--signature-ink); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .priority-filter-disclosure summary { background: var(--signature-canvas); border-color: var(--signature-line); color: var(--signature-muted); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-controls .rb-pill-btn,.ops-journal .rb-tab-btn):is([aria-pressed=true],[aria-selected=true]) { background: var(--signature-accent); border-color: var(--signature-accent); color: var(--signature-ink); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-controls .rb-pill-btn,.ops-journal .rb-tab-btn):is([aria-pressed=true],[aria-selected=true]) { background: var(--signature-accent-soft); border-color: color-mix(in srgb, var(--signature-accent), #486711 35%); color: var(--signature-ink); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini { --finance-current: #08785c; --finance-previous: #898d91; }
 
 /* Carry the same surfaces through the registers and their summary cards. */
@@ -192,6 +191,12 @@ html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .fleet-client-avatar { background: var(--signature-soft); color: var(--signature-ink); }
 
 @media (max-width: 640px) {
+  html.signature:not(.dark) #contenu-principal .rb-dashboard .command-panorama {
+    background:
+      linear-gradient(100deg, #101c31f7 2%, #0d192fb6 43%, #15233800 86%),
+      linear-gradient(0deg, var(--signature-navy), transparent 50%) top / 100% 190px no-repeat,
+      url("/studio/atlas-signature.webp") 73% top / auto 190px no-repeat;
+  }
   html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero { padding-inline: 0; }
   html.signature:not(.dark) #contenu-principal .rb-dashboard .command-scene { padding: 20px 16px 14px; }
   html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero h1 { font-size: 30px; }
@@ -211,7 +216,7 @@ html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=a
   padding: 14px;
   border: 0;
   border-radius: 9px;
-  background: var(--signature-accent);
+  background: var(--signature-accent-soft);
 }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover :is(h3,.pilot-kpi-value,.pilot-kpi-of) { color: var(--signature-navy); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover .pilot-kpi-icon { background: rgb(255 255 255 / .45); color: var(--signature-navy); }
@@ -261,21 +266,8 @@ html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] b
 html.signature:not(.dark) .arc-directory :is(.dispatch-nav-group button,.rail-collapse,.dispatch-plain-icon,summary):focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 html.signature:not(.dark) .arc-directory .dispatch-nav-group button[aria-current=page]:focus-visible { outline-color: var(--signature-accent); }
 
-/* The strategic revenue card and financial chart get the premium surface. */
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] {
-  background: var(--signature-navy);
-  border-color: var(--signature-navy);
-  color: #fff;
-}
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover { background: transparent; border-color: #323e52; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover :is(h3,.pilot-kpi-value) { color: #fff; }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover .pilot-kpi-icon { background: #ffffff12; color: var(--signature-accent); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] :is(.pilot-kpi-context,.pilot-kpi-note,.pilot-kpi-foot) { color: var(--signature-on-navy); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-spark path { stroke: var(--signature-accent); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover { background: var(--signature-accent); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover :is(h3,.pilot-kpi-value,.pilot-kpi-of) { color: var(--signature-ink); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .command-hero .hero-create,
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-controls .rb-pill-btn,.ops-journal .rb-tab-btn):is([aria-pressed=true],[aria-selected=true]) { background: var(--signature-accent); color: var(--signature-ink); border-color: var(--signature-accent); }
+/* Les indicateurs restent clairs. Le graphique reprend le bleu nuit du menu. */
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-spark path { stroke: var(--signature-focus); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini {
   --finance-current: var(--signature-accent);
   --finance-previous: var(--signature-rail-text);
@@ -331,10 +323,6 @@ html.signature:not(.dark) body:has(.dispatch-shell) .detail-overview .detail-ove
 html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid { background: var(--signature-accent); color: var(--signature-ink); }
 html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] button.bg-brand-solid:hover { background: var(--signature-accent-hover); }
 html.signature:not(.dark) body:has(.dispatch-shell) [data-slot=dialog-content] > [data-slot=dialog-header] { background: var(--signature-canvas); border-inline-start-color: var(--signature-accent); }
-@media (max-width: 640px) {
-  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover { background: var(--signature-navy); border-color: var(--signature-navy); }
-  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover { background: var(--signature-accent); }
-}
 
 html.signature:not(.dark) #contenu-principal .rb-dashboard .finance-mini.rb-panel > header { background: var(--signature-navy); }
 
@@ -415,8 +403,6 @@ html.signature:not(.dark) {
   --cx-brand: var(--signature-focus);
   --cx-brand-soft: rgb(8 120 92 / .14);
 }
-html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.rb-panel-command > .priority-head,.ops-journal > .journal-bridge,.gantt-head) { background: var(--signature-canvas); }
-html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi:not([data-kpi=available], [data-kpi=revenue]) .pilot-kpi-icon { background: var(--signature-canvas); color: var(--signature-ink); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.dispatch-module-header[data-variant=page],.dispatch-module-banner) { background: linear-gradient(110deg, #fff 35%, var(--signature-canvas)); border-color: var(--signature-line); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .register-overview { background: #fff; border-color: var(--signature-line); }
 
@@ -438,3 +424,34 @@ html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[d
 html.signature:not(.dark) body:has(.dispatch-shell) :is(.maintenance-icon--service,.maintenance-icon--admin) > svg { color: var(--signature-muted); }
 html.signature:not(.dark) body:has(.dispatch-shell) .maintenance-type-chip:is(.tone-info,.tone-admin) { color: var(--signature-muted); }
 html.signature:not(.dark) body:has(.dispatch-shell) [role=dialog]:has(.detail-overview) :is(p,dt,dd) > svg:is(.lucide-calendar,.lucide-car,.lucide-phone,.lucide-map-pin,.lucide-user-round,.lucide-mail) { color: var(--signature-muted); }
+
+/* Highlights du cockpit : réserver le citron et le bleu nuit aux KPI clés. */
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover {
+  background: var(--signature-accent);
+}
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] {
+  background: var(--signature-navy);
+  border-color: var(--signature-navy);
+  color: var(--signature-paper);
+}
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover {
+  background: transparent;
+  border-color: #323e52;
+}
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover :is(h3,.pilot-kpi-value) { color: var(--signature-paper); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-icon {
+  background: rgb(255 255 255 / .08);
+  color: var(--signature-accent);
+}
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] :is(.pilot-kpi-context,.pilot-kpi-note,.pilot-kpi-foot) { color: var(--signature-on-navy); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-spark path { stroke: var(--signature-accent); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-head,.journal-bridge) { background: var(--signature-soft); }
+html.signature:not(.dark) #contenu-principal .rb-dashboard :is(.priority-controls .rb-pill-btn,.ops-journal .rb-tab-btn):is([aria-pressed=true],[aria-selected=true]) {
+  background: var(--signature-accent);
+  border-color: var(--signature-accent);
+  color: var(--signature-ink);
+}
+@media (max-width: 640px) {
+  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=available] .pilot-kpi-cover { background: var(--signature-accent); }
+  html.signature:not(.dark) #contenu-principal .rb-dashboard .pilot-kpi[data-kpi=revenue] .pilot-kpi-cover { background: var(--signature-navy); border-color: #323e52; }
+}

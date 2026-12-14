@@ -35,7 +35,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" themes={["midnight", "signature", "vivid"]} storageKey="arc-studio-theme" defaultTheme="midnight" enableSystem={false} enableColorScheme={false}>
+      <ThemeProvider attribute="class" themes={["midnight", "signature", "vivid"]} storageKey="arc-studio-theme" defaultTheme="signature" enableSystem={false} enableColorScheme={false}>
         <I18nProvider>{children}</I18nProvider>
       </ThemeProvider>
     </QueryClientProvider>
