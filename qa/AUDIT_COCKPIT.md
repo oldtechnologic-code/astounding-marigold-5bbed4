@@ -1,0 +1,31 @@
+# Audit du cockpit Ahmed Red Cars — base #673
+
+Date de l’audit : 6 décembre 2026. Baseline locale : merge #673 (`53121c3`), branche `feature/cockpit-product-quality`. Les captures nominales ont été produites avec le harnais Playwright dans 12 combinaisons (375×812, 768×1024, 1440×1000 × FR/AR × Midnight/Signature), avant correction.
+
+## Inventaire des défauts
+
+| Défaut | Gravité | Reproduction sur la base actuelle | Cause racine vérifiée | Fichier | Correctif prévu |
+|---|---|---|---|---|---|
+| Titre/caption du relevé finance couvert par la barre de repères de l’espace de travail | P1 | Oui, capture diagnostic `qa/before/diagnostic/desktop-finances.png` : le haut du relevé est partiellement masqué | `.desk-filter` est sticky à `inset-block-start:0`, alors que la coque possède son propre masthead fixe/sticky ; l’offset n’en tient pas compte | `src/components/cockpit/workspace.css` | Aligner l’offset sticky sur la hauteur réelle du masthead et garder le repère d’ancre cohérent |
+| La couleur active du rail et des boutons de période reste lime/vert canard au lieu du bordeaux demandé | P1 | Oui, visible dans la capture finance ; les tokens de thème historiques sont encore consommés directement par la coque et les états actifs | Les sélecteurs d’élévation ne remplacent pas tous les tokens d’édition (`--board-mint`, états actifs des périodes) | `src/app/cockpit-elevation.css`, styles de coque | Remapper les états actifs sur `--vj-brand`/`--vj-brand-soft` sans modifier les thèmes fonctionnels |
+| Le rail reste sombre dans le thème Signature clair | P1 | Oui, le rail observé dans les captures Signature conserve une surface très sombre | Styles historiques ciblant le rail ont une spécificité supérieure aux surfaces génériques | `src/app/cockpit-elevation.css` | Cibler l’édition Signature claire avec une surface claire et des contrastes AA |
+| Le Gantt mobile n’expose qu’environ deux jours dans le viewport initial | P1 | Oui, `qa/before/diagnostic/mobile-gantt-rtl.png` ; une zone à défilement horizontal est présente, mais les colonnes hors champ sont peu signalées | Largeur intrinsèque de la table et de la grille des jours, sans indice visuel de progression/position au chargement | `src/app/dispatch.css`, `src/components/cockpit/fleet-planning.tsx` | Conserver le défilement horizontal (nécessaire à la grille lisible), améliorer l’indice de défilement et vérifier la colonne véhicule collante |
+| Hauteur/alignement variable des lignes Gantt quand une ligne comporte plusieurs segments | P2 | Non observé sur le snapshot démo (une seule voie par véhicule) ; cas de chevauchement reste à tester sur données live | La hauteur du track suit le nombre de voies (`gridTemplateRows`) ; le track de base a une hauteur minimale mais aucune borne uniforme | `src/app/dispatch.css`, `src/lib/cockpit/fleet-planning.ts` | Garder les libellés accessibles via focus/infobulle et stabiliser le minimum visuel, sans masquer un chevauchement réel |
+| « 3 280 MAD » en double, Disponible en double, Merlin Saurik doublé, modèles répétés/casse incohérente | P1 | Non reproduit. Ces valeurs/noms ne figurent pas dans le snapshot actuel | `dashboard-demo.ts` contient un seul revenu présenté par période, une entrée « Disponible », 8 plaques distinctes et aucun Merlin Saurik. Le JSX rend un seul `PeriodComparison`, un seul `FleetSplit`, et les clés d’action sont les IDs | `src/lib/cockpit/dashboard-demo.ts`, `src/components/cockpit/cockpit-dashboard.tsx`, `dashboard-components.tsx` | Aucun correctif spéculatif. Ajouter des assertions de non-duplication pour données de démo et lignes visibles |
+| « 8 véhicules sur 14 » alors que 12 lignes apparaissent ; incohérence flotte 10+4 | P1 | Non reproduit sur le snapshot : flotte = 27+6+3+2 = 38 ; Gantt démo = 8 lignes sur 8 | Le résumé démo flotte est recalculé avec `snapshot.fleet.reduce`; le compteur planning vient des mêmes `rows` que le rendu | `cockpit-dashboard.tsx`, `fleet-planning.tsx` | Aucun correctif métier requis sur l’échantillon nominal ; ajouter assertion de cohérence DOM/source |
+| Axe du graphe non groupé / valeur du curseur incohérente | P2 | Non reproduit sur données démo actuelles : comparaison finance formate l’axe via `Intl.NumberFormat` et n’expose le graphe quotidien que pour snapshot live | La capture de référence ne dispose pas des séries d’horodatage live du brief | `reading-charts.tsx`, `daily-revenue.tsx` | Vérifier des valeurs contrôlées par tests unitaires et couvrir le focus/tooltip avec données simulées |
+| États par panneau (loading/error/empty/partial/extreme/permission) non tous couverts dans les vues nominales | P1 | La route documente loading, error, empty, extreme ; partial est implémenté via `?state=partial`. Permission refusée dépend du contexte live et n’a pas de paramètre de démo | Le rendu global gère loading/error/empty ; les états partiels sont parfois des notices à proximité des zones concernées ; permission planning a son propre message | `cockpit-demo-view.tsx`, `cockpit-dashboard.tsx`, `fleet-planning.tsx` | QA dédiée par état sans exposer de données clients ; ajouter `aria-live`/rôle uniquement si absent |
+
+## Vérifications initiales
+
+- `npx tsc --noEmit` : succès sans sortie (baseline constatée).
+- `npm test` : 27 fichiers, 512 tests ; 497 réussis et 15 échecs tous situés dans `tests/reservation-dates.test.ts`, écarts date/heure liés au fuseau. Cet état précède toute correction produit.
+- `npm run lint` : échec préexistant unique dans `src/components/views/maintenance-view.tsx:828`, règle `react-hooks/set-state-in-effect`.
+- Aucun débordement horizontal `document/main` n’a été relevé dans la matrice nominale ; le Gantt possède son propre conteneur horizontal, attendu fonctionnellement.
+- Le CSS historique contient déjà des déclarations `!important` dans le bloc `prefers-reduced-motion` de la base ; aucune nouvelle déclaration de ce type ne sera ajoutée.
+
+## Captures de référence
+
+- Matrice complète : `qa/before/` (manifeste et 24 captures : viewport et page complète pour chacune des 12 combinaisons).
+- Diagnostic finances : `qa/before/diagnostic/desktop-finances.png`.
+- Diagnostic Gantt mobile FR/AR : `qa/before/diagnostic/mobile-gantt.png`, `qa/before/diagnostic/mobile-gantt-rtl.png`.

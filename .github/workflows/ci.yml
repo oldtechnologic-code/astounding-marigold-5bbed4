@@ -1,0 +1,66 @@
+name: CI cockpit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ahmed_red_cars
+      NEXTAUTH_SECRET: ci-only-secret-not-for-production
+      NEXTAUTH_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cockpit-ci-results
+          path: |
+            qa/after/
+            /tmp/cockpit-*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  visual-accessibility:
+    runs-on: ubuntu-latest
+    needs: quality
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ahmed_red_cars
+      NEXTAUTH_SECRET: ci-only-secret-not-for-production
+      NEXTAUTH_URL: http://localhost:3417
+      PORT: 3417
+      HOSTNAME: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Start standalone app
+        run: node .next/standalone/server.js > /tmp/cockpit-server.log 2>&1 &
+      - name: Wait for app
+        run: for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3417/cockpit >/dev/null && exit 0; sleep 2; done; cat /tmp/cockpit-server.log; exit 1
+      - run: node scripts/capture-cockpit.mjs after
+      - run: node scripts/assert-cockpit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cockpit-playwright-matrix
+          path: qa/after/
+          if-no-files-found: error
+          retention-days: 14

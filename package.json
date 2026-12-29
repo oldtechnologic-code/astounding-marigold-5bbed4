@@ -87,6 +87,7 @@
     "zod": "^4.0.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@prisma/adapter-pg": "^6.19.3",
     "@prisma/schema-engine-wasm": "^7.1.1-3.c2990dca591cba766e3b7ef5d9e8a84796e47ab7",
     "@tailwindcss/postcss": "^4",
@@ -96,6 +97,7 @@
     "bun-types": "^1.3.4",
     "eslint": "^9",
     "eslint-config-next": "^16.1.1",
+    "playwright": "^1.65.2",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.5",
     "typescript": "^5",
