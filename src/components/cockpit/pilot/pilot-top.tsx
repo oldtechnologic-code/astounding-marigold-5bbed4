@@ -12,7 +12,7 @@ import { IconTip } from "../icon-tip";
 import { InstrumentPixels } from "../instrument-pixels";
 import { FleetStatusVisual, fleetStatusColor } from "./fleet-status-visual";
 import { FleetParking, PARKING_LIMIT } from "./fleet-parking";
-import { DossierPile, DueRing } from "./billing-visuals";
+import { AverageFile, DueRing } from "./billing-visuals";
 import { animateInstrument, kpiEase } from "./instrument-motion";
 import { whatsappLink } from "@/lib/cockpit/contact-links";
 import { ajouterJours, cleJour, jourCivilMaroc } from "@/lib/date-maroc";
@@ -116,16 +116,6 @@ function RevenueTrace({ points, from, lang, scope }: { points: number[]; from: s
     </div>
     <div className="revenue-trace-caption" aria-hidden="true"><span>{dateLabel(0)}</span><span>{dateLabel(points.length - 1)}</span></div>
   </div>;
-}
-
-/** Reflet qui suit la souris ; le rendu et le mouvement réduit sont réglés en CSS. */
-function lightCard(event: React.PointerEvent<HTMLElement>) {
-  if (event.pointerType !== "mouse") return;
-  const card = (event.target as Element).closest<HTMLElement>(".pilot-kpi-card");
-  if (!card) return;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${event.clientX - box.left}px`);
-  card.style.setProperty("--my", `${event.clientY - box.top}px`);
 }
 
 function KpiCard({ as: Tag = "article", className = "", ...props }: React.ComponentPropsWithoutRef<"article"> & { as?: "article" | "section" }) {
@@ -246,7 +236,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onBill, onInvoices, o
   if (!showFleet && !showReservations && !showInvoices) return null;
 
   return (
-    <section className="pilot-kpis" aria-label={fr ? "Indicateurs clés" : "المؤشرات الرئيسية"} onPointerMove={lightCard}>
+    <section className="pilot-kpis" aria-label={fr ? "Indicateurs clés" : "المؤشرات الرئيسية"}>
       {showFleet && <KpiCard className="pilot-kpi" data-kpi="available" aria-labelledby="pilot-kpi-available">
         <h3 id="pilot-kpi-available"><span className="pilot-kpi-icon" aria-hidden="true"><CarFront size={20} /></span><span>{fr ? "Disponibilité de la flotte" : "توفر الأسطول"}</span></h3>
         <div className="pilot-fleet-stage">
@@ -315,7 +305,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onBill, onInvoices, o
       {showReservations && <KpiCard className="pilot-kpi" data-kpi="revenue" data-wide-comparison={revenue?.prevTotal != null && Math.abs(Math.round(revenue.prevTotal)) >= 10_000_000 || undefined} aria-labelledby="pilot-kpi-revenue">
         <header>
           <div className="pilot-kpi-heading">
-            <h3 id="pilot-kpi-revenue"><span className="pilot-kpi-icon" aria-hidden="true"><ArrowUpRight size={20} /></span><span>{fr ? "Encaissements" : "المبالغ المحصلة"} · {fr ? t(snapshot.period.label, lang).replace(/^./, letter => letter.toLowerCase()) : t(snapshot.period.label, lang)}</span></h3>
+            <h3 id="pilot-kpi-revenue"><span className="pilot-kpi-icon" aria-hidden="true"><ArrowUpRight size={20} /></span><span>{fr ? "Encaissements" : "المبالغ المحصلة"}<span className="sr-only"> · {fr ? t(snapshot.period.label, lang).replace(/^./, letter => letter.toLowerCase()) : t(snapshot.period.label, lang)}</span></span></h3>
             <KpiInformation lang={lang} label={fr ? "Comprendre les encaissements" : "فهم الحجوزات شاملة الضريبة"}>
               <p>{fr ? "Montant encaissé des réservations" : "المبلغ المحصل من الحجوزات"} : {revenue ? <bdi dir="ltr">{formatMAD(revenue.value)}</bdi> : "—"}</p>
               <p>{t(snapshot.period.label, lang)} : <bdi>{revenueRange}</bdi></p>
@@ -333,7 +323,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onBill, onInvoices, o
             </span>}
             {isNewRevenue && <span className="pilot-new-badge">{fr ? "Nouveau" : "جديد"}</span>}
           </div>
-          <p className="pilot-revenue-range">{revenueRange}</p>
+          <p className="pilot-revenue-range"><span className="pilot-revenue-period" aria-hidden="true">{t(snapshot.period.label, lang)} · </span><bdi>{revenueRange}</bdi></p>
           {revenue?.compareLabel && revenue.prevTotal !== 0 && !(revenue.prevTotal == null && snapshot.source === "live") && revenue.value > 0 && <p className="pilot-revenue-comparison">
             {fr && t(revenue.compareLabel, lang).startsWith("vs ") && <span>vs</span>}
             {revenue.prevTotal != null && <strong><bdi dir="ltr">{formatMAD(revenue.prevTotal)}</bdi></strong>}
@@ -355,7 +345,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onBill, onInvoices, o
           <h3 id="pilot-kpi-unbilled"><span className="pilot-kpi-icon" aria-hidden="true"><FileClock className="pilot-status-default" size={20} /><CircleCheck className="pilot-status-check" size={20} /></span><span className="pilot-kpi-title">{fr ? "À facturer" : "للفوترة"}</span></h3>
           <p className="pilot-kpi-value" data-zero={unbilled?.amount === 0 && unbilled.count === 0 && !unbilledIncomplete || undefined}>{unbilled ? <Money value={unbilled.amount} /> : "—"}</p>
           <div className="pilot-billing-status pilot-billing-count">{unbilledIncomplete ? (fr ? "Données incomplètes" : "بيانات غير مكتملة") : unbilled && <>{unbilled.count === 0 && unbilled.amount === 0 && <CircleCheck size={14} aria-hidden="true" />}{fr ? (unbilled.count === 0 && unbilled.amount === 0 ? "Aucun dossier à facturer" : `${formatCount(unbilled.count)} ${unbilled.count === 1 ? "dossier" : "dossiers"} à facturer`) : unbilled.count === 0 && unbilled.amount === 0 ? "لا توجد ملفات للفوترة" : arabicUnbilledCount(unbilled.count)}</>}</div>
-          {unbilled && unbilled.count > 0 && !unbilledIncomplete && <DossierPile count={unbilled.count} amount={unbilled.amount} lang={lang} />}
+          {unbilled && unbilled.count > 0 && !unbilledIncomplete && <AverageFile count={unbilled.count} amount={unbilled.amount} lang={lang} />}
           {unbilled && unbilled.count > 0 && onBill && <button type="button" className="pilot-billing-action" onClick={onBill}
             aria-label={fr ? (unbilled.count === 1 ? "Voir le dossier à facturer" : `Voir les ${formatCount(unbilled.count)} dossiers à facturer`) : `عرض ${arabicUnbilledCount(unbilled.count)}`}>
             <span>{fr ? (unbilled.count === 1 ? "Voir le dossier" : "Voir les dossiers") : "عرض الملفات"}</span>

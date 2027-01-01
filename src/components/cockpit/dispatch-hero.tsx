@@ -6,7 +6,7 @@ import { cleJour, jourCivilMaroc } from "@/lib/date-maroc";
 import type { DashboardSnapshot, Locale, MovementRow } from "@/lib/cockpit/dashboard-types";
 import { HERO_IMAGE, type HeroImage } from "@/lib/cockpit/hero-image";
 import { IconTip } from "./icon-tip";
-import { DayHorizon, horizonLight } from "./day-horizon";
+import { DayHorizon } from "./day-horizon";
 
 type Movement = "departures" | "returns";
 
@@ -31,7 +31,7 @@ export function DispatchHero({snapshot, lang, onNew, onRefresh, pending, stale, 
   const [missing, setMissing] = useState<{ light?: boolean; dark?: boolean }>({});
   const photo = !image || missing.light ? null : missing.dark ? { light: image.light } : image;
   // Une photo remplace la course du jour.
-  const light = photo || loading || error ? null : horizonLight(snapshot.now, lang);
+  const showHorizon = !photo && !loading && !error;
   const refreshLabel = pending ? (fr ? "Actualisation en cours" : "جارٍ التحديث") : (fr ? "Actualiser" : "تحديث");
   const availability = canViewFleet && !loading && !error && !stale && !snapshot.warnings?.includes("fleet")
     ? snapshot.kpis.find(kpi => kpi.id === "available")
@@ -41,7 +41,7 @@ export function DispatchHero({snapshot, lang, onNew, onRefresh, pending, stale, 
       ? `${formatCount(availability.value)} ${availability.value === 1 ? "véhicule disponible" : "véhicules disponibles"} sur ${formatCount(availability.totalActive)} aujourd’hui.`
       : `المركبات المتوفرة اليوم: ${formatCount(availability.value)} من أصل ${formatCount(availability.totalActive)}`
     : null;
-  return <header className="command-hero" data-photo={photo ? "" : undefined} data-phase={light?.phase} style={light?.style}>
+  return <header className="command-hero" data-photo={photo ? "" : undefined}>
     <div className="shift-heading">
       <div className="shift-console">
         <div className="shift-intro">
@@ -74,7 +74,7 @@ export function DispatchHero({snapshot, lang, onNew, onRefresh, pending, stale, 
         </div>
       </div>
       {photo && <HeroPhoto image={photo} onMissing={version => setMissing(current => current[version] ? current : { ...current, [version]: true })} />}
-      {light && <DayHorizon snapshot={snapshot} lang={lang} showMovements={showMovements} onOpen={onOpenMovement} onAgenda={onMovement} />}
+      {showHorizon && <DayHorizon snapshot={snapshot} lang={lang} showMovements={showMovements} onOpen={onOpenMovement} onAgenda={onMovement} />}
       {mobileReturn}
     </div>
     {attention}

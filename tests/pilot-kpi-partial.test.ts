@@ -176,7 +176,7 @@ it("préserve des informations accessibles sur l’occupation et les réservatio
   expect(html).toContain("Comprendre le taux d’occupation");
   expect(html).toContain("Comprendre les encaissements");
   expect(html).toContain("Occupation");
-  expect(html).toContain("Encaissements · mois en cours");
+  expect(html.replace(/<[^>]+>/g, "")).toContain("Encaissements · mois en cours");
 });
 
 it("ne crée pas d’action de navigation de facturation sans permission", () => {

@@ -1,7 +1,7 @@
 /* =====================================================================
    THÈME — couche de marque (toute l'application)
    ---------------------------------------------------------------------
-   Une couleur de marque (indigo), des neutres et trois couleurs de statut,
+   Une couleur de marque (bleu encre), des neutres et trois couleurs de statut,
    en clair et en sombre. Importée en dernier dans
    layout.tsx : elle ne redéfinit que des JETONS et la coque (rail, barre
    haute, dock). Le détail du tableau de bord vit dans
@@ -9,61 +9,45 @@
    Pour changer la marque : modifier uniquement les --aurora-*.
    ===================================================================== */
 /* Règles de couleur :
-     · une seule couleur de marque, l'indigo --aurora-indigo : actions, liens, états actifs ;
+     · une seule couleur de marque, le bleu encre --aurora-indigo (nom historique) : actions, liens, états actifs ;
      · vert, ambre, rouge : uniquement un statut (--status-*), jamais une décoration ;
-     · tout le reste est neutre ou une teinte légère de l'indigo. */
+     · tout le reste est neutre ou une teinte légère de la marque. */
 :root {
-  --aurora-indigo: #5b4ee6;
-  --aurora-indigo-hover: #4c40d0;
-  --aurora-indigo-press: #4035b4;
-  --aurora-series: #5b4ee6; /* courbe : ≥ 3:1 sur la carte */
-  --aurora-link: #5043d6;
-  --aurora-selected: #eeecfd;
+  --aurora-indigo: #24478f;
+  --aurora-indigo-hover: #1d3b79;
+  --aurora-indigo-press: #172f62;
+  --aurora-series: #2f5fb8; /* courbe : ≥ 3:1 sur la carte */
+  --aurora-link: #24509f;
+  --aurora-selected: #eaf0fa;
   /* Statuts : remplissage (≥ 3:1) et encre de texte (≥ 4,5:1) */
-  --status-success: #1f9254;
-  --status-success-ink: #14713f;
-  --status-success-soft: #e8f6ee;
-  --status-warning: #c97a0a;
-  --status-warning-ink: #8f4f00;
-  --status-warning-soft: #fdf3e1;
-  --status-danger: #d63a3a;
-  --status-danger-ink: #b0242b;
-  --status-danger-soft: #fdecec;
+  --status-success: #1f8a55;
+  --status-success-ink: #136a3e;
+  --status-success-soft: #e9f5ee;
+  --status-warning: #bd7410;
+  --status-warning-ink: #854a00;
+  --status-warning-soft: #fcf3e3;
+  --status-danger: #cf3434;
+  --status-danger-ink: #a8222a;
+  --status-danger-soft: #fcedec;
   /* Surfaces */
-  --aurora-bg: #f6f7f9;
+  --aurora-bg: #f4f5f7;
   --aurora-card: #ffffff;
-  --aurora-inset: #f6f7fa;
-  --aurora-line: #e5e7ee;
-  --aurora-line-strong: #cfd4df;
-  --aurora-text: #111729;
-  --aurora-muted: #545e74;
-  /* Nuances des cartes : une gamme voisine, azur → indigo → lavande ; la dernière suit le statut.
-     -from : coin clair, -to : coin teinté, -line : bordure, -chip : pastille d'icône, -ink : icône. */
-  --tone-hero: radial-gradient(46% 190% at 100% 0%, rgb(139 124 246 / .34), transparent 72%), radial-gradient(44% 200% at 66% 120%, rgb(96 150 246 / .22), transparent 72%), linear-gradient(100deg, #fdfdff 0%, #f5f4ff 45%, #e9e6fe 100%);
-  --tone-hero-line: #d9d5fa;
-  --tone-azure-from: #fbfdff; --tone-azure-to: #dbe7ff; --tone-azure-line: #ccdaf8; --tone-azure-chip: #cfdfff; --tone-azure-ink: #2b55b8;
-  --tone-lilac-from: #fefcff; --tone-lilac-to: #eadffe; --tone-lilac-line: #dccff6; --tone-lilac-chip: #e0d1fd; --tone-lilac-ink: #6a35c4;
-  --tone-mint-from: #fbfefc; --tone-mint-to: #d5f0e1; --tone-mint-line: #bfe3cf; --tone-mint-chip: #c5ead5; --tone-mint-ink: var(--status-success-ink);
-  --tone-sand-from: #fffdfa; --tone-sand-to: #fbe8c8; --tone-sand-line: #f0d9b2; --tone-sand-chip: #f8ddb0; --tone-sand-ink: var(--status-warning-ink);
-  --tone-rose-from: #fffcfc; --tone-rose-to: #fbdcdb; --tone-rose-line: #f2c8c7; --tone-rose-chip: #f8cdcc; --tone-rose-ink: var(--status-danger-ink);
-  /* Ciel du bandeau : aube, jour, crépuscule, nuit (-a haut, -b bas, -sun astre). */
-  --sky-dawn-a: #fbf9ff; --sky-dawn-b: #f6e9dc; --sky-dawn-sun: #f5a94c; --sky-dawn-glow: rgb(255 206 140 / .62);
-  --sky-day-a: #fbfcff; --sky-day-b: #d6e4ff; --sky-day-sun: #f6bd45; --sky-day-glow: rgb(255 226 150 / .55);
-  --sky-dusk-a: #f8f6ff; --sky-dusk-b: #d8d0fb; --sky-dusk-sun: #f59a50; --sky-dusk-glow: rgb(255 203 158 / .78);
-  --sky-night-a: #f3f3ff; --sky-night-b: #c6c8f3; --sky-night-sun: #5f58b8; --sky-night-glow: rgb(255 255 255 / .72);
-  --sky-line: rgb(91 78 230 / .16); --sky-track: rgb(64 53 180 / .42);
-  --bay-line: rgb(43 85 184 / .26); --car-glass: #e9f5ee; --sheet: #ffffff; --status-danger-solid: #c9302f;
-  --card-glint: rgb(255 255 255 / .7);
-  /* Le seul dégradé plein de la page : la carte « Encaissements ». */
-  --aurora-feature: linear-gradient(135deg, #5146dc 0%, #5b4ee6 45%, #7145e4 100%);
+  --aurora-inset: #f5f6f8;
+  --aurora-line: #e1e4ea;
+  --aurora-line-strong: #c3c9d4;
+  --aurora-text: #141a26;
+  --aurora-muted: #525c6e;
+  --status-danger-solid: #c9302f;
+  /* Aplat de marque : résumé des formulaires. */
+  --aurora-feature: #1e3a73;
   --aurora-cta: var(--aurora-indigo);
   --aurora-cta-hover: var(--aurora-indigo-hover);
-  --aurora-shadow: 0 1px 2px rgb(17 23 41 / .05);
-  --aurora-shadow-hover: 0 1px 2px rgb(17 23 41 / .05), 0 8px 24px -12px rgb(17 23 41 / .18);
+  --aurora-shadow: 0 1px 2px rgb(20 26 38 / .05);
+  --aurora-shadow-hover: 0 1px 2px rgb(20 26 38 / .06), 0 6px 16px -8px rgb(20 26 38 / .16);
   --aurora-shadow-cta: 0 1px 2px rgb(17 23 41 / .12), inset 0 1px 0 rgb(255 255 255 / .14);
   /* Anciens noms, lus par les formulaires : ramenés à la marque ou à un statut. */
   --aurora-violet: var(--aurora-indigo);
-  --aurora-blue: #8f87ee;
+  --aurora-blue: #5f8bd0;
   --aurora-blue-ink: var(--aurora-link);
   --aurora-pink: var(--status-danger);
   --aurora-pink-ink: var(--aurora-link);
@@ -73,9 +57,12 @@
   --aurora-amber-ink: var(--status-warning-ink);
 }
 :root:is(.midnight, .dark) {
-  --aurora-series: #8a80f7;
-  --aurora-link: #b0aaff;
-  --aurora-selected: #262450;
+  --aurora-indigo: #3864bd;
+  --aurora-indigo-hover: #4370ca;
+  --aurora-indigo-press: #2f57a8;
+  --aurora-series: #7ea6ee;
+  --aurora-link: #a3c0f5;
+  --aurora-selected: #1c2a45;
   --status-success: #34b273;
   --status-success-ink: #6fdba2;
   --status-success-soft: #14301f;
@@ -85,29 +72,15 @@
   --status-danger: #e5595a;
   --status-danger-ink: #ffa29d;
   --status-danger-soft: #3a1b1f;
-  --aurora-bg: #0b0d14;
-  --aurora-card: #131620;
-  --aurora-inset: #1a1e2a;
-  --aurora-line: #272c3a;
-  --aurora-line-strong: #3b4254;
-  --aurora-text: #f1f3f9;
-  --aurora-muted: #a6aec1;
-  --aurora-blue: #7d75d6;
-  --tone-hero: radial-gradient(46% 190% at 100% 0%, rgb(112 96 240 / .38), transparent 72%), radial-gradient(44% 200% at 66% 120%, rgb(56 104 200 / .22), transparent 72%), linear-gradient(100deg, #141722 0%, #191a30 50%, #211f45 100%);
-  --tone-hero-line: #34325c;
-  --tone-azure-from: #141824; --tone-azure-to: #1a2b50; --tone-azure-line: #2a3b62; --tone-azure-chip: #213a6e; --tone-azure-ink: #a5c3ff;
-  --tone-lilac-from: #161724; --tone-lilac-to: #2d2354; --tone-lilac-line: #40356a; --tone-lilac-chip: #3e3176; --tone-lilac-ink: #cbbcff;
-  --tone-mint-from: #131a1d; --tone-mint-to: #163a2b; --tone-mint-line: #25493a; --tone-mint-chip: #1c4a36; --tone-mint-ink: var(--status-success-ink);
-  --tone-sand-from: #1a181b; --tone-sand-to: #40301a; --tone-sand-line: #524026; --tone-sand-chip: #553f1e; --tone-sand-ink: var(--status-warning-ink);
-  --tone-rose-from: #1b161d; --tone-rose-to: #472228; --tone-rose-line: #5a3036; --tone-rose-chip: #5b2a30; --tone-rose-ink: var(--status-danger-ink);
-  --sky-dawn-a: #151726; --sky-dawn-b: #3a2f3d; --sky-dawn-sun: #ffbf73; --sky-dawn-glow: rgb(255 191 115 / .30);
-  --sky-day-a: #131826; --sky-day-b: #1d3668; --sky-day-sun: #ffd37a; --sky-day-glow: rgb(255 211 122 / .24);
-  --sky-dusk-a: #161628; --sky-dusk-b: #372c66; --sky-dusk-sun: #ffa163; --sky-dusk-glow: rgb(255 161 99 / .34);
-  --sky-night-a: #10121f; --sky-night-b: #1f1f4a; --sky-night-sun: #dcdcff; --sky-night-glow: rgb(160 156 255 / .26);
-  --sky-line: rgb(176 170 255 / .18); --sky-track: rgb(176 170 255 / .46);
-  --bay-line: rgb(165 195 255 / .26); --car-glass: #0f2a1f; --sheet: #2a2148;
-  --card-glint: rgb(190 184 255 / .10);
-  --aurora-feature: linear-gradient(135deg, #463bc4 0%, #5145d2 45%, #653dcd 100%);
+  --aurora-bg: #0d1016;
+  --aurora-card: #151922;
+  --aurora-inset: #1c212c;
+  --aurora-line: #2a303d;
+  --aurora-line-strong: #424a5b;
+  --aurora-text: #f0f2f6;
+  --aurora-muted: #a7afbe;
+  --aurora-blue: #6f93cf;
+  --aurora-feature: #1e3a73;
   --aurora-shadow: 0 1px 2px rgb(0 0 0 / .4);
   --aurora-shadow-hover: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px -14px rgb(0 0 0 / .8);
 }

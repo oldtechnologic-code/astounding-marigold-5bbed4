@@ -2,23 +2,14 @@ import type { CSSProperties } from "react";
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { formatCount } from "@/lib/cockpit/dashboard-cockpit";
 import type { DashboardSnapshot, Locale, MovementRow } from "@/lib/cockpit/dashboard-types";
-import { civilHour, dayPhase, formatWait, horizonStops, sunHeight, type HorizonStop } from "@/lib/cockpit/day-horizon";
+import { civilHour, formatWait, horizonStops, type HorizonStop } from "@/lib/cockpit/day-horizon";
 import { formatLateDuration } from "@/lib/cockpit/late-duration";
 import { IconTip } from "./icon-tip";
 
-const top = (hour: number) => 84 - sunHeight(hour) * 72;
-const STEPS = Array.from({ length: 97 }, (_, i) => i / 4);
-const arc = (from: number, to: number) => [from, ...STEPS.filter(h => h > from && h < to), to]
-  .map((h, i) => `${i ? "L" : "M"}${(h / 24 * 1000).toFixed(1)},${top(h).toFixed(2)}`).join(" ");
-const at = (hour: number): CSSProperties => ({ insetInlineStart: `${hour / 24 * 100}%`, top: `${top(hour)}%` });
+const track = (to: number) => `M0,50 H${(to / 24 * 1000).toFixed(1)}`;
+const at = (hour: number): CSSProperties => ({ insetInlineStart: `${hour / 24 * 100}%`, top: "50%" });
 
-/** Variables d'éclairage du bandeau : la lumière vient de la position du soleil. */
-export function horizonLight(now: string, lang: Locale) {
-  const hour = civilHour(now);
-  return hour == null ? null : { phase: dayPhase(hour), style: { "--sun": `${(lang === "fr" ? hour : 24 - hour) / 24 * 100}%` } as CSSProperties };
-}
-
-/** La journée en une ligne : le soleil avance de 0 h à 24 h, chaque départ et retour est posé à son heure. */
+/** La journée en une ligne : le repère avance de 0 h à 24 h, chaque départ et retour est posé à son heure. */
 export function DayHorizon({ snapshot, lang, showMovements, onOpen, onAgenda }: {
   snapshot: DashboardSnapshot; lang: Locale; showMovements?: boolean;
   onOpen?: (row: MovementRow) => void; onAgenda?: (kind: "departures" | "returns") => void;
@@ -53,11 +44,10 @@ export function DayHorizon({ snapshot, lang, showMovements, onOpen, onAgenda }: 
     {caption && <p className="horizon-caption">{caption}</p>}
     <div className="horizon-sky">
       <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-        <path className="horizon-ground" d="M0,48 H1000" />
-        <path className="horizon-path" d={arc(0, 24)} />
+        <path className="horizon-path" d={track(24)} />
       </svg>
       {now > 0 && <svg className="horizon-trail" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-        <path className="horizon-done" d={arc(0, now)} />
+        <path className="horizon-done" d={track(now)} />
       </svg>}
       <span className="horizon-sun" style={at(now)} aria-hidden="true" />
       {stops.map(stop => {
@@ -80,7 +70,7 @@ export function DayHorizon({ snapshot, lang, showMovements, onOpen, onAgenda }: 
       })}
     </div>
     <div className="horizon-hours" aria-hidden="true" dir={fr ? "ltr" : "rtl"}>
-      {[0, 6, 12, 18, 24].filter(h => Math.abs(h - now) > 1.6).map(h =>
+      {[0, 6, 12, 18, 24].filter(h => Math.abs(h - now) > (h % 24 ? 3 : 4)).map(h =>
         <span key={h} style={{ insetInlineStart: `${h / 24 * 100}%` }} data-edge={h === 0 ? "start" : h === 24 ? "end" : undefined}>{fr ? `${h} h` : h}</span>)}
       <span className="horizon-now" style={{ insetInlineStart: `${now / 24 * 100}%` }} data-edge={now < 1.5 ? "start" : now > 22.5 ? "end" : undefined}><bdi dir="ltr">{time.format(new Date(snapshot.now))}</bdi></span>
     </div>
