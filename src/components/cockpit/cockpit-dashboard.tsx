@@ -629,29 +629,7 @@ export function CockpitDashboard({
                   </button>
                 )}
   </>;
-  const kpis = <PilotKpis snapshot={snapshot} lang={lang} mobileFinance={isMobile && revenue ? finances : undefined} mobilePeriodControl={isMobile && revenue ? mobilePeriodControl : undefined}
-        access={{ fleet: canNavigate("vehicles"), reservations: canNavigate("reservations"), invoices: canNavigate("invoices") }}
-        onInvoices={canNavigate("invoices") ? () => onNavigate("invoices") : undefined}
-        onFleetStatus={canNavigate("vehicles") ? onFleetStatus : undefined}
-        onAvailabilitySearch={onAvailabilitySearch}
-        onNew={canNavigate("reservations") ? onNewReservation : undefined}
-        onCollections={canNavigate("invoices") ? scope => onNavigate("invoices", { kind: "collections", scope }) : undefined}
-        onBill={canNavigate("reservations") && canNavigate("invoices") ? () => {
-          billingReturnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-          setBilling(true);
-        } : undefined} />;
-  return (
-    <div className="pilot-root" data-hierarchy={attention?.kind ?? "calm"} data-lower-entry={lowerEntry || undefined} aria-busy={refreshing || undefined}>
-      {hero}
-      {billing && canNavigate("reservations") && canNavigate("invoices") && <BillingQueue lang={lang} demo={snapshot.source === "demo"} onClose={(restoreFocus = true) => {
-        setBilling(false);
-        if (restoreFocus) requestAnimationFrame(() => {
-          if (billingReturnFocus.current?.isConnected) billingReturnFocus.current.focus();
-        });
-      }} onOpen={onOpenReservation} />}
-      {!isMobile && kpis}
-      {(!isMobile || hasActionSources || canSeeMovementDetails) && <div className="shift-grid-primary">
-        {canSeeMovementDetails && (
+  const movementsPanel = canSeeMovementDetails && (
           <section id="ck-activity" data-desk-target="ck-activity-title" aria-labelledby="ck-activity-title" className="dispatch-ticket-shell">
             <Sheet open={agendaOpen} onOpenChange={setAgendaOpen}>
               <DispatchTicket rows={[...departures, ...returns]} now={snapshot.now} lang={lang} handledActions={actions} onLocateAction={locateAction} lateDepartures={lateDepartures}
@@ -859,12 +837,13 @@ export function CockpitDashboard({
               </SheetContent>
             </Sheet>
           </section>
-        )}
-
-        {(!isMobile || hasActionSources) && <section aria-labelledby="ck-actions-title" className="shift-panel operational-inbox" data-compact={visibleActionCount <= 2 || undefined} data-status={actions.length ? "pending" : !loading && !error && !hasActionWarning && hasActionSources && !stale ? "clear" : "unknown"}>
+        );
+  const prioritiesPanel = (!isMobile || hasActionSources) && <section aria-labelledby="ck-actions-title" className="shift-panel operational-inbox" data-compact={visibleActionCount <= 2 || undefined} data-status={actions.length ? "pending" : !loading && !error && !hasActionWarning && hasActionSources && !stale ? "clear" : "unknown"}>
           <InstrumentPixels />
           <header className="shift-section">
             <h2 id="ck-actions-title" tabIndex={-1}><span className="panel-heading-icon" aria-hidden="true"><TriangleAlert className="pilot-status-default" size={20} /><CircleCheck className="pilot-status-check" size={20} /></span><span className="action-heading-standard">{lang === "fr" ? "Actions prioritaires" : "إجراءات للمعالجة"}</span><span className="action-heading-clear">{lang === "fr" ? "Aucune action prioritaire" : "لا يلزم أي إجراء"}</span></h2>
+            <span className="reference-queue-clear">{fr ? "Tout est à jour pour le moment" : "كل شيء محدّث حاليًا"}</span>
+            <ChevronDown className="reference-queue-chevron" size={18} aria-hidden="true" />
             <strong role="status" dir="ltr">{formatCount(actions.length)}</strong>
           {(actions.length > FILTER_THRESHOLD || hasActiveActionFilters) && (isMobile ? (
               <DialogPrimitive.Root open={actionFiltersOpen} onOpenChange={setActionFiltersOpen}>
@@ -991,10 +970,36 @@ export function CockpitDashboard({
               )}
             </div>
           )}
-        </section>}
-
-      </div>}
-      {isMobile && kpis}
+        </section>;
+  const operations = (!isMobile || hasActionSources || canSeeMovementDetails) && (
+    <div className="shift-grid-primary">
+      {isMobile ? <>{prioritiesPanel}{movementsPanel}</> : <>{movementsPanel}{prioritiesPanel}</>}
+    </div>
+  );
+  const kpis = <PilotKpis snapshot={snapshot} lang={lang} mobileFinance={isMobile && revenue ? finances : undefined} mobilePeriodControl={isMobile && canNavigate("reservations") ? mobilePeriodControl : undefined}
+        mobileAfterMetrics={isMobile ? operations : undefined} mobileOverview={isMobile} onReservations={() => onNavigate("reservations")}
+        access={{ fleet: canNavigate("vehicles"), reservations: canNavigate("reservations"), invoices: canNavigate("invoices") }}
+        onInvoices={canNavigate("invoices") ? () => onNavigate("invoices") : undefined}
+        onFleetStatus={canNavigate("vehicles") ? onFleetStatus : undefined}
+        onAvailabilitySearch={onAvailabilitySearch}
+        onNew={canNavigate("reservations") ? onNewReservation : undefined}
+        onCollections={canNavigate("invoices") ? scope => onNavigate("invoices", { kind: "collections", scope }) : undefined}
+        onBill={canNavigate("reservations") && canNavigate("invoices") ? () => {
+          billingReturnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          setBilling(true);
+        } : undefined} />;
+  return (
+    <div className="pilot-root" data-hierarchy={attention?.kind ?? "calm"} data-lower-entry={lowerEntry || undefined} data-mobile-reference={isMobile || undefined} aria-busy={refreshing || undefined}>
+      {!isMobile && hero}
+      {billing && canNavigate("reservations") && canNavigate("invoices") && <BillingQueue lang={lang} demo={snapshot.source === "demo"} onClose={(restoreFocus = true) => {
+        setBilling(false);
+        if (restoreFocus) requestAnimationFrame(() => {
+          if (billingReturnFocus.current?.isConnected) billingReturnFocus.current.focus();
+        });
+      }} onOpen={onOpenReservation} />}
+      {kpis}
+      {isMobile && !canNavigate("reservations") && !canNavigate("invoices") && !canNavigate("vehicles") ? operations : null}
+      {!isMobile && operations}
       {snapshot.notices.length > 0 && (
         <section aria-label={lang === "fr" ? "Pour information" : "للعلم"} className="shift-notices">
           <button
@@ -1047,6 +1052,10 @@ export function CockpitDashboard({
           </div>
         </div>
       )}
+      {isMobile && <details className="reference-day-detail">
+        <summary>{fr ? "Horizon du jour" : "نظرة على اليوم"} <ChevronDown size={16} aria-hidden="true" /></summary>
+        {hero}
+      </details>}
     </div>
   );
 }

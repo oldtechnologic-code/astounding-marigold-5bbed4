@@ -4,7 +4,7 @@ import * as React from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import Image from "next/image";
-import { Building2, ChevronDown, ChevronRight, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Search, X } from "lucide-react";
+import { Building2, ChevronDown, ChevronRight, LogOut, MapPin, Menu, PanelLeftClose, PanelLeftOpen, Search, X } from "lucide-react";
 import { AppIcon } from "@/components/shared/app-icon";
 import type { Locale } from "@/lib/cockpit/dashboard-types";
 import type { NavGroup } from "./ck-shell";
@@ -231,7 +231,7 @@ export function DispatchHeader({
         </button>}
         <div className="mobile-header-brand">
           <Image src="/logo-agence.png" width={34} height={34} alt="" />
-          <div><strong>Ahmed Red Cars</strong><span><bdi>{agency}</bdi></span></div>
+          <div><strong>Ahmed Red Cars</strong><span><MapPin className="reference-location" size={12} aria-hidden="true" /><bdi>{agency}</bdi></span></div>
         </div>
         <div className="dispatch-header-context">
           {current && group && <nav className="dispatch-breadcrumb" aria-label={lang === "fr" ? "Fil d’Ariane" : "مسار التنقل"}>

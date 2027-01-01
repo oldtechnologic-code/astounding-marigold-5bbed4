@@ -1,7 +1,7 @@
 /* =====================================================================
    THÈME — couche de marque (toute l'application)
    ---------------------------------------------------------------------
-   Une couleur de marque (bleu encre), des neutres et trois couleurs de statut,
+   Une couleur de marque (indigo), des neutres et trois couleurs de statut,
    en clair et en sombre. Importée en dernier dans
    layout.tsx : elle ne redéfinit que des JETONS et la coque (rail, barre
    haute, dock). Le détail du tableau de bord vit dans
@@ -9,37 +9,41 @@
    Pour changer la marque : modifier uniquement les --aurora-*.
    ===================================================================== */
 /* Règles de couleur :
-     · une seule couleur de marque, le bleu encre --aurora-indigo (nom historique) : actions, liens, états actifs ;
+     · une seule couleur de marque, l’indigo --aurora-indigo : actions, liens, états actifs ;
      · vert, ambre, rouge : uniquement un statut (--status-*), jamais une décoration ;
      · tout le reste est neutre ou une teinte légère de la marque. */
 :root {
-  --aurora-indigo: #24478f;
-  --aurora-indigo-hover: #1d3b79;
-  --aurora-indigo-press: #172f62;
-  --aurora-series: #2f5fb8; /* courbe : ≥ 3:1 sur la carte */
-  --aurora-link: #24509f;
-  --aurora-selected: #eaf0fa;
+  --aurora-indigo: #635BFF;
+  --aurora-indigo-hover: color-mix(in srgb, var(--aurora-indigo) 86%, var(--aurora-navy));
+  --aurora-indigo-press: color-mix(in srgb, var(--aurora-indigo) 74%, var(--aurora-navy));
+  --aurora-series: var(--aurora-indigo); /* courbe : ≥ 3:1 sur la carte */
+  --aurora-link: var(--aurora-indigo-hover);
+  --aurora-selected: #F0EEFF;
+  --aurora-blue-wash: #EAF2FF;
+  --aurora-blue-soft: var(--aurora-blue-wash);
+  --aurora-cyan: #80E9FF;
+  --aurora-navy: #0A2540;
   /* Statuts : remplissage (≥ 3:1) et encre de texte (≥ 4,5:1) */
-  --status-success: #1f8a55;
+  --status-success: #16A36A;
   --status-success-ink: #136a3e;
   --status-success-soft: #e9f5ee;
-  --status-warning: #bd7410;
+  --status-warning: #E5A000;
   --status-warning-ink: #854a00;
   --status-warning-soft: #fcf3e3;
   --status-danger: #cf3434;
   --status-danger-ink: #a8222a;
   --status-danger-soft: #fcedec;
   /* Surfaces */
-  --aurora-bg: #f4f5f7;
+  --aurora-bg: #F6F8FA;
   --aurora-card: #ffffff;
-  --aurora-inset: #f5f6f8;
-  --aurora-line: #e1e4ea;
+  --aurora-inset: #F1F3F6;
+  --aurora-line: #E8ECF1;
   --aurora-line-strong: #c3c9d4;
-  --aurora-text: #141a26;
-  --aurora-muted: #525c6e;
+  --aurora-text: var(--aurora-navy);
+  --aurora-muted: #64748B;
   --status-danger-solid: #c9302f;
   /* Aplat de marque : résumé des formulaires. */
-  --aurora-feature: #1e3a73;
+  --aurora-feature: var(--aurora-indigo);
   --aurora-cta: var(--aurora-indigo);
   --aurora-cta-hover: var(--aurora-indigo-hover);
   --aurora-shadow: 0 1px 2px rgb(20 26 38 / .05);
@@ -57,12 +61,12 @@
   --aurora-amber-ink: var(--status-warning-ink);
 }
 :root:is(.midnight, .dark) {
-  --aurora-indigo: #3864bd;
-  --aurora-indigo-hover: #4370ca;
-  --aurora-indigo-press: #2f57a8;
-  --aurora-series: #7ea6ee;
-  --aurora-link: #a3c0f5;
-  --aurora-selected: #1c2a45;
+  --aurora-indigo-hover: #5147d9;
+  --aurora-indigo-press: #4339ba;
+  --aurora-series: #a29dff;
+  --aurora-link: var(--aurora-series);
+  --aurora-selected: #25234d;
+  --aurora-blue-soft: #182943;
   --status-success: #34b273;
   --status-success-ink: #6fdba2;
   --status-success-soft: #14301f;
@@ -80,7 +84,7 @@
   --aurora-text: #f0f2f6;
   --aurora-muted: #a7afbe;
   --aurora-blue: #6f93cf;
-  --aurora-feature: #1e3a73;
+  --aurora-feature: var(--aurora-indigo);
   --aurora-shadow: 0 1px 2px rgb(0 0 0 / .4);
   --aurora-shadow-hover: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px -14px rgb(0 0 0 / .8);
 }
@@ -198,3 +202,10 @@
 :root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-indigo); color: #fff; }
 :root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock button:hover .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-indigo-hover); }
 :root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock button[aria-current="page"] { color: var(--aurora-link); }
+
+/* Le dock reprend les rôles de la coque sans changer sa géométrie. */
+:root:root:is(.signature, .midnight, .dark) .dispatch-shell[data-dashboard] .mobile-dock {
+  --mobile-dock-ink: var(--aurora-text);
+  --mobile-dock-active: var(--aurora-link);
+  color: var(--mobile-dock-ink);
+}
