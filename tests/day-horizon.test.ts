@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { DispatchHero } from "@/components/cockpit/dispatch-hero";
-import { DueRing } from "@/components/cockpit/pilot/billing-visuals";
+import { AverageDossier, DueShare } from "@/components/cockpit/pilot/billing-visuals";
 import { buildDemoSnapshot } from "@/lib/cockpit/dashboard-demo";
 import { civilHour, dayPhase, formatWait, horizonStops, sunHeight } from "@/lib/cockpit/day-horizon";
 
@@ -46,9 +46,15 @@ describe("course de la journée", () => {
   });
 
   it("borne la part échue", () => {
-    const ring = (share: number | null) => renderToStaticMarkup(createElement(DueRing, { share, lang: "fr" }));
-    expect(ring(.724)).toContain("72 %");
-    expect(ring(4)).toContain("100 %");
-    expect(ring(null)).not.toContain("%<");
+    const part = (share: number | null) => renderToStaticMarkup(createElement(DueShare, { share, lang: "fr" }));
+    expect(part(.724)).toContain("72 %");
+    expect(part(4)).toContain("100 %");
+    expect(part(null)).not.toContain("%<");
+  });
+  it("n’affiche une moyenne par dossier que si elle apporte une information", () => {
+    const average = (count: number, amount: number) => renderToStaticMarkup(createElement(AverageDossier, { count, amount, lang: "fr" }));
+    expect(average(4, 2000)).toMatch(/500\sMAD/);
+    expect(average(1, 2000)).toBe("");
+    expect(average(3, 0)).toBe("");
   });
 });

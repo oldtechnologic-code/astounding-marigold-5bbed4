@@ -649,7 +649,7 @@ export function CockpitDashboard({
           if (billingReturnFocus.current?.isConnected) billingReturnFocus.current.focus();
         });
       }} onOpen={onOpenReservation} />}
-      {!isMobile && kpis}
+      {kpis}
       {(!isMobile || hasActionSources || canSeeMovementDetails) && <div className="shift-grid-primary">
         {canSeeMovementDetails && (
           <section id="ck-activity" data-desk-target="ck-activity-title" aria-labelledby="ck-activity-title" className="dispatch-ticket-shell">
@@ -994,7 +994,6 @@ export function CockpitDashboard({
         </section>}
 
       </div>}
-      {isMobile && kpis}
       {snapshot.notices.length > 0 && (
         <section aria-label={lang === "fr" ? "Pour information" : "للعلم"} className="shift-notices">
           <button

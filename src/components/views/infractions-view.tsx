@@ -330,7 +330,7 @@ export function InfractionsView({ onNavigate }: { onNavigate?: (tab: Tab) => voi
           <div><span className="workspace-stat-icon"><AppIcon name="clock" size="lg" /></span><span className="infraction-summary-label">{trUi("rstatus.active")}</span><strong>{kpis ? kpis.inProgress : "—"}</strong></div>
           <div><span className="workspace-stat-icon"><AppIcon name="checklist-done" size="lg" /></span><span className="infraction-summary-label">{trUi("ui.cloturees")}</span><strong>{kpis ? kpis.closed : "—"}</strong>{inspectStatus("CLOSED", tx("Clôturées", "مغلقة"))}</div>
         </div>
-        {summaryError && <p role="alert" className="mt-2 text-sm text-destructive">{tx("Synthèse indisponible.", "الملخص غير متاح.")} <Button variant="ghost" size="sm" onClick={() => void loadSummary()}>{tx("Réessayer", "إعادة المحاولة")}</Button></p>}
+        {summaryError && <p role="alert" className="mt-2 text-sm text-danger-text">{tx("Synthèse indisponible.", "الملخص غير متاح.")} <Button variant="ghost" size="sm" onClick={() => void loadSummary()}>{tx("Réessayer", "إعادة المحاولة")}</Button></p>}
         <details className="infraction-glossary"><summary>{tx("Comprendre les termes", "شرح المصطلحات")}</summary>
           <dl>
             <div><dt>{tx("Échéance", "الاستحقاق")}</dt><dd>{tx("Date de paiement indiquée dans le dossier.", "تاريخ الدفع المسجل في الملف.")}</dd></div>

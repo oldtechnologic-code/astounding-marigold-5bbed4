@@ -260,17 +260,17 @@ html.signature:not(.dark) {
 }
 
 /* Accent strokes and icons only: preserve the approved surfaces. */
-html.signature:not(.dark) #contenu-principal .rb-dashboard .ops-journal .journal-bridge .module-hero-icon svg { color: #6475b9; }
+html.signature:not(.dark) #contenu-principal .rb-dashboard .ops-journal .journal-bridge .module-hero-icon svg { color: var(--aurora-link); }
 html.signature:not(.dark) #contenu-principal .rb-dashboard .rb-panel-command .priority-timeline-row:is([data-kind=maintenance],[data-severity=medium]) .priority-timeline-icon { border-color: #d9a441; }
 
 /* Shared accents for section controls and dossier details. */
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .infraction-overview :is(.register-card-icon,.infraction-summary-icon,.app-icon-pill) svg:not(:is(.lucide-triangle-alert,.lucide-shield-alert,.lucide-circle-alert,.lucide-circle-check,.lucide-circle-x,.lucide-ban,.lucide-wrench)) { color: #6475b9; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .infraction-overview :is(.register-card-icon,.infraction-summary-icon,.app-icon-pill) svg:not(:is(.lucide-triangle-alert,.lucide-shield-alert,.lucide-circle-alert,.lucide-circle-check,.lucide-circle-x,.lucide-ban,.lucide-wrench)) { color: var(--aurora-link); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module svg.lucide-search:not(button svg),
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module .fleet-client-avatar svg.lucide-car-front,
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-settings-tabs [role=tab] svg { color: #6475b9; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-settings-tabs [role=tab] svg { color: var(--aurora-link); }
 html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module :is(.register-card-icon,.app-icon-pill):has(> svg.lucide-wrench) { outline: 1px solid #d9a441; outline-offset: 1px; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module=maintenance] button.text-info { color: #4e5d95; }
-html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module=maintenance] button.text-info > svg { color: #6475b9; }
-html.signature:not(.dark) body:has(.dispatch-shell) :is(.maintenance-icon--service,.maintenance-icon--admin) > svg { color: #6475b9; }
-html.signature:not(.dark) body:has(.dispatch-shell) .maintenance-type-chip:is(.tone-info,.tone-admin) { color: #4e5d95; }
-html.signature:not(.dark) body:has(.dispatch-shell) [role=dialog]:has(.detail-overview) :is(p,dt,dd) > svg:is(.lucide-calendar,.lucide-car,.lucide-phone,.lucide-map-pin,.lucide-user-round,.lucide-mail) { color: #6475b9; }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module=maintenance] button.text-info { color: var(--aurora-link); }
+html.signature:not(.dark) .dispatch-shell .dispatch-workspace .dispatch-module[data-module=maintenance] button.text-info > svg { color: var(--aurora-link); }
+html.signature:not(.dark) body:has(.dispatch-shell) :is(.maintenance-icon--service,.maintenance-icon--admin) > svg { color: var(--aurora-link); }
+html.signature:not(.dark) body:has(.dispatch-shell) .maintenance-type-chip:is(.tone-info,.tone-admin) { color: var(--aurora-link); }
+html.signature:not(.dark) body:has(.dispatch-shell) [role=dialog]:has(.detail-overview) :is(p,dt,dd) > svg:is(.lucide-calendar,.lucide-car,.lucide-phone,.lucide-map-pin,.lucide-user-round,.lucide-mail) { color: var(--aurora-link); }

@@ -1,5 +1,18 @@
 # DESIGN.md — Le système visuel ACTUEL du « Centre de pilotage »
 
+> **Mise à jour du 1er janvier 2027 : palette « Grenat et encre ».** Les mesures ci-dessous datent
+> d'avant les couches Aurora. Règles en vigueur, dans `src/app/aurora-theme.css` :
+>
+> - **grenat** (`--aurora-brand`) : le logo et l'action principale de la page ;
+> - **encre** (`--aurora-link`, `--aurora-solid`, `--hero-*`) : bandeau, liens, sélection ;
+> - **bleu acier** (`--aurora-series`) : les données, dont les véhicules loués ;
+> - **vert, ambre, rouge** (`--status-*`) : uniquement un statut ;
+> - **fond clair** : `#F2F3F4`, le même que `bg-ck-bg` (PR #769) ;
+> - **polices** : Manrope pour lire, JetBrains Mono pour plaques et références, IBM Plex Sans Arabic en arabe ;
+> - **cartes** : fond uni, rayon 12 px, bordure 1 px. Les quatre indicateurs ont la même anatomie.
+>
+> Les couples texte / fond sont vérifiés par `tests/aurora-palette.test.ts`.
+
 **Objet.** Consigner le système visuel **tel qu'il existe aujourd'hui**, mesuré sur le code réel —
 avant d'en proposer la moindre évolution. Ce document est **descriptif**, pas prescriptif : il
 enregistre, il ne redessine pas.

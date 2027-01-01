@@ -130,15 +130,11 @@ export default function LoginPage() {
     <div className="auth-page" dir={lang === "ar" ? "rtl" : "ltr"}>
       <div className="auth-background" aria-hidden="true" />
       <main className="auth-layout" id="contenu-principal">
-        <section className="auth-hero" aria-label="AhmedRedCars">
+        <section className="auth-hero" aria-label="Ahmed Red Cars">
           <header className="auth-topbar">
-            <div className="auth-brand" dir="ltr" aria-label="AhmedRedCars">
-              <svg className="auth-brand-mark" viewBox="0 0 37.5 37.5" aria-hidden="true">
-                <defs><linearGradient id="auth-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFC233" /><stop offset="1" stopColor="#F58A07" /></linearGradient></defs>
-                <rect width="37.5" height="37.5" rx="9.5" fill="#0B0B0C" />
-                <path d="M26.6 12.4a9.6 9.6 0 1 0 0 12.7" fill="none" stroke="url(#auth-amber)" strokeWidth="5.2" strokeLinecap="round" />
-              </svg>
-              <span>AhmedRedCars</span>
+            <div className="auth-brand" dir="ltr" aria-label="Ahmed Red Cars">
+              <span className="auth-brand-mark" aria-hidden="true">AR</span>
+              <span>Ahmed Red Cars</span>
             </div>
             <button type="button" className="auth-back" disabled title={copy.unavailable}>
               <span aria-hidden="true">←</span> {copy.back}
