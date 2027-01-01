@@ -12,25 +12,15 @@ export function DashboardLoading({ lang, canNavigate, period, periodLabels, onPe
   const canInvoice = canNavigate("invoices");
   return <div className="feedback-skeleton">
     <section className="pilot-kpis" aria-hidden="true">
-      {canNavigate("vehicles") && <article className="pilot-kpi feedback-fleet" data-kpi="available">
-        <h3>{fr ? "Disponibilité de la flotte" : "توفر الأسطول"}</h3>
-        <Skeleton className="feedback-value" /><Skeleton className="feedback-line" />
-        <div className="feedback-spacer" /><Skeleton className="feedback-bar" />
-        <div className="feedback-legend">{[0, 1, 2].map(i => <Skeleton key={i} className="feedback-legend-item" />)}</div>
-        <Skeleton className="feedback-action" />
+      {canNavigate("vehicles") && <article className="pilot-kpi pilot-kpi-card" data-kpi="available">
+        <h3>{fr ? "Flotte disponible" : "توفر الأسطول"}</h3><KpiShapes />
       </article>}
-      {canNavigate("vehicles") && <article className="pilot-kpi feedback-occupancy" data-kpi="occupancy">
-        <h3>{fr ? "Taux d’occupation" : "نسبة الإشغال"}</h3>
-        <div className="feedback-dial" /><Skeleton className="feedback-line" />
+      {canFinance && <article className="pilot-kpi pilot-kpi-card" data-kpi="revenue">
+        <h3>{fr ? "Encaissements" : "المبالغ المحصلة"}</h3><KpiShapes />
       </article>}
-      {canFinance && <article className="pilot-kpi feedback-revenue" data-kpi="revenue">
-        <h3>{fr ? "Réservations TTC" : "الحجوزات شاملة الضريبة"}</h3>
-        <Skeleton className="feedback-value" /><Skeleton className="feedback-line" /><Skeleton className="feedback-chart" />
-      </article>}
-      {canInvoice && <article className="pilot-kpi pilot-billing feedback-billing" data-kpi="collect">
-        {[canInvoice, canFinance && canInvoice].map((allowed, i) => allowed && <div className="feedback-billing-side" key={i}>
-          <Skeleton className="feedback-line" /><Skeleton className="feedback-value" /><Skeleton className="feedback-line" />
-        </div>)}
+      {canInvoice && <article className="pilot-kpi pilot-billing" data-kpi="collect">
+        {canFinance && <div className="pilot-billing-side pilot-kpi-card"><h3>{fr ? "À facturer" : "للفوترة"}</h3><KpiShapes /></div>}
+        <div className="pilot-billing-side pilot-kpi-card"><h3>{fr ? "Factures impayées" : "فواتير غير مسددة"}</h3><KpiShapes /></div>
       </article>}
     </section>
     <div className="shift-grid-primary" aria-hidden="true">
@@ -54,6 +44,11 @@ export function DashboardLoading({ lang, canNavigate, period, periodLabels, onPe
       <PlanningLoading />
     </section>}
   </div>;
+}
+
+/** Même anatomie que les cartes chargées : chiffre, précision, lecture visuelle. */
+function KpiShapes() {
+  return <><Skeleton className="feedback-value" /><Skeleton className="feedback-line" /><Skeleton className="feedback-chart" /></>;
 }
 
 export function PlanningLoading() {

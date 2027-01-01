@@ -68,3 +68,131 @@ body:has(.dispatch-shell) [data-slot="dialog-content"] :is(input, textarea, sele
   color: var(--aurora-muted);
 }
 .form-nav { position: sticky; inset-block-start: 0; z-index: 2; background: var(--aurora-bg); }
+
+/* =====================================================================
+   HARMONISATION DES MODULES
+   ---------------------------------------------------------------------
+   Les écrans hors tableau de bord lisaient plusieurs générations de
+   jetons (--dispatch-*, --ck-*, --vj-*, --section-*…), chacune avec ses
+   valeurs. Elles renvoient ici à la palette unique d'aurora-theme.css :
+   mêmes fonds, mêmes contours, mêmes statuts, en clair et en sombre.
+   ===================================================================== */
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .dispatch-workspace[data-active-tab]:not([data-active-tab="dashboard"]),
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .dispatch-workspace[data-active-tab]:not([data-active-tab="dashboard"]) .dispatch-module[data-module],
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .dispatch-workspace[data-active-tab]:not([data-active-tab="dashboard"]) .dispatch-module[data-module] :is(.reservation-status-group, .reservation-table),
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) :is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot="select-content"], [data-slot="dropdown-menu-content"], [data-slot="popover-content"], .dispatch-notifications),
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) [data-reservation-detail] {
+  --arc-tarmac: var(--aurora-bg); --dispatch-canvas: var(--aurora-bg);
+  --dashboard-background: var(--aurora-bg); --dashboard-card: var(--aurora-card); --dashboard-border: var(--aurora-line); --dashboard-text: var(--aurora-text); --dashboard-muted: var(--aurora-muted); --dashboard-link: var(--aurora-link); --dashboard-lime: var(--status-success);
+  --ds-fleet-available: var(--status-success); --ds-fleet-rented: var(--aurora-series); --ds-fleet-reserved: var(--aurora-series-soft); --ds-fleet-maintenance: var(--status-warning); --ds-fleet-out: var(--aurora-muted);
+  --ds-brand: var(--aurora-link); --ds-brand-ink: var(--aurora-link); --ds-hover: var(--aurora-inset);
+  --dispatch-paper: var(--aurora-card); --surface-card: var(--aurora-card); --surface-overlay: var(--aurora-card); --color-surface-card: var(--aurora-card); --ck-surface: var(--aurora-card); --color-ck-surface: var(--aurora-card); --ds-surface: var(--aurora-card); --ds-dashboard-paper: var(--aurora-card); --section-surface: var(--aurora-card); --section-dark-surface: var(--aurora-card); --section-header-start: var(--aurora-card); --section-header-end: var(--aurora-card); --section-dark-start: var(--aurora-card); --section-dark-end: var(--aurora-card); --cx-sheet-bg: var(--aurora-card); --cx-sheet-solid: var(--aurora-card); --cx-sheet-band: var(--aurora-card); --surface-field: var(--aurora-card); --tile-1: var(--aurora-card); --tile-2: var(--aurora-card); --tile-3: var(--aurora-card); --tile-4: var(--aurora-card); --tile-5: var(--aurora-card);
+  --dispatch-tint: var(--aurora-inset); --surface-hover: var(--aurora-inset); --surface-card-hover: var(--aurora-inset); --color-surface-hover: var(--aurora-inset); --surface-secondary: var(--aurora-inset); --surface-raised: var(--aurora-inset); --surface-subtle: var(--aurora-inset); --ck-sunken: var(--aurora-inset); --color-ck-sunken: var(--aurora-inset); --vj-panel-3: var(--aurora-inset); --ds-tint: var(--aurora-inset); --ds-sunken: var(--aurora-inset); --arc-toolbar-wash: var(--aurora-inset);
+  --surface-selected: var(--aurora-selected); --color-surface-selected: var(--aurora-selected); --dispatch-selected: var(--aurora-selected); --ds-selected: var(--aurora-selected); --info-soft: var(--aurora-selected); --violet-soft: var(--aurora-selected); --teal-soft: var(--aurora-selected); --ck-info-soft: var(--aurora-selected); --ck-reserved-soft: var(--aurora-selected); --ds-info-soft: var(--aurora-selected); --ds-reserved-soft: var(--aurora-selected); --info-bg: var(--aurora-selected); --violet-tint: var(--aurora-selected); --teal-tint: var(--aurora-selected); --type-client-bg: var(--aurora-selected); --type-date-bg: var(--aurora-selected);
+  --dispatch-ink: var(--aurora-text); --text-title: var(--aurora-text); --text-body: var(--aurora-text); --foreground: var(--aurora-text); --card-foreground: var(--aurora-text); --color-card-foreground: var(--aurora-text); --popover-foreground: var(--aurora-text); --ink: var(--aurora-text); --ck-ink: var(--aurora-text); --ck-text: var(--aurora-text); --color-ck-ink: var(--aurora-text); --color-ck-text: var(--aurora-text); --vj-ink: var(--aurora-text); --ds-ink: var(--aurora-text); --ds-text: var(--aurora-text); --color-ds-ink: var(--aurora-text); --tile-ink-1: var(--aurora-text); --tile-ink-2: var(--aurora-text); --tile-ink-3: var(--aurora-text); --tile-ink-4: var(--aurora-text); --tile-ink-5: var(--aurora-text); --type-money-fg: var(--aurora-text);
+  --dispatch-muted: var(--aurora-muted); --text-subtitle: var(--aurora-muted); --text-meta: var(--aurora-muted); --text-faint: var(--aurora-muted); --ck-muted: var(--aurora-muted); --ck-subtle: var(--aurora-muted); --color-ck-muted: var(--aurora-muted); --vj-muted: var(--aurora-muted); --vj-faint: var(--aurora-muted); --ds-muted: var(--aurora-muted); --ds-subtle: var(--aurora-muted); --color-ds-subtle: var(--aurora-muted); --studio-muted: var(--aurora-muted); --ds-field-placeholder: var(--aurora-muted); --type-client-fg: var(--aurora-muted); --type-date-fg: var(--aurora-muted);
+  --dispatch-line: var(--aurora-line); --border: var(--aurora-line); --line: var(--aurora-line); --color-line: var(--aurora-line); --vj-line: var(--aurora-line); --ds-line: var(--aurora-line); --studio-edge: var(--aurora-line); --section-line: var(--aurora-line); --section-dark-line: var(--aurora-line); --section-accent: var(--aurora-line); --cx-sheet-border: var(--aurora-line);
+  --ds-line-strong: var(--aurora-line-strong); --vj-line-strong: var(--aurora-line-strong); --ds-field-border: var(--aurora-line-strong);
+  --ds-focus: var(--aurora-link); --info: var(--aurora-link); --violet: var(--aurora-link); --teal: var(--aurora-link); --ck-info: var(--aurora-link); --ck-reserved: var(--aurora-link); --ds-info: var(--aurora-link); --ds-reserved: var(--aurora-link); --info-text: var(--aurora-link); --admin: var(--aurora-link);
+  --section-glow: transparent; --section-dark-glow: transparent;
+  --success-text: var(--status-success-ink); --success: var(--status-success-ink); --ck-success: var(--status-success-ink); --ds-success: var(--status-success-ink); --ds-forest: var(--status-success-ink);
+  --success-bg: var(--status-success-soft); --success-soft: var(--status-success-soft); --ck-success-soft: var(--status-success-soft); --ds-success-soft: var(--status-success-soft); --ds-forest-soft: var(--status-success-soft);
+  --success-border: color-mix(in srgb, var(--status-success) 30%, var(--status-success-soft)); --ck-success-line: color-mix(in srgb, var(--status-success) 30%, var(--status-success-soft)); --ds-success-line: color-mix(in srgb, var(--status-success) 30%, var(--status-success-soft)); --ds-forest-line: color-mix(in srgb, var(--status-success) 30%, var(--status-success-soft));
+  --success-strong: var(--status-success); --ds-forest-solid: var(--status-success);
+  --warning-text: var(--status-warning-ink); --warning: var(--status-warning-ink); --ck-warning: var(--status-warning-ink); --ds-warning: var(--status-warning-ink);
+  --warning-bg: var(--status-warning-soft); --warning-soft: var(--status-warning-soft); --ck-warning-soft: var(--status-warning-soft); --ds-warning-soft: var(--status-warning-soft);
+  --warning-border: color-mix(in srgb, var(--status-warning) 30%, var(--status-warning-soft)); --ck-warning-line: color-mix(in srgb, var(--status-warning) 30%, var(--status-warning-soft)); --ds-warning-line: color-mix(in srgb, var(--status-warning) 30%, var(--status-warning-soft));
+  --warning-strong: var(--status-warning);
+  --danger-text: var(--status-danger-ink); --danger: var(--status-danger-ink); --ck-danger: var(--status-danger-ink); --ds-danger: var(--status-danger-ink); --type-alert-fg: var(--status-danger-ink);
+  --danger-bg: var(--status-danger-soft); --danger-soft: var(--status-danger-soft); --ck-danger-soft: var(--status-danger-soft); --ds-danger-soft: var(--status-danger-soft);
+  --danger-border: color-mix(in srgb, var(--status-danger) 30%, var(--status-danger-soft)); --ck-danger-line: color-mix(in srgb, var(--status-danger) 30%, var(--status-danger-soft)); --ds-danger-line: color-mix(in srgb, var(--status-danger) 30%, var(--status-danger-soft));
+  --danger-strong: var(--status-danger);
+  --info-border: color-mix(in srgb, var(--aurora-series) 28%, var(--aurora-selected)); --ds-info-line: color-mix(in srgb, var(--aurora-series) 28%, var(--aurora-selected)); --ds-reserved-line: color-mix(in srgb, var(--aurora-series) 28%, var(--aurora-selected));
+  --info-strong: var(--aurora-series); --violet-strong: var(--aurora-series); --ds-info-solid: var(--aurora-series); --ds-reserved-solid: var(--aurora-series);
+}
+
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .dispatch-workspace .dispatch-module[data-module] {
+  /* Motif de pixels retiré : il passait derrière les chiffres sans rien dire. */
+  & :is(.fleet-vehicle-card, .fleet-vehicle-row, .reservation-record-card, .register-result, .tasrih-vehicle-card, [data-sinistre-card],
+    .register-maintenance-result, .module-record-card, .calendar-mobile-vehicle, .infraction-result, .workspace-overview, .workspace-metric-strip, .fleet-record-body)::after { content: none; }
+
+  /* Une seule forme de carte. */
+  & :is(.workspace-overview, .workspace-metric-strip, .dispatch-filter, .dispatch-register-controls, .register-result, .module-record-card, [data-sinistre-card],
+    .reservation-record-card, .fleet-client-card, .fleet-vehicle-card, .tasrih-vehicle-card, .studio-ledger, .fleet-table, .reservation-table, .maintenance-table, .maintenance-filter-panel) {
+    border: 1px solid var(--aurora-line);
+    border-radius: 12px;
+    background: var(--aurora-card);
+    box-shadow: var(--aurora-shadow);
+  }
+  & :is(.register-result, .module-record-card, [data-sinistre-card]):hover { border-color: var(--aurora-line-strong); box-shadow: var(--aurora-shadow-hover); }
+
+  /* Titres et montants : même famille, mêmes chiffres alignés que le tableau de bord. */
+  & :is(h1, h2, h3) { font-family: var(--type-font-heading); letter-spacing: -.02em; }
+  & :is(.workspace-metric-value, .workspace-stats dd, .workspace-stats strong) { font-family: var(--type-font-ui); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+  & .workspace-metric-label { font-weight: 600; letter-spacing: 0; }
+
+  /* Statuts des indicateurs. */
+  & .workspace-metric[data-tone="success"] .workspace-metric-value { color: var(--status-success-ink); }
+  & .workspace-metric[data-tone="warning"] .workspace-metric-value { color: var(--status-warning-ink); }
+  & .workspace-metric[data-tone="danger"] .workspace-metric-value { color: var(--status-danger-ink); }
+  & .workspace-metric[data-tone="info"] .workspace-metric-value { color: var(--aurora-link); }
+  & button.workspace-metric[aria-pressed="true"] { background: var(--aurora-selected); box-shadow: inset 0 -2px 0 var(--aurora-brand); }
+  & button.workspace-metric[aria-pressed="true"]::after { content: none; }
+
+  /* Tableaux. */
+  & table thead :is(tr, th) { background: var(--aurora-inset); color: var(--aurora-muted); }
+  & table :is(tr, th, td) { border-color: var(--aurora-line); }
+  & table tbody tr { background: transparent; }
+  & table tbody tr:hover { background: var(--aurora-inset); }
+
+  /* Champs et sélecteurs de vue. */
+  & :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea, [data-slot="select-trigger"]) { border-color: var(--aurora-line-strong); background-color: var(--aurora-card); color: var(--aurora-text); }
+  & .workspace-view-switch { background: var(--aurora-inset); box-shadow: inset 0 0 0 1px var(--aurora-line); }
+
+  & [data-slot="card"] { border-color: var(--aurora-line); box-shadow: var(--aurora-shadow); }
+  & .workspace-stats, & .workspace-stats > * { border-color: var(--aurora-line); box-shadow: none; }
+  & [data-slot="separator"] { background: var(--aurora-line); }
+  & [aria-pressed="true"].shadow-sm { box-shadow: 0 0 0 1px var(--aurora-line), var(--aurora-shadow); }
+  & .h-ref { font-family: var(--type-font-ui); font-variant-numeric: lining-nums tabular-nums; }
+  & .maintenance-check-adblue { color: var(--aurora-text); }
+
+  /* Mobile : « disponible » et « vérifié » sont des statuts, donc verts. */
+  & .fleet-mobile-distribution [data-status="rented"] { background: var(--aurora-series); }
+  & .fleet-mobile-distribution [data-status="maintenance"], & .clients-mobile-track > span:not([data-verified]) { background: var(--status-warning); }
+  & .fleet-mobile-card[data-status="available"] .status-chip, & .client-mobile-badge[data-tone="verified"] { background: var(--status-success-soft); color: var(--status-success-ink); }
+
+  /* Calendrier : aujourd'hui en bleu acier, le rouge reste réservé aux retards.
+     Une pastille de légende et sa barre partagent enfin la même teinte. */
+  & .calendar-workspace.calendar-workspace {
+    --calendar-accent: var(--aurora-series);
+    --calendar-today: color-mix(in srgb, var(--aurora-series) 10%, var(--aurora-card));
+    & .calendar-selected-date.calendar-selected-date[aria-current="date"] { background: var(--aurora-solid); color: var(--aurora-on-solid); }
+    & .calendar-selected-date[aria-current="date"] .text-ck-on-ink { color: inherit; }
+    & .calendar-selected-date[aria-current="date"] [class*="bg-ck-on-ink"] { background: currentColor; }
+    & .calendar-tone-confirmed { background: #2c5a8e; color: #fff; }
+    & .calendar-tone-active { background: #1f7a51; color: #fff; }
+    & .calendar-tone-completed { background: #5b6675; color: #fff; }
+    & .calendar-tone-pending { background: #edc07a; color: #2b1c05; }
+    & .calendar-tone-danger { background: #b83224; color: #fff; }
+    & .calendar-tone-maintenance { background: #93570f; color: #fff; }
+    & .calendar-event[data-status="maintenance"] { background: repeating-linear-gradient(135deg, #854d0b 0 5px, #93570f 5px 8px); }
+    & .calendar-event { border-color: transparent; border-inline-start-color: rgb(255 255 255 / .55); border-radius: 8px; }
+  }
+}
+:root:is(.midnight, .dark) .dispatch-workspace :is(input, select) { color-scheme: dark; }
+
+/* Menus et panneaux ouverts par-dessus la page : même surface que les cartes. */
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) :is([data-slot="popover-content"], .dispatch-notifications) { border: 1px solid var(--aurora-line); border-radius: 12px; background: var(--aurora-card); color: var(--aurora-text); box-shadow: 0 16px 40px -16px rgb(0 0 0 / .4); }
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) .dispatch-agenda[data-slot="sheet-content"] { --inset: 24px; --pilot-plot: var(--aurora-link); --pilot-warning: var(--status-warning-ink); --pilot-danger: var(--status-danger-ink); background: var(--aurora-card); color: var(--aurora-text); }
+/* Récapitulatif sur encre : tout son texte est clair, y compris les libellés. */
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) .form-summary { --aurora-text: var(--hero-text); --aurora-muted: var(--hero-muted); }
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) .form-summary :is(h3, p, span, strong, small, dt, dd, svg, div) { color: var(--hero-text); }
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .mobile-more-sheet .mobile-menu-icon { background: var(--aurora-selected); color: var(--aurora-link); }
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .mobile-more-sheet .mobile-menu-icon svg { color: inherit; }
+/* Aperçu des thèmes : les pastilles montrent la palette réellement appliquée. */
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .studio-editions [data-edition="signature"] i { background: linear-gradient(120deg, #17263b 0 40%, #8e1b2b 40% 62%, #f2f3f4 62%); }
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .studio-editions [data-edition="midnight"] i { background: linear-gradient(120deg, #0b0d11 0 40%, #a8273d 40% 62%, #20334f 62%); }
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .studio-editions button[aria-pressed="true"] { outline: 2px solid var(--aurora-link); }
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .studio-current-edition { background: var(--aurora-selected); color: var(--aurora-link); }
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) .billing-queue :is(.billing-total, .billing-list, li) { border-color: var(--aurora-line); }
+:root:root:root:root:root:root:is(.signature, .midnight, .dark) .dispatch-module[data-module="settings"] [role="tab"] svg { color: inherit; }

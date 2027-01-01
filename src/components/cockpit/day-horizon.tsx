@@ -80,7 +80,7 @@ export function DayHorizon({ snapshot, lang, showMovements, onOpen, onAgenda }: 
       })}
     </div>
     <div className="horizon-hours" aria-hidden="true" dir={fr ? "ltr" : "rtl"}>
-      {[0, 6, 12, 18, 24].filter(h => Math.abs(h - now) > 1.6).map(h =>
+      {[0, 6, 12, 18, 24].filter(h => Math.abs(h - now) > 2.6).map(h =>
         <span key={h} style={{ insetInlineStart: `${h / 24 * 100}%` }} data-edge={h === 0 ? "start" : h === 24 ? "end" : undefined}>{fr ? `${h} h` : h}</span>)}
       <span className="horizon-now" style={{ insetInlineStart: `${now / 24 * 100}%` }} data-edge={now < 1.5 ? "start" : now > 22.5 ? "end" : undefined}><bdi dir="ltr">{time.format(new Date(snapshot.now))}</bdi></span>
     </div>

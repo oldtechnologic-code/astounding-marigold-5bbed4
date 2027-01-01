@@ -81,7 +81,7 @@ it.each([0, 1, 15, 23, 50, 75, 99, 100])("affiche le taux métier de %s %% avec 
   const card = html.split('data-kpi="occupancy"')[1].split("</article>")[0];
   expect(card).toContain(`${value} %`);
   expect(card).not.toContain('class="dial-progress"');
-  expect(card).toContain("Comprendre le taux d’occupation");
+  expect(html).toContain("Comprendre le taux d’occupation");
   if (value === 0) expect(card).toContain("Aucun véhicule utilisable");
 });
 
@@ -176,7 +176,7 @@ it("préserve des informations accessibles sur l’occupation et les réservatio
   expect(html).toContain("Comprendre le taux d’occupation");
   expect(html).toContain("Comprendre les encaissements");
   expect(html).toContain("Occupation");
-  expect(html).toContain("Encaissements · mois en cours");
+  expect(html.replace(/<[^>]+>/g, "")).toContain("Encaissements · Mois en cours");
 });
 
 it("ne crée pas d’action de navigation de facturation sans permission", () => {

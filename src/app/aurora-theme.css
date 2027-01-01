@@ -1,69 +1,80 @@
 /* =====================================================================
    THÈME — couche de marque (toute l'application)
    ---------------------------------------------------------------------
-   Une couleur de marque (indigo), des neutres et trois couleurs de statut,
-   en clair et en sombre. Importée en dernier dans
-   layout.tsx : elle ne redéfinit que des JETONS et la coque (rail, barre
-   haute, dock). Le détail du tableau de bord vit dans
-   components/cockpit/aurora.css.
-   Pour changer la marque : modifier uniquement les --aurora-*.
+   Palette « Grenat et encre » : le grenat du logo, une encre bleu nuit,
+   des neutres froids et trois couleurs de statut, en clair et en sombre.
+   Importée en dernier dans layout.tsx : elle ne redéfinit que des JETONS
+   et la coque (rail, barre haute, dock). Le détail du tableau de bord vit
+   dans components/cockpit/aurora.css, celui des modules dans
+   aurora-modules.css.
+   Pour changer la marque : modifier uniquement les --aurora-brand*.
    ===================================================================== */
 /* Règles de couleur :
-     · une seule couleur de marque, l'indigo --aurora-indigo : actions, liens, états actifs ;
-     · vert, ambre, rouge : uniquement un statut (--status-*), jamais une décoration ;
-     · tout le reste est neutre ou une teinte légère de l'indigo. */
+     · grenat --aurora-brand : l'identité et l'action principale de la page, une seule à la fois ;
+     · encre --aurora-link / --aurora-selected : liens, sélection, état actif ;
+     · bleu acier --aurora-series : les données (courbes, véhicules loués) ;
+     · vert, ambre, rouge --status-* : uniquement un statut, jamais une décoration.
+       Le rouge de statut tire vers l'orangé pour ne pas se confondre avec le grenat. */
 :root {
-  --aurora-indigo: #5b4ee6;
-  --aurora-indigo-hover: #4c40d0;
-  --aurora-indigo-press: #4035b4;
-  --aurora-series: #5b4ee6; /* courbe : ≥ 3:1 sur la carte */
-  --aurora-link: #5043d6;
-  --aurora-selected: #eeecfd;
+  --aurora-brand: #8e1b2b;
+  --aurora-brand-hover: #761523;
+  --aurora-brand-press: #5f101b;
+  /* Bouton plein secondaire : encre pleine, jamais deux grenats côte à côte. */
+  --aurora-solid: #1b2a41;
+  --aurora-solid-hover: #111c2e;
+  --aurora-on-solid: #ffffff;
+  --aurora-series: #2e5f95; /* courbe : ≥ 3:1 sur la carte */
+  --aurora-series-soft: #7295bd;
+  --aurora-link: #1f4068;
+  --aurora-selected: #e9eff6;
   /* Statuts : remplissage (≥ 3:1) et encre de texte (≥ 4,5:1) */
-  --status-success: #1f9254;
-  --status-success-ink: #14713f;
-  --status-success-soft: #e8f6ee;
-  --status-warning: #c97a0a;
-  --status-warning-ink: #8f4f00;
-  --status-warning-soft: #fdf3e1;
-  --status-danger: #d63a3a;
-  --status-danger-ink: #b0242b;
-  --status-danger-soft: #fdecec;
+  --status-success: #23875a;
+  --status-success-ink: #14683f;
+  --status-success-soft: #e7f4ed;
+  --status-warning: #bf7410;
+  --status-warning-ink: #854a04;
+  --status-warning-soft: #fcf1de;
+  --status-danger: #d13a2a;
+  --status-danger-ink: #a92717;
+  --status-danger-soft: #fdeeea;
+  --status-danger-solid: #c43222;
   /* Surfaces */
-  --aurora-bg: #f6f7f9;
+  --aurora-bg: #f2f3f4;
   --aurora-card: #ffffff;
-  --aurora-inset: #f6f7fa;
-  --aurora-line: #e5e7ee;
-  --aurora-line-strong: #cfd4df;
-  --aurora-text: #111729;
-  --aurora-muted: #545e74;
-  /* Nuances des cartes : une gamme voisine, azur → indigo → lavande ; la dernière suit le statut.
-     -from : coin clair, -to : coin teinté, -line : bordure, -chip : pastille d'icône, -ink : icône. */
-  --tone-hero: radial-gradient(46% 190% at 100% 0%, rgb(139 124 246 / .34), transparent 72%), radial-gradient(44% 200% at 66% 120%, rgb(96 150 246 / .22), transparent 72%), linear-gradient(100deg, #fdfdff 0%, #f5f4ff 45%, #e9e6fe 100%);
-  --tone-hero-line: #d9d5fa;
-  --tone-azure-from: #fbfdff; --tone-azure-to: #dbe7ff; --tone-azure-line: #ccdaf8; --tone-azure-chip: #cfdfff; --tone-azure-ink: #2b55b8;
-  --tone-lilac-from: #fefcff; --tone-lilac-to: #eadffe; --tone-lilac-line: #dccff6; --tone-lilac-chip: #e0d1fd; --tone-lilac-ink: #6a35c4;
-  --tone-mint-from: #fbfefc; --tone-mint-to: #d5f0e1; --tone-mint-line: #bfe3cf; --tone-mint-chip: #c5ead5; --tone-mint-ink: var(--status-success-ink);
-  --tone-sand-from: #fffdfa; --tone-sand-to: #fbe8c8; --tone-sand-line: #f0d9b2; --tone-sand-chip: #f8ddb0; --tone-sand-ink: var(--status-warning-ink);
-  --tone-rose-from: #fffcfc; --tone-rose-to: #fbdcdb; --tone-rose-line: #f2c8c7; --tone-rose-chip: #f8cdcc; --tone-rose-ink: var(--status-danger-ink);
-  /* Ciel du bandeau : aube, jour, crépuscule, nuit (-a haut, -b bas, -sun astre). */
-  --sky-dawn-a: #fbf9ff; --sky-dawn-b: #f6e9dc; --sky-dawn-sun: #f5a94c; --sky-dawn-glow: rgb(255 206 140 / .62);
-  --sky-day-a: #fbfcff; --sky-day-b: #d6e4ff; --sky-day-sun: #f6bd45; --sky-day-glow: rgb(255 226 150 / .55);
-  --sky-dusk-a: #f8f6ff; --sky-dusk-b: #d8d0fb; --sky-dusk-sun: #f59a50; --sky-dusk-glow: rgb(255 203 158 / .78);
-  --sky-night-a: #f3f3ff; --sky-night-b: #c6c8f3; --sky-night-sun: #5f58b8; --sky-night-glow: rgb(255 255 255 / .72);
-  --sky-line: rgb(91 78 230 / .16); --sky-track: rgb(64 53 180 / .42);
-  --bay-line: rgb(43 85 184 / .26); --car-glass: #e9f5ee; --sheet: #ffffff; --status-danger-solid: #c9302f;
-  --card-glint: rgb(255 255 255 / .7);
-  /* Le seul dégradé plein de la page : la carte « Encaissements ». */
-  --aurora-feature: linear-gradient(135deg, #5146dc 0%, #5b4ee6 45%, #7145e4 100%);
-  --aurora-cta: var(--aurora-indigo);
-  --aurora-cta-hover: var(--aurora-indigo-hover);
-  --aurora-shadow: 0 1px 2px rgb(17 23 41 / .05);
-  --aurora-shadow-hover: 0 1px 2px rgb(17 23 41 / .05), 0 8px 24px -12px rgb(17 23 41 / .18);
-  --aurora-shadow-cta: 0 1px 2px rgb(17 23 41 / .12), inset 0 1px 0 rgb(255 255 255 / .14);
-  /* Anciens noms, lus par les formulaires : ramenés à la marque ou à un statut. */
-  --aurora-violet: var(--aurora-indigo);
-  --aurora-blue: #8f87ee;
+  --aurora-inset: #f5f6f8;
+  --aurora-line: #e2e5ea;
+  --aurora-line-strong: #c6ccd5;
+  --aurora-text: #12161f;
+  --aurora-muted: #525c6b;
+  /* Bandeau d'accueil : encre dans les deux thèmes, éclairé par l'heure du jour. */
+  --hero-a: #101a2a;
+  --hero-b: #1c2f4a;
+  --hero-line: transparent;
+  --hero-text: #f5f8fc;
+  --hero-muted: #b7c3d3;
+  --hero-edge: rgb(255 255 255 / .16);
+  --hero-control: rgb(255 255 255 / .08);
+  --hero-control-hover: rgb(255 255 255 / .15);
+  --hero-cta: #b0263b;
+  --hero-cta-hover: #c23147;
+  --hero-cta-press: #8e1b2b;
+  --hero-trail: #9dbfe6;
+  /* Astre et halo : aube, jour, crépuscule, nuit. */
+  --sky-dawn-sun: #ffc27a; --sky-dawn-glow: rgb(255 178 102 / .30);
+  --sky-day-sun: #ffd98a; --sky-day-glow: rgb(255 217 138 / .22);
+  --sky-dusk-sun: #ffa76b; --sky-dusk-glow: rgb(255 148 88 / .32);
+  --sky-night-sun: #dfe8f5; --sky-night-glow: rgb(157 191 230 / .24);
+  --car-glass: #e7f4ed;
+  /* Surface pleine (récapitulatif des formulaires) : même encre que le bandeau. */
+  --aurora-feature: linear-gradient(120deg, var(--hero-a) 0%, var(--hero-b) 100%);
+  --aurora-cta: var(--aurora-brand);
+  --aurora-cta-hover: var(--aurora-brand-hover);
+  --aurora-shadow: 0 1px 2px rgb(18 22 31 / .05);
+  --aurora-shadow-hover: 0 1px 2px rgb(18 22 31 / .05), 0 10px 24px -14px rgb(18 22 31 / .22);
+  --aurora-shadow-cta: 0 1px 2px rgb(18 22 31 / .16);
+  /* Anciens noms, lus par les formulaires : ramenés à l'encre ou à un statut. */
+  --aurora-violet: var(--aurora-link);
+  --aurora-blue: var(--aurora-series-soft);
   --aurora-blue-ink: var(--aurora-link);
   --aurora-pink: var(--status-danger);
   --aurora-pink-ink: var(--aurora-link);
@@ -73,69 +84,76 @@
   --aurora-amber-ink: var(--status-warning-ink);
 }
 :root:is(.midnight, .dark) {
-  --aurora-series: #8a80f7;
-  --aurora-link: #b0aaff;
-  --aurora-selected: #262450;
-  --status-success: #34b273;
-  --status-success-ink: #6fdba2;
+  --aurora-brand: #a8273d;
+  --aurora-brand-hover: #bd3149;
+  --aurora-brand-press: #8e1b2b;
+  --aurora-solid: #e6ebf2;
+  --aurora-solid-hover: #ffffff;
+  --aurora-on-solid: #12161f;
+  --aurora-series: #7fa9da;
+  --aurora-series-soft: #5f82ac;
+  --aurora-link: #a9c7ea;
+  --aurora-selected: #1d2b3d;
+  --status-success: #3bb07a;
+  --status-success-ink: #7bd8aa;
   --status-success-soft: #14301f;
-  --status-warning: #d9962f;
-  --status-warning-ink: #f6c071;
-  --status-warning-soft: #352712;
-  --status-danger: #e5595a;
-  --status-danger-ink: #ffa29d;
-  --status-danger-soft: #3a1b1f;
-  --aurora-bg: #0b0d14;
-  --aurora-card: #131620;
-  --aurora-inset: #1a1e2a;
-  --aurora-line: #272c3a;
-  --aurora-line-strong: #3b4254;
-  --aurora-text: #f1f3f9;
-  --aurora-muted: #a6aec1;
-  --aurora-blue: #7d75d6;
-  --tone-hero: radial-gradient(46% 190% at 100% 0%, rgb(112 96 240 / .38), transparent 72%), radial-gradient(44% 200% at 66% 120%, rgb(56 104 200 / .22), transparent 72%), linear-gradient(100deg, #141722 0%, #191a30 50%, #211f45 100%);
-  --tone-hero-line: #34325c;
-  --tone-azure-from: #141824; --tone-azure-to: #1a2b50; --tone-azure-line: #2a3b62; --tone-azure-chip: #213a6e; --tone-azure-ink: #a5c3ff;
-  --tone-lilac-from: #161724; --tone-lilac-to: #2d2354; --tone-lilac-line: #40356a; --tone-lilac-chip: #3e3176; --tone-lilac-ink: #cbbcff;
-  --tone-mint-from: #131a1d; --tone-mint-to: #163a2b; --tone-mint-line: #25493a; --tone-mint-chip: #1c4a36; --tone-mint-ink: var(--status-success-ink);
-  --tone-sand-from: #1a181b; --tone-sand-to: #40301a; --tone-sand-line: #524026; --tone-sand-chip: #553f1e; --tone-sand-ink: var(--status-warning-ink);
-  --tone-rose-from: #1b161d; --tone-rose-to: #472228; --tone-rose-line: #5a3036; --tone-rose-chip: #5b2a30; --tone-rose-ink: var(--status-danger-ink);
-  --sky-dawn-a: #151726; --sky-dawn-b: #3a2f3d; --sky-dawn-sun: #ffbf73; --sky-dawn-glow: rgb(255 191 115 / .30);
-  --sky-day-a: #131826; --sky-day-b: #1d3668; --sky-day-sun: #ffd37a; --sky-day-glow: rgb(255 211 122 / .24);
-  --sky-dusk-a: #161628; --sky-dusk-b: #372c66; --sky-dusk-sun: #ffa163; --sky-dusk-glow: rgb(255 161 99 / .34);
-  --sky-night-a: #10121f; --sky-night-b: #1f1f4a; --sky-night-sun: #dcdcff; --sky-night-glow: rgb(160 156 255 / .26);
-  --sky-line: rgb(176 170 255 / .18); --sky-track: rgb(176 170 255 / .46);
-  --bay-line: rgb(165 195 255 / .26); --car-glass: #0f2a1f; --sheet: #2a2148;
-  --card-glint: rgb(190 184 255 / .10);
-  --aurora-feature: linear-gradient(135deg, #463bc4 0%, #5145d2 45%, #653dcd 100%);
+  --status-warning: #dc9a3c;
+  --status-warning-ink: #f4c27a;
+  --status-warning-soft: #33260f;
+  --status-danger: #ec6a58;
+  --status-danger-ink: #ffab9c;
+  --status-danger-soft: #3a1d18;
+  --status-danger-solid: #c94634;
+  --aurora-bg: #0b0d11;
+  --aurora-card: #14181f;
+  --aurora-inset: #1b2029;
+  --aurora-line: #282e38;
+  --aurora-line-strong: #404857;
+  --aurora-text: #f2f4f7;
+  --aurora-muted: #a8b0bd;
+  --hero-a: #131b28;
+  --hero-b: #20334f;
+  --hero-line: #2a3b54;
+  --car-glass: #12291d;
   --aurora-shadow: 0 1px 2px rgb(0 0 0 / .4);
   --aurora-shadow-hover: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px -14px rgb(0 0 0 / .8);
 }
+
+/* ---------- Typographie : une seule famille pour lire, une pour les codes ----------
+   Manrope porte titres, textes et montants (chiffres alignés) ; JetBrains Mono
+   ne sert qu'aux plaques et références. L'arabe garde IBM Plex Sans Arabic. */
+:root:root:not([dir="rtl"]):has(.dispatch-shell) {
+  --type-font-ui: Manrope, "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --type-font-heading: var(--type-font-ui);
+  --garage-ui: var(--type-font-ui);
+}
+:root:root:has(.dispatch-shell) :is(.dispatch-shell, .dispatch-body, .dispatch-drawer) { --garage-mono: var(--type-font-id); }
+:root:root:not([dir="rtl"]) body:has(.dispatch-shell) { font-family: var(--type-font-ui); letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
 
 /* ---------- Rôles existants rebranchés sur la palette ---------- */
 :root:root:is(.signature, .midnight, .dark):has(.dispatch-shell),
 :root:root:is(.signature, .midnight, .dark) :is(.dispatch-shell, .mobile-dock, .mobile-more-sheet),
 :root:root:is(.signature, .midnight, .dark) .dispatch-shell .dispatch-module[data-module][data-module] {
-  --garage-lime: var(--aurora-indigo);
-  --ds-brand-solid: var(--aurora-indigo);
-  --ds-brand-hover: var(--aurora-indigo-hover);
-  --ds-brand-press: var(--aurora-indigo-press);
+  --garage-lime: var(--aurora-brand);
+  --ds-brand-solid: var(--aurora-brand);
+  --ds-brand-hover: var(--aurora-brand-hover);
+  --ds-brand-press: var(--aurora-brand-press);
   --ds-on-brand: #fff;
-  --brand-solid: var(--aurora-indigo);
-  --brand-solid-hover: var(--aurora-indigo-hover);
-  --brand-solid-active: var(--aurora-indigo-press);
-  --primary: var(--aurora-indigo);
+  --brand-solid: var(--aurora-brand);
+  --brand-solid-hover: var(--aurora-brand-hover);
+  --brand-solid-active: var(--aurora-brand-press);
+  --primary: var(--aurora-brand);
   --primary-foreground: #fff;
   --ring: var(--aurora-link);
   --ds-brand: var(--aurora-link);
   --ds-brand-ink: var(--aurora-link);
   --ds-selected: var(--aurora-selected);
   --ds-focus: var(--aurora-link);
-  --calendar-accent: var(--aurora-indigo);
+  --calendar-accent: var(--aurora-series);
   --mobile-focus: var(--aurora-link);
-  --showroom-lime: var(--aurora-indigo);
-  --signature-accent: var(--aurora-indigo);
-  --signature-accent-hover: var(--aurora-indigo-hover);
+  --showroom-lime: var(--aurora-series);
+  --signature-accent: var(--aurora-brand);
+  --signature-accent-hover: var(--aurora-brand-hover);
   --signature-accent-soft: var(--aurora-selected);
   --dashboard-background: var(--aurora-bg);
   --dashboard-card: var(--aurora-card);
@@ -144,13 +162,16 @@
   --dashboard-text: var(--aurora-text);
   --dashboard-muted: var(--aurora-muted);
   --dashboard-link: var(--aurora-link);
-  --dashboard-rented: var(--aurora-indigo);
-  --dashboard-lime: var(--aurora-indigo);
+  --dashboard-rented: var(--aurora-series);
+  --dashboard-lime: var(--status-success);
   --dashboard-on-lime: #fff;
   --kpi-fleet-ink: var(--aurora-link);
   --dashboard-kpi-shadow: var(--aurora-shadow);
   --dashboard-kpi-hover-shadow: var(--aurora-shadow-hover);
 }
+
+/* Le compteur d'une entrée active garde la même pastille. */
+:root:root:root:is(.signature, .midnight, .dark) .dispatch-shell .dispatch-rail.arc-directory .dispatch-nav-group button[aria-current="page"] .dispatch-nav-count { background: var(--aurora-card); color: var(--aurora-link); }
 
 /* ---------- Coque : rail, barre haute, dock ---------- */
 /* Le fond sous le rail suit le thème : plus de colonne noire en bas de page. */
@@ -173,8 +194,8 @@
   border-color: var(--aurora-line);
 }
 :root:root:is(.signature, .midnight, .dark) .dispatch-shell .dispatch-rail.arc-directory .passport-mark {
-  background: var(--aurora-indigo);
-  color: #fff;
+  background: var(--aurora-solid);
+  color: var(--aurora-on-solid);
 }
 :root:root:is(.signature, .midnight, .dark) .dispatch-shell .dispatch-rail.arc-directory .dispatch-directory button {
   transition: background-color 160ms ease, color 160ms ease;
@@ -184,7 +205,7 @@
   color: var(--aurora-link);
 }
 :root:root:is(.signature, .midnight, .dark) .dispatch-shell .dispatch-rail.arc-directory .dispatch-directory button[aria-current="page"]::before {
-  background: var(--aurora-link);
+  background: var(--aurora-brand);
 }
 :root:root:is(.signature, .midnight, .dark) .dispatch-shell .dispatch-rail.arc-directory .dispatch-nav-count {
   display: inline-grid;
@@ -212,16 +233,16 @@
 :root:root:is(.signature, .midnight, .dark) .workspace-register.workspace-register .workspace-header-actions > [data-slot="button"],
 :root:root:is(.signature, .midnight, .dark) .calendar-selected-date.calendar-selected-date[aria-current="date"],
 :root:root:is(.signature, .midnight, .dark) .mobile-create-list.mobile-create-list > button:first-child .mobile-create-icon,
-:root:root:is(.signature, .midnight, .dark) .mobile-dock.mobile-dock .mobile-dock-create > span { background: var(--aurora-indigo); color: #fff; }
+:root:root:is(.signature, .midnight, .dark) .mobile-dock.mobile-dock .mobile-dock-create > span { background: var(--aurora-brand); color: #fff; }
 :root:root:is(.signature, .midnight, .dark) .dispatch-shell .dispatch-workspace .dispatch-module.dispatch-module button.bg-brand-solid:hover,
-:root:root:is(.signature, .midnight, .dark) .workspace-register.workspace-register .workspace-header-actions > [data-slot="button"]:hover { background: var(--aurora-indigo-hover); color: #fff; }
+:root:root:is(.signature, .midnight, .dark) .workspace-register.workspace-register .workspace-header-actions > [data-slot="button"]:hover { background: var(--aurora-brand-hover); color: #fff; }
 :root:root:is(.signature, .midnight, .dark) .mobile-dock.mobile-dock .mobile-dock-item[aria-current="page"]::after,
-:root:root:is(.signature, .midnight, .dark) .fleet-filter-sheet [data-slot="slider-range"] { background: var(--aurora-indigo); }
+:root:root:is(.signature, .midnight, .dark) .fleet-filter-sheet [data-slot="slider-range"] { background: var(--aurora-brand); }
 :root:root:is(.signature, .midnight, .dark) .mobile-sheet-list.mobile-sheet-list > button[aria-current="page"] > svg:first-child { color: var(--aurora-link); }
-:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) :is([data-slot="dialog-content"], [data-slot="sheet-content"]) button.bg-brand-solid { background: var(--aurora-indigo); color: #fff; }
-:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) :is([data-slot="dialog-content"], [data-slot="sheet-content"]) button.bg-brand-solid:hover { background: var(--aurora-indigo-hover); }
-:root:root.signature body:has(.dispatch-shell) [data-slot="dialog-content"]:where(:not([data-fleet-detail])) > [data-slot="dialog-header"] { border-inline-start-color: var(--aurora-indigo); }
+:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) :is([data-slot="dialog-content"], [data-slot="sheet-content"]) button.bg-brand-solid { background: var(--aurora-brand); color: #fff; }
+:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) :is([data-slot="dialog-content"], [data-slot="sheet-content"]) button.bg-brand-solid:hover { background: var(--aurora-brand-hover); }
+:root:root.signature body:has(.dispatch-shell) [data-slot="dialog-content"]:where(:not([data-fleet-detail])) > [data-slot="dialog-header"] { border-inline-start-color: var(--aurora-brand); }
 /* Barre du bas sur tablette : même bouton d'ajout que partout ailleurs. */
-:root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-indigo); color: #fff; }
-:root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock button:hover .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-indigo-hover); }
+:root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-brand); color: #fff; }
+:root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock button:hover .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-brand-hover); }
 :root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock button[aria-current="page"] { color: var(--aurora-link); }
