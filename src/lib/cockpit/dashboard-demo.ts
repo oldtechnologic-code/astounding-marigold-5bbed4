@@ -513,7 +513,12 @@ export function buildDemoSnapshot(
     unbilledReservations: empty ? { amount: 0, count: 0 } : DEMO_UNBILLED,
     actions: allActions,
     fleet: FLEET,
-    parkingVehicles: DEMO_VEHICLES.map(({ id, plate, status }) => ({ id, plate, status })),
+    parkingVehicles: DEMO_VEHICLES.map(({ id, plate, status, brand, model }) => {
+      const rental = BOOKINGS.filter(b => b.vehicleId === id && b.status === "active").sort((a, b) => a.end - b.end)[0];
+      return { id, plate, status, brand, model, ...(status === "rented" && rental && {
+        returnAt: iso(at(now, rental.end, rental.endHour ?? 9)), reservationId: rental.id,
+      }) };
+    }),
     planning: { days: planningDays(now), rows: planningRows() },
     movements: allMovements,
     notices: [],

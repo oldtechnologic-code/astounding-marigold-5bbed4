@@ -179,7 +179,7 @@ export function CockpitDashboard({
   onRetry?: () => void;
   onNewReservation?: () => void;
   /** Création pré-remplie depuis le planning (véhicule + dates). */
-  onReserveVehicle?: (vehicleId: string, dates: AvailabilityDates) => void;
+  onReserveVehicle?: (vehicleId: string, dates?: AvailabilityDates) => void;
   onNavigate: (tab: string, destination?: CockpitDestination) => void;
   onAction: (item: ActionItemData) => void;
   canNavigate: (tab: string) => boolean;
@@ -987,6 +987,8 @@ export function CockpitDashboard({
         onFleetStatus={canNavigate("vehicles") ? onFleetStatus : undefined}
         onOpenVehicle={id => onNavigate("vehicles", { kind: "vehicle", id })}
         onOpenFleet={() => onNavigate("vehicles")}
+        onReserveVehicle={onReserveVehicle}
+        onOpenReservation={canNavigate("reservations") ? onOpenReservation : undefined}
         onAvailabilitySearch={onAvailabilitySearch}
         onNew={canNavigate("reservations") ? onNewReservation : undefined}
         onCollections={canNavigate("invoices") ? scope => onNavigate("invoices", { kind: "collections", scope }) : undefined}

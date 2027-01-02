@@ -1543,3 +1543,44 @@
 @media (max-width: 335px) {
   #contenu-principal#contenu-principal .pilot-root.pilot-root.pilot-root[data-mobile-reference]:dir(rtl) .pilot-kpis > .pilot-kpi-card[data-kpi="revenue"] .mobile-revenue-trace { left: auto; margin-inline-start: 0; margin-inline-end: auto; }
 }
+
+/* Compact mobile fleet overview. */
+.fleet-compact { padding: 10px 14px 4px; border: 1px solid #e8eaf0; border-radius: 28px; background: #fff; box-shadow: 0 8px 24px rgb(32 26 85 / .08); color: #0b2540; }
+.fleet-compact-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; }
+.pilot-kpi.parking-overview .fleet-compact-heading h3 { margin: 0; font-size: 15px; font-weight: 750; line-height: 1.15; letter-spacing: -.03em; }
+.fleet-compact-heading p { margin: 4px 0 0; color: #5b6478; font-size: 12px; line-height: 1.2; }
+.fleet-compact-count { display: flex; align-items: baseline; flex: none; white-space: nowrap; color: #5b6478; }
+.fleet-compact-count bdi { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 46px; line-height: .8; color: #0b2540; }
+.fleet-compact-count span { font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; line-height: 1; }
+.fleet-compact-count small { margin-inline-start: 4px; font-size: 11px; font-weight: 600; }
+.fleet-compact-bar { display: flex; gap: 3px; margin: 6px 0 2px; height: 4px; }
+.fleet-compact-bar span { flex: 1 1 0; min-width: 0; background: #94a3b8; }
+.fleet-compact-bar [data-status="available"] { background: #11845f; }
+.fleet-compact-bar [data-status="rented"] { background: #6b4ce0; }
+.fleet-compact-bar [data-status="maintenance"] { background: #d99a0b; }
+.fleet-compact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fleet-compact-vehicle { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px; min-width: 0; min-height: 48px; padding: 3px 8px 3px 0; border: 0; border-bottom: 1px solid #e7e9f1; background: transparent; color: inherit; text-align: start; cursor: pointer; }
+.fleet-compact-vehicle:nth-child(even) { border-inline-start: 1px solid #e7e9f1; padding-inline-start: 10px; padding-inline-end: 0; }
+.fleet-compact-vehicle:disabled { opacity: 1; cursor: default; }
+.fleet-compact-identity { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.fleet-compact-identity > b { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 1.1; font-weight: 750; }
+.fleet-compact-identity .pilot-plate { max-width: none; white-space: nowrap; font-size: 9px; line-height: 1; }
+.fleet-compact-status { min-width: 0; display: flex; flex-direction: column; align-items: flex-end; color: #5b6478; font-size: 11px; line-height: 1.1; text-align: end; }
+.fleet-compact-status bdi { font-size: 12px; font-weight: 750; white-space: nowrap; }
+.fleet-compact-status small { font-size: 10px; white-space: nowrap; }
+.fleet-compact-status[data-status="available"] bdi { color: #0b6e4d; }
+.fleet-compact-status[data-status="rented"] bdi { color: #4b32b8; }
+.fleet-compact-status[data-status="maintenance"] bdi { color: #8a5a00; }
+.fleet-compact-status[data-overdue] bdi { color: #b42318; }
+.fleet-compact-tools, .fleet-compact-more { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 44px; padding: 0; border: 0; background: none; color: #4b32b8; text-align: start; font-size: 13px; font-weight: 750; }
+.fleet-compact-more { min-height: 38px; }
+.fleet-compact-empty { margin: 12px 0; color: #5b6478; font-size: 12px; }
+.fleet-compact-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.fleet-compact-filters button { min-height: 36px; padding: 5px 8px; border: 1px solid #e7e9f1; border-radius: 8px; }
+.pilot-kpi.parking-overview .fleet-compact-heading h3 { color: #0b2540; }
+#contenu-principal .pilot-root .fleet-compact .fleet-compact-grid button.fleet-compact-vehicle { border-radius: 0; }
+.fleet-compact .pilot-plate { background: #fff; color: #0b2540; border-color: #cbd2df; }
+.fleet-compact .pilot-plate > span { padding-inline: 3px; }
+.fleet-compact .pilot-plate > span + span { border-color: #cbd2df; }
+.fleet-compact-status[data-status="out_of_service"] bdi { font-size: 10px; }
+.fleet-compact .pilot-plate-letter { background: #eef2f8; }

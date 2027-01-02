@@ -559,7 +559,11 @@ export default function DemoPage() {
     const dashboard = buildDemoSnapshot({}, period, now);
     const format = new Intl.DateTimeFormat("fr-FR", { timeZone: "Africa/Casablanca" });
     return { ...dashboard,
-      parkingVehicles: M.VEHICLES.map(({ id, plate, status }) => ({ id, plate, status })),
+      parkingVehicles: M.VEHICLES.map(({ id, plate, status, brand, model }) => {
+        const rental = RESERVATIONS.filter(r => r.status === "active" && (r.vehicleId === id || r.vehicle?.id === id))
+          .sort((a, b) => Date.parse(a.endDate) - Date.parse(b.endDate))[0];
+        return { id, plate, status, brand, model, ...(status === "rented" && rental && { returnAt: String(rental.endDate), reservationId: String(rental.id) }) };
+      }),
       searchIndex: [
       ...dashboard.searchIndex.filter(entry => entry.kind !== "reservation"),
       ...RESERVATIONS.map((reservation): SearchIndexEntry => {
@@ -604,7 +608,7 @@ export default function DemoPage() {
     <>
       <CockpitApp snapshot={snapshot} activeTab={tab} visibleTabs={TABS} loading={!ready}
         onNavigateModule={(next, destination) => {
-          setFleetRentalId(undefined);
+          setFleetRentalId(destination?.kind === "reservation" ? destination.id : undefined);
           setSearch(null);
           setFleetDestination(destination?.kind === "vehicle" ? { kind: "vehicle", id: destination.id }
             : destination?.kind === "fleet-status" ? destination : undefined);
@@ -616,6 +620,7 @@ export default function DemoPage() {
           setSearch({ tab: destination, query: entry.kind === "reservation" ? entry.label : entry.plate ?? entry.label, nonce: Date.now() });
           setTab(destination);
         }}
+        onReserveVehicle={vehicleId => { setFleetRentalId(undefined); setSearch(null); setFleetReservationIntent({ vehicleId, nonce: Date.now() }); setTab("reservations"); }}
         onCreateVehicle={() => { setSearch(null); setVehicleCreateIntent({ nonce: Date.now() }); setTab("vehicles"); }}
         onCreateReservation={() => { setFleetRentalId(undefined); setSearch(null); setCreateIntent({ nonce: Date.now() }); setTab("reservations"); }}
         onSignOut={() => toast.info("Déconnexion simulée", { description: "Aperçu de conception : aucune session réelle." })}

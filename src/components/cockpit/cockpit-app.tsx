@@ -156,7 +156,7 @@ export function CockpitApp({
   onCreateVehicle?: () => void;
   /** Branchement réel : formulaire de réservation pré-rempli (véhicule + dates),
       depuis un glisser sur des cases libres du planning. */
-  onReserveVehicle?: (vehicleId: string, dates: AvailabilityDates) => void;
+  onReserveVehicle?: (vehicleId: string, dates?: AvailabilityDates) => void;
   /** Onglet piloté par l'app (page.tsx) : quand il est fourni, la coque
       ne gère plus l'onglet en interne — elle l'affiche. */
   activeTab?: CockpitTab;
@@ -626,7 +626,7 @@ export function CockpitApp({
               onRetry={onRetry}
               onNewReservation={newReservation}
               onReserveVehicle={canVisit("reservations")
-                ? onReserveVehicle ?? (isDemo ? (_id, dates) => toast(`${t({ fr: "Réservation en démonstration", ar: "حجز تجريبي" })} · ${dates.from} → ${dates.to}`) : undefined)
+                ? onReserveVehicle ?? (isDemo ? (_id, dates) => toast(`${t({ fr: "Réservation en démonstration", ar: "حجز تجريبي" })}${dates ? ` · ${dates.from} → ${dates.to}` : ""}`) : undefined)
                 : undefined}
               onNavigate={handleNavigate}
               canNavigate={canVisit}
