@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { CalendarDays, CircleOff, Wrench } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { FleetSlice, Locale, ParkingVehicle } from "@/lib/cockpit/dashboard-types";
@@ -46,12 +46,13 @@ function ParkingCar({ status }: { status: ReturnType<typeof displayStatus> }) {
   </svg>;
 }
 
-export function FleetParking({ vehicles, lang, onOpenVehicle, onOpenFleet, onFleetStatus }: {
+export function FleetParking({ vehicles, lang, onOpenVehicle, onOpenFleet, onFleetStatus, tools }: {
   vehicles?: readonly ParkingVehicle[];
   lang: Locale;
   onOpenVehicle?: (id: string) => void;
   onOpenFleet?: () => void;
   onFleetStatus?: (status: FleetSlice["id"]) => void;
+  tools?: ReactNode;
 }) {
   const fr = lang === "fr";
   const slots = parkingSlots(vehicles ?? []);
@@ -119,5 +120,13 @@ export function FleetParking({ vehicles, lang, onOpenVehicle, onOpenFleet, onFle
         </Tag>;
       })}
     </div>
+    {tools && <Popover>
+      <PopoverTrigger asChild><button type="button" className="parking-tools-trigger">
+        {fr ? "Occupation et disponibilité" : "الإشغال والتوفر"}
+      </button></PopoverTrigger>
+      <PopoverContent className="parking-tools-popover" align="start" collisionPadding={12} dir={fr ? "ltr" : "rtl"}>
+        {tools}
+      </PopoverContent>
+    </Popover>}
   </div>;
 }

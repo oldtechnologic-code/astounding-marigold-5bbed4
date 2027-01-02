@@ -25,13 +25,14 @@ describe("Horizon mobile", () => {
       .toEqual([["first", "close"], ["later"]]);
   });
 
-  it("commence replié, expose le temps et garde les actions de mouvement", () => {
+  it("reste affiché, expose le temps et garde les actions de mouvement", () => {
     const snapshot = buildDemoSnapshot({}, new Date("2026-12-07T12:00:00Z"));
     const html = renderToStaticMarkup(createElement(MobileDayHorizon, {
       snapshot, lang: "fr", showMovements: true, onNew: () => {}, onRefresh: () => {}, onMovement: () => {},
     }));
-    expect(html).toContain('<details class="reference-day-detail mobile-day"');
-    expect(html).not.toContain('<details open=');
+    expect(html).toContain('<section class="reference-day-detail mobile-day"');
+    expect(html).toContain('aria-labelledby="mobile-day-heading"');
+    expect(html).not.toContain("<summary");
     expect(html).toContain('viewBox="0 0 356 200"');
     expect(html).toContain("Nouvelle réservation");
     expect(html).toContain("Mouvements du jour");

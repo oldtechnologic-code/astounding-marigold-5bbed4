@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowDownRight, ArrowRight, Banknote, ArrowUpRight, Minus, ReceiptText, FileClock, CircleCheck, CarFront, CalendarDays, Phone, RefreshCw, Plus, Info, Wallet, ChevronRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Banknote, ArrowUpRight, Minus, ReceiptText, FileClock, CircleCheck, CarFront, CalendarDays, Phone, RefreshCw, Plus, Info, Wallet } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { ActionItemData, DashboardSnapshot, KpiData, Locale, MovementRow, PlanningRow } from "@/lib/cockpit/dashboard-types";
 import { formatCount, formatMAD, formatPct, formatPeriodRange, formatSigned, greetingFirst, localized, todayLabel, arabicUnbilledCount } from "@/lib/cockpit/dashboard-cockpit";
@@ -267,7 +267,8 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
     <section className="pilot-kpis" aria-label={fr ? "Indicateurs clés" : "المؤشرات الرئيسية"}>
       {showFleet && <article className="pilot-kpi parking-overview" data-kpi="available" aria-labelledby="pilot-kpi-available">
         <FleetParking vehicles={fleetKnown ? snapshot.parkingVehicles : undefined} lang={lang}
-          onOpenVehicle={onOpenVehicle} onOpenFleet={onOpenFleet} onFleetStatus={onFleetStatus} />
+          onOpenVehicle={onOpenVehicle} onOpenFleet={onOpenFleet} onFleetStatus={onFleetStatus}
+          tools={mobileOverview ? fleetDetails : undefined} />
         {!mobileOverview && <div className="parking-overview-details">{fleetDetails}</div>}
       </article>}
 
@@ -329,12 +330,6 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
         <ReservationsRoad key={snapshot.period.key} period={snapshot.period} records={snapshot.revenueReservations} lang={lang} />
       </KpiCard>}
       {mobileAfterMetrics}
-      {mobileOverview && showFleet && <details className="reference-fleet-detail">
-        <summary><span className="pilot-kpi-icon" aria-hidden="true"><CarFront size={20} /></span>
-          {fr ? "Disponibilité de la flotte" : "توفر الأسطول"} <ChevronRight className="pilot-dir" size={18} aria-hidden="true" />
-        </summary>
-        <div>{fleetDetails}</div>
-      </details>}
       {(showUnpaid || showUnbilled) && <article className="pilot-kpi pilot-billing" data-kpi="collect" aria-label={fr ? "Facturation" : "الفوترة"}>
         {showUnbilled && <KpiCard as="section" className="pilot-billing-side" data-billing="unbilled" data-status={unbilled && (unbilled.count > 0 || unbilled.amount > 0) ? "pending" : !unbilledIncomplete && unbilled?.count === 0 && unbilled.amount === 0 ? "clear" : "unknown"} aria-labelledby="pilot-kpi-unbilled">
           <h3 id="pilot-kpi-unbilled"><span className="pilot-kpi-icon" aria-hidden="true"><FileClock className="pilot-status-default" size={20} /><CircleCheck className="pilot-status-check" size={20} /></span><span className="pilot-kpi-title">{fr ? "À facturer" : "للفوترة"}</span></h3>

@@ -64,6 +64,15 @@ it.each([0, 1, 8, 9, 16, 17, 200])(
   },
 );
 
+it("conserve les outils de flotte dans la carte principale sans afficher de doublon mobile", () => {
+  const html = renderToStaticMarkup(createElement(PilotKpis, {
+    snapshot: buildDemoSnapshot(), lang: "fr", mobileOverview: true, onAvailabilitySearch: () => {},
+  }));
+  expect(html).toContain("Occupation et disponibilité");
+  expect(html.match(/data-kpi="available"/g)).toHaveLength(1);
+  expect(html).not.toContain("reference-fleet-detail");
+});
+
 it("ne crée pas de montant impayé ou d'action de facturation sans données ou droit", () => {
   const demo = buildDemoSnapshot();
   const snapshot = { ...demo, kpis: demo.kpis.filter(kpi => kpi.id !== "unpaid") };

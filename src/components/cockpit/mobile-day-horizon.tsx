@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowDownLeft, ArrowUpRight, ChevronDown, Plus, RefreshCw } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Plus, RefreshCw } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { civilHour } from "@/lib/cockpit/day-horizon";
 import { formatCount, todayLabel } from "@/lib/cockpit/dashboard-cockpit";
@@ -60,8 +60,8 @@ export function MobileDayHorizon({ snapshot, lang, onNew, onRefresh, pending, st
   const glow = phase === "night" || phase === "evening";
   const position = xy(hour);
 
-  return <details className="reference-day-detail mobile-day" data-phase={phase}>
-    <summary>{fr ? "Horizon du jour" : "نظرة على اليوم"} <ChevronDown size={18} aria-hidden="true" /></summary>
+  return <section className="reference-day-detail mobile-day" data-phase={phase} aria-labelledby="mobile-day-heading">
+    <div className="mobile-day-heading" id="mobile-day-heading">{fr ? "Horizon du jour" : "نظرة على اليوم"}</div>
     <div className="mobile-day-scene" role="group" aria-label={summary}>
       <svg className="mobile-day-art" viewBox="0 0 356 200" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -130,5 +130,5 @@ export function MobileDayHorizon({ snapshot, lang, onNew, onRefresh, pending, st
       {stale && <small>{fr ? "Données à actualiser" : "يجب تحديث البيانات"}</small>}
       <span className="sr-only" role="status">{pending ? (fr ? "Actualisation en cours" : "جارٍ التحديث") : ""}</span>
     </div>
-  </details>;
+  </section>;
 }

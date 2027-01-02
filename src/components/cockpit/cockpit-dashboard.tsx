@@ -992,7 +992,7 @@ export function CockpitDashboard({
         } : undefined} />;
   return (
     <div className="pilot-root" data-hierarchy={attention?.kind ?? "calm"} data-lower-entry={lowerEntry || undefined} data-mobile-reference={isMobile || undefined} aria-busy={refreshing || undefined}>
-      {!isMobile && hero}
+      {hero}
       {billing && canNavigate("reservations") && canNavigate("invoices") && <BillingQueue lang={lang} demo={snapshot.source === "demo"} onClose={(restoreFocus = true) => {
         setBilling(false);
         if (restoreFocus) requestAnimationFrame(() => {
@@ -1054,7 +1054,6 @@ export function CockpitDashboard({
           </div>
         </div>
       )}
-      {isMobile && hero}
     </div>
   );
 }

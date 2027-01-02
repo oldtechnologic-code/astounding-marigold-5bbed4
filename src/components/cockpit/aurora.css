@@ -1195,17 +1195,19 @@
   box-shadow: 0 8px 24px rgb(10 37 64 / .08);
   color: #0a2540;
 
-  & > summary {
+  & > .mobile-day-heading {
     position: relative;
     z-index: 3;
-    min-height: 44px !important;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     padding: 0 16px;
     color: #0a2540;
     font-size: 14px;
     font-weight: 700;
   }
-  &[open][data-phase="night"] > summary,
-  &[open][data-phase="evening"] > summary { color: #c9c5ff; }
+  &[data-phase="night"] > .mobile-day-heading,
+  &[data-phase="evening"] > .mobile-day-heading { color: #c9c5ff; }
   &[data-phase="night"] .mobile-day-intro :is(h1, p, bdi),
   &[data-phase="evening"] .mobile-day-intro :is(h1, p, bdi) { color: #fff; }
   &[data-phase="morning"] .mobile-day-intro :is(h1, p, bdi),
@@ -1260,3 +1262,18 @@
 .mobile-day-movements svg { color: #6a4ce2; flex: none; }
 .mobile-day-movements strong { font-weight: 800; }
 .mobile-day-actions button { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 14px; }
+
+
+.parking-tools-trigger {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  color: #4036c4;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: start;
+}
+.parking-tools-popover { display: grid; gap: 10px; max-width: calc(100vw - 24px); color: var(--ds-text); font-size: 13px; }
+.parking-tools-popover .pilot-inline-occupancy { display: flex; align-items: center; gap: 4px; }
+.parking-tools-popover .pilot-kpi-info { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 8px; }
+.parking-tools-popover .pilot-check { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--aurora-link); }
