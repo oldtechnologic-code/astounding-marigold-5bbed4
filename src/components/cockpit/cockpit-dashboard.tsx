@@ -432,11 +432,11 @@ export function CockpitDashboard({
   const attentionMovement = attention && "action" in attention ? [...departures, ...returns].find(row =>
     attention.action.id === `${row.kind === "departure" ? "dep" : "ret"}-${row.id}`) : undefined;
   const nextHeroReturn = canSeeMovementDetails && !stale ? heroReturn(snapshot) : undefined;
-  const hero = <DispatchHero snapshot={snapshot} lang={lang} canViewFleet={canNavigate("vehicles")}
+  const hero = <DispatchHero snapshot={snapshot} lang={lang} mobile={isMobile} canViewFleet={canNavigate("vehicles")}
     onNew={canNavigate("reservations") ? onNewReservation : undefined}
     onRefresh={onRefresh ?? (error ? onRetry : undefined) ?? (isLive ? undefined : () => window.location.reload())}
     pending={loading || refreshing} stale={stale} loading={loading} error={error} showMovements={canSeeMovementDetails} onOpenMovement={onMovementAction}
-    mobileReturn={!loading && !error && nextHeroReturn && !actions.some(action => action.kind === "late_return" && (action.recordId === nextHeroReturn.id || action.id === `ret-${nextHeroReturn.id}`)) ? <MobileHeroReturn row={nextHeroReturn} now={snapshot.now} lang={lang} onOpen={onMovementAction} /> : undefined}
+    mobileReturn={!loading && !error && nextHeroReturn && (isMobile || !actions.some(action => action.kind === "late_return" && (action.recordId === nextHeroReturn.id || action.id === `ret-${nextHeroReturn.id}`))) ? <MobileHeroReturn row={nextHeroReturn} now={snapshot.now} lang={lang} onOpen={onMovementAction} horizon={isMobile} /> : undefined}
     attention={!loading && !error && attention ? <AttentionBrief attention={attention} now={snapshot.now} movement={attentionMovement} linkedReturn={linkedReturn} summaryOnly={attention.kind === "movement" || visibleActions.some(item => "action" in attention && item.id === attention.action.id)} lang={lang} canNavigate={canNavigate} onLocateAction={locateAction} onMovement={onMovementAction} /> : undefined}
     onMovement={(movement) => {
       setMovementQuery("");
@@ -1054,10 +1054,7 @@ export function CockpitDashboard({
           </div>
         </div>
       )}
-      {isMobile && <details className="reference-day-detail">
-        <summary>{fr ? "Horizon du jour" : "نظرة على اليوم"} <ChevronDown size={16} aria-hidden="true" /></summary>
-        {hero}
-      </details>}
+      {isMobile && hero}
     </div>
   );
 }

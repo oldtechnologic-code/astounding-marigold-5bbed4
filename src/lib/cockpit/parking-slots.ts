@@ -1,19 +1,12 @@
 import type { ParkingVehicle } from "./dashboard-types";
 
-export const PARKING_COLUMNS = 4;
-export const PARKING_LIMIT = 12;
+const statusOrder: Record<string, number> = {
+  available: 0, rented: 1, maintenance: 2, reserved: 3, out_of_service: 4,
+};
 
-/** Keep the order independent of status. Only displace occupants when an
- * available vehicle outside the first twelve needs to be shown. */
+/** Stable within each status; all vehicles remain reachable in the scrolling row. */
 export function parkingSlots(vehicles: readonly ParkingVehicle[]) {
-  const stable = [...vehicles].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-  const shown = stable.slice(0, PARKING_LIMIT);
-  const extraAvailable = stable.slice(PARKING_LIMIT).filter(vehicle => vehicle.status === "available");
-  // Retain the earliest occupants when several bays can be used.
-  if (extraAvailable.length > 0) {
-    const replaceable = shown.flatMap((vehicle, i) => vehicle.status === "available" ? [] : [i]);
-    replaceable.slice(-extraAvailable.length).forEach((slot, i) => { shown[slot] = extraAvailable[i]; });
-  }
-  const size = Math.max(2, Math.ceil(shown.length / PARKING_COLUMNS)) * PARKING_COLUMNS;
-  return Array.from({ length: size }, (_, i) => shown[i] ?? null);
+  return [...vehicles].sort((a, b) =>
+    (statusOrder[a.status] ?? 5) - (statusOrder[b.status] ?? 5)
+    || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }

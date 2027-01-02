@@ -46,8 +46,8 @@ it("sépare le solde des factures émises du montant des dossiers à facturer", 
   expect(details).toMatch(/148(?:&nbsp;|\s)367/);
 });
 
-it.each([[0, 8], [1, 8], [8, 8], [9, 12], [12, 12], [14, 12], [200, 12]])(
-  "affiche le parking de %s véhicules dans %s places", (count, capacity) => {
+it.each([0, 1, 8, 9, 16, 17, 200])(
+  "affiche correctement une flotte de %s véhicules", count => {
     const snapshot = buildDemoSnapshot();
     snapshot.parkingVehicles = Array.from({ length: count }, (_, i) => ({
       id: String(i).padStart(3, "0"), plate: `${i}-A-1`, status: "available",
@@ -55,10 +55,12 @@ it.each([[0, 8], [1, 8], [8, 8], [9, 12], [12, 12], [14, 12], [200, 12]])(
     const html = renderToStaticMarkup(createElement(PilotKpis, {
       snapshot, lang: "fr", onOpenVehicle: () => {}, onOpenFleet: () => {},
     }));
-    expect(html.match(/class="parking-bay"/g)).toHaveLength(capacity);
-    expect(html.match(/<button type="button" class="parking-bay"/g) ?? []).toHaveLength(Math.min(count, 12));
-    expect(html.includes("Voir toute la flotte")).toBe(count > 12);
-    if (count) expect(html).toContain('aria-label="0-A-1 · Disponible"');
+    expect((html.match(/class="parking-bay"/g) ?? [])).toHaveLength(count <= 16 ? count : 0);
+    expect((html.match(/class="parking-row"/g) ?? [])).toHaveLength(count === 0 || count > 16 ? 0 : Math.ceil(count / 8));
+    expect(html.includes('class="parking-proportions"')).toBe(count > 16);
+    expect(html.includes("Aucun véhicule dans la flotte")).toBe(count === 0);
+    expect(html).toContain(`Disponibles : ${count}, Loués : 0, Maintenance : 0`);
+    if (count > 0 && count <= 16) expect(html).toContain('aria-label="0-A-1 · Disponible"');
   },
 );
 

@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowRight, CalendarDays, CircleOff, KeyRound, Wrench } from "lucide-react";
+import { useId } from "react";
+import { CalendarDays, CircleOff, Wrench } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { FleetSlice, Locale, ParkingVehicle } from "@/lib/cockpit/dashboard-types";
 import { formatCount } from "@/lib/cockpit/dashboard-cockpit";
 import { FLEET_STATUS_LABEL } from "@/lib/cockpit/fleet-rules";
-import { PARKING_COLUMNS, PARKING_LIMIT, parkingSlots } from "@/lib/cockpit/parking-slots";
+import { parkingSlots } from "@/lib/cockpit/parking-slots";
 
 const labels = {
   available: { fr: "Disponibles", ar: "متاحة" },
@@ -12,6 +14,7 @@ const labels = {
   maintenance: FLEET_STATUS_LABEL.maintenance,
   reserved: FLEET_STATUS_LABEL.reserved,
   out: FLEET_STATUS_LABEL.out,
+  unknown: { fr: "Statut inconnu", ar: "حالة غير معروفة" },
 };
 
 function displayStatus(status: string) {
@@ -26,12 +29,21 @@ function displayStatus(status: string) {
 }
 
 function ParkingCar({ status }: { status: ReturnType<typeof displayStatus> }) {
-  const Icon = status === "rented" ? KeyRound : status === "maintenance" ? Wrench
-    : status === "reserved" ? CalendarDays : CircleOff;
-  return <span className="parking-car" aria-hidden="true">
-    {status === "available" ? <><i className="parking-windshield" /><i className="parking-rear-window" /></>
-      : <Icon size={16} strokeWidth={2.25} />}
-  </span>;
+  const gradient = useId();
+  const outline = "M15 1C23 1 26.5 4 27 12V37C27 45 23 47 15 47S3 45 3 37V12C3.5 4 7 1 15 1Z";
+  const Icon = status === "maintenance" ? Wrench : status === "reserved" ? CalendarDays : CircleOff;
+  return <svg className="parking-car" data-status={status} width="26" height="42" viewBox="0 0 30 48" aria-hidden="true">
+    <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
+      <stop stopColor="#FFFFFF" /><stop offset="1" stopColor="#CBC7FF" />
+    </linearGradient></defs>
+    {status === "available" && <path d="M3.5 17L0 20.5L3.5 21ZM26.5 17L30 20.5L26.5 21Z" fill={`url(#${gradient})`} style={{ fill: `url(#${gradient})` }} />}
+    <path d={outline} fill={status === "available" ? `url(#${gradient})` : status === "maintenance" ? "rgba(242,176,30,.18)" : "none"}
+      stroke={status === "maintenance" ? "#F2B01E" : status === "available" ? "none" : "rgba(255,255,255,.4)"}
+      style={status === "available" ? { fill: `url(#${gradient})` } : undefined}
+      strokeWidth={status === "maintenance" ? "2" : "1.5"} strokeDasharray={status === "rented" ? "4 3" : undefined} />
+    {status === "available" ? <path d="M7 16Q15 12.5 23 16L21.5 23Q15 21 8.5 23ZM8.5 35Q15 37 21.5 35L23 39Q15 43 7 39Z" fill="#3F36C5" />
+      : status !== "rented" && <Icon x="7" y="16" width="16" height="16" stroke={status === "maintenance" ? "#F2B01E" : "#fff"} strokeWidth="2" />}
+  </svg>;
 }
 
 export function FleetParking({ vehicles, lang, onOpenVehicle, onOpenFleet, onFleetStatus }: {
@@ -44,65 +56,68 @@ export function FleetParking({ vehicles, lang, onOpenVehicle, onOpenFleet, onFle
   const fr = lang === "fr";
   const slots = parkingSlots(vehicles ?? []);
   const total = vehicles?.length ?? 0;
-  const rowCount = slots.length / PARKING_COLUMNS;
   const counts = new Map<ReturnType<typeof displayStatus>, number>();
-  for (const vehicle of vehicles ?? []) {
+  for (const vehicle of slots) {
     const status = displayStatus(vehicle.status);
     counts.set(status, (counts.get(status) ?? 0) + 1);
   }
-  const count = (id: FleetSlice["id"]) => counts.get(id) ?? 0;
-  const available = count("available");
-  const rented = count("rented");
-  const percent = new Intl.NumberFormat(fr ? "fr-MA" : "ar-MA", { style: "percent" });
-  const badge = total > 0 && rented === total ? (fr ? "Tout est loué" : "الكل مؤجر")
-    : fr ? `${percent.format(total ? rented / total : 0)} louées`
-      : `${percent.format(total ? rented / total : 0)} مؤجرة`;
-  const extras = (["reserved", "out"] as const).filter(id => vehicles && count(id) > 0);
+  const count = (id: ReturnType<typeof displayStatus>) => counts.get(id) ?? 0;
+  const legend = (["available", "rented", "maintenance", "reserved", "out", "unknown"] as const)
+    .filter(id => ["available", "rented", "maintenance"].includes(id) || count(id) > 0);
+  const summary = vehicles ? legend.map(id => `${labels[id][lang]} : ${formatCount(count(id))}`).join(", ")
+    : fr ? "Données de flotte indisponibles" : "بيانات الأسطول غير متاحة";
+  const vehicleLabel = (vehicle: ParkingVehicle) => {
+    const status = displayStatus(vehicle.status);
+    const label = status === "rented" && fr ? "Loué" : status === "reserved" && fr ? "Réservé"
+      : status === "unknown" ? labels.unknown[lang] : FLEET_STATUS_LABEL[status][lang];
+    return `${vehicle.plate} · ${label}`;
+  };
 
   return <div className="parking-board">
     <header className="parking-heading">
       <h3 className="parking-title" id="pilot-kpi-available">{fr ? "Disponibilité de la flotte" : "توفر الأسطول"}</h3>
-      {vehicles && <span className="parking-badge">{badge}</span>}
+      <p className="parking-reading"><bdi>{vehicles ? formatCount(count("available")) : "—"}</bdi>
+        {vehicles && <span>{fr ? `/ ${formatCount(total)} disponibles` : `/ ${formatCount(total)} متاحة`}</span>}
+      </p>
     </header>
-    <p className="parking-reading">
-      <bdi>{vehicles ? formatCount(available) : "—"}</bdi>
-      <span>{vehicles ? fr ? `sur ${formatCount(total)} ${total === 1 ? "voiture prête" : "voitures prêtes"}`
-        : `من ${formatCount(total)} مركبة جاهزة`
-        : fr ? "Données de flotte indisponibles" : "بيانات الأسطول غير متاحة"}</span>
-    </p>
-    <div className="parking-lot">
-      {Array.from({ length: rowCount }, (_, row) =>
-        <div key={row} className="parking-row">
-          {slots.slice(row * PARKING_COLUMNS, (row + 1) * PARKING_COLUMNS).map((vehicle, col) => {
-            if (!vehicle) return <span className="parking-bay" key={`empty-${col}`} aria-hidden="true" />;
-            const status = displayStatus(vehicle.status);
-            const label = status === "rented" && fr ? "Loué" : status === "reserved" && fr ? "Réservé"
-              : status === "unknown" ? (fr ? "Statut inconnu" : "حالة غير معروفة") : FLEET_STATUS_LABEL[status][lang];
-            const Tag = onOpenVehicle ? "button" : "span";
-            return <Tag type={onOpenVehicle ? "button" : undefined} className="parking-bay" data-status={status} key={vehicle.id}
-              aria-label={`${vehicle.plate} · ${label}`} onClick={onOpenVehicle ? () => onOpenVehicle(vehicle.id) : undefined}>
-              <ParkingCar status={status} />
-              <span>{label}</span>
-            </Tag>;
-          })}
-        </div>
-      )}
+
+    <div className="parking-lot" role="group" aria-label={summary}>
+      {!vehicles || total === 0 ? <p className="parking-empty">{vehicles
+        ? (fr ? "Aucun véhicule dans la flotte" : "لا توجد مركبات في الأسطول")
+        : (fr ? "Données de flotte indisponibles" : "بيانات الأسطول غير متاحة")}</p>
+        : total <= 16 ? Array.from({ length: Math.ceil(total / 8) }, (_, row) =>
+          <div className="parking-row" key={row}>
+            {slots.slice(row * 8, (row + 1) * 8).map(vehicle => {
+              const Tag = onOpenVehicle ? "button" : "span";
+              return <Tag type={onOpenVehicle ? "button" : undefined} className="parking-bay" key={vehicle.id}
+                aria-label={vehicleLabel(vehicle)} onClick={onOpenVehicle ? () => onOpenVehicle(vehicle.id) : undefined}>
+                <ParkingCar status={displayStatus(vehicle.status)} />
+              </Tag>;
+            })}
+          </div>)
+        : <Popover>
+          <PopoverTrigger asChild><button type="button" className="parking-proportions" aria-label={summary}>
+            {legend.map(id => count(id) > 0 && <span key={id} data-status={id} style={{ flexGrow: count(id) }} />)}
+          </button></PopoverTrigger>
+          <PopoverContent className="parking-vehicle-list" align="center" collisionPadding={12} dir={fr ? "ltr" : "rtl"}>
+            <h4>{fr ? "Véhicules de la flotte" : "مركبات الأسطول"}</h4>
+            <div>{slots.map(vehicle => <button key={vehicle.id} type="button" onClick={() => onOpenVehicle?.(vehicle.id)}
+              disabled={!onOpenVehicle}>{vehicleLabel(vehicle)}</button>)}</div>
+            {onOpenFleet && <button type="button" className="parking-open-fleet" onClick={onOpenFleet}>
+              {fr ? "Voir toute la flotte" : "عرض الأسطول بالكامل"}
+            </button>}
+          </PopoverContent>
+        </Popover>}
     </div>
+
     <div className="parking-counts">
-      {(["available", "rented", "maintenance"] as const).map(id => {
-        const Tag = vehicles && onFleetStatus ? "button" : "div";
-        return <Tag key={id} type={Tag === "button" ? "button" : undefined}
-          className="parking-count" data-status={id} onClick={Tag === "button" ? () => onFleetStatus?.(id) : undefined}>
-          <bdi>{vehicles ? formatCount(count(id)) : "—"}</bdi>
-          <span><i aria-hidden="true" />{labels[id][lang]}</span>
+      {legend.map(id => {
+        const Tag = vehicles && onFleetStatus && id !== "unknown" ? "button" : "div";
+        return <Tag key={id} type={Tag === "button" ? "button" : undefined} data-compact="true"
+          className="parking-count" data-status={id} onClick={Tag === "button" ? () => onFleetStatus?.(id as FleetSlice["id"]) : undefined}>
+          <i aria-hidden="true"><span /></i><span>{labels[id][lang]}</span><bdi>{vehicles ? formatCount(count(id)) : "—"}</bdi>
         </Tag>;
       })}
     </div>
-    {extras.length > 0 && onFleetStatus && <div className="parking-extra-status">
-      {extras.map(id => <button key={id} type="button" onClick={() => onFleetStatus(id)}>{labels[id][lang]} · {formatCount(count(id))}</button>)}
-    </div>}
-    {total > PARKING_LIMIT && onOpenFleet && <button type="button" className="parking-fleet-link" onClick={onOpenFleet}>
-      {fr ? "Voir toute la flotte" : "عرض الأسطول بالكامل"} <ArrowRight className="pilot-dir" size={16} aria-hidden="true" />
-    </button>}
   </div>;
 }

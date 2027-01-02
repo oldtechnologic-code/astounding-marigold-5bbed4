@@ -7,6 +7,7 @@ import type { DashboardSnapshot, Locale, MovementRow } from "@/lib/cockpit/dashb
 import { HERO_IMAGE, type HeroImage } from "@/lib/cockpit/hero-image";
 import { IconTip } from "./icon-tip";
 import { DayHorizon } from "./day-horizon";
+import { MobileDayHorizon } from "./mobile-day-horizon";
 
 type Movement = "departures" | "returns";
 
@@ -22,13 +23,16 @@ function HeroPhoto({ image, onMissing }: { image: HeroImage; onMissing: (version
   </div>;
 }
 
-export function DispatchHero({snapshot, lang, onNew, onRefresh, pending, stale, loading, error, showMovements, canViewFleet = true, onMovement, onOpenMovement, attention, mobileReturn, image = HERO_IMAGE}: {
+export function DispatchHero({snapshot, lang, onNew, onRefresh, pending, stale, loading, error, showMovements, canViewFleet = true, onMovement, onOpenMovement, attention, mobileReturn, mobile = false, image = HERO_IMAGE}: {
   snapshot: DashboardSnapshot; lang: Locale; onNew?: () => void; onRefresh?: () => void; pending?: boolean; stale?: boolean;
   loading?: boolean; error?: boolean; showMovements?: boolean; canViewFleet?: boolean; onMovement?: (movement: Movement) => void; onOpenMovement?: (row: MovementRow) => void;
-  attention?: ReactNode; mobileReturn?: ReactNode; image?: HeroImage | null;
+  attention?: ReactNode; mobileReturn?: ReactNode; mobile?: boolean; image?: HeroImage | null;
 }) {
   const now = new Date(snapshot.now), fr = lang === "fr";
   const [missing, setMissing] = useState<{ light?: boolean; dark?: boolean }>({});
+  if (mobile && !loading && !error) return <MobileDayHorizon snapshot={snapshot} lang={lang} onNew={onNew} onRefresh={onRefresh}
+    pending={pending} stale={stale} showMovements={showMovements} onMovement={onMovement} onOpen={onOpenMovement}
+    mobileReturn={mobileReturn} />;
   const photo = !image || missing.light ? null : missing.dark ? { light: image.light } : image;
   // Une photo remplace la course du jour.
   const showHorizon = !photo && !loading && !error;
