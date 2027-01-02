@@ -1,16 +1,19 @@
 "use client";
 
 import * as React from "react";
-import { ArrowDownLeft, ArrowUpRight, Plus, RefreshCw } from "lucide-react";
+import { Plus, RefreshCw } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { civilHour } from "@/lib/cockpit/day-horizon";
 import { formatCount, todayLabel } from "@/lib/cockpit/dashboard-cockpit";
-import { mobileHorizonStops, mobileSkyPhase } from "@/lib/cockpit/mobile-day-horizon";
+import { mobileHorizonStops, mobileSunPosition } from "@/lib/cockpit/mobile-day-horizon";
 import { cleJour, jourCivilMaroc } from "@/lib/date-maroc";
 import type { DashboardSnapshot, Locale, MovementRow } from "@/lib/cockpit/dashboard-types";
 
+import { upcomingHeroReturn } from "@/lib/cockpit/hero-return";
+import { MobileHeroReturn } from "./mobile-hero-return";
+
 type Movement = "departures" | "returns";
-const xy = (hour: number) => 20 + Math.max(0, Math.min(24, hour)) / 24 * 316;
+const arc = "M8 84 Q163 -50 318 84";
 
 /** Animate from the snapshot clock without changing its data or reading the clock during render. */
 function useSnapshotClock(value: string) {
@@ -28,15 +31,14 @@ function useSnapshotClock(value: string) {
   return clock;
 }
 
-export function MobileDayHorizon({ snapshot, lang, onNew, onRefresh, pending, stale, showMovements, onMovement, onOpen, mobileReturn }: {
+export function MobileDayHorizon({ snapshot, lang, onNew, onRefresh, pending, stale, showMovements, onMovement, onOpen }: {
   snapshot: DashboardSnapshot; lang: Locale; onNew?: () => void; onRefresh?: () => void;
   pending?: boolean; stale?: boolean; showMovements?: boolean; onMovement?: (movement: Movement) => void;
-  onOpen?: (row: MovementRow) => void; mobileReturn?: React.ReactNode;
+  onOpen?: (row: MovementRow) => void;
 }) {
   const fr = lang === "fr";
   const clock = useSnapshotClock(snapshot.now);
   const hour = civilHour(clock) ?? 0;
-  const phase = mobileSkyPhase(hour);
   const id = React.useId();
   const time = new Intl.DateTimeFormat(fr ? "fr-MA" : "ar-MA", {
     hour: "2-digit", minute: "2-digit", hourCycle: "h23", numberingSystem: "latn", timeZone: "Africa/Casablanca",
@@ -57,76 +59,69 @@ export function MobileDayHorizon({ snapshot, lang, onNew, onRefresh, pending, st
   const kind = (row: MovementRow) => row.kind === "departure" ? (fr ? "Départ" : "مغادرة") : (fr ? "Retour" : "إرجاع");
   const label = (row: MovementRow) => `${time.format(new Date(row.at))} · ${kind(row)} · ${row.vehicle} · ${row.plate}`;
   const summary = `${clockLabel} · ${description}`;
-  const glow = phase === "night" || phase === "evening";
-  const position = xy(hour);
+  const { x, y } = mobileSunPosition(hour);
+  const carX = Math.max(23, Math.min(303, x));
+  const timeOnLeft = hour >= 14.5;
+  const nextReturn = showMovements && !stale && onOpen ? upcomingHeroReturn({ ...snapshot, now: clock }) : undefined;
 
-  return <section className="reference-day-detail mobile-day" data-phase={phase} aria-labelledby="mobile-day-heading">
-    <div className="mobile-day-heading" id="mobile-day-heading">{fr ? "Horizon du jour" : "نظرة على اليوم"}</div>
+  return <section className="reference-day-detail mobile-day" aria-labelledby="mobile-day-heading">
+    <div className="mobile-day-top">
+      <div className="mobile-day-heading" id="mobile-day-heading">{fr ? "Horizon du jour" : "نظرة على اليوم"}</div>
+      {onRefresh && <button type="button" className="mobile-day-refresh" disabled={pending} onClick={onRefresh}
+        aria-label={pending ? (fr ? "Actualisation en cours" : "جارٍ التحديث") : (fr ? "Actualiser" : "تحديث")}><RefreshCw size={17} aria-hidden="true" /></button>}
+    </div>
+    <div className="mobile-day-intro">
+      <h1><bdi>{fr ? `Bonjour${snapshot.user.firstName?.trim() ? `, ${snapshot.user.firstName.trim()}` : ""}` : `صباح الخير ${snapshot.user.firstName?.trim() || ""}`}</bdi></h1>
+      <p>{description}</p>
+    </div>
     <div className="mobile-day-scene" role="group" aria-label={summary}>
-      <svg className="mobile-day-art" viewBox="0 0 356 200" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            {phase === "night" ? <><stop stopColor="#14103F" /><stop offset=".55" stopColor="#2B2375" /><stop offset="1" stopColor="#5844C0" /></>
-              : phase === "morning" ? <><stop stopColor="#BDB4FF" /><stop offset="1" stopColor="#FFD8C2" /></>
-                : phase === "day" ? <><stop stopColor="#BFD6FF" /><stop offset="1" stopColor="#EEF4FF" /></>
-                  : <><stop stopColor="#32277F" /><stop offset=".45" stopColor="#32277F" /><stop offset="1" stopColor="#D9743F" /></>}
-          </linearGradient>
-        </defs>
-        <path d="M0 0H356V142H0Z" style={{ fill: `url(#${id})` }} />
-        {glow ? <path d="M304 55a18 18 0 1 0 14 29 18 18 0 0 1-14-29Z" fill="#FFF1C9" />
-          : <circle cx="302" cy="74" r="17" fill="#FFC94D" />}
-        <path d="M0 142H356V200H0Z" fill="#100D30" />
-        <path d="M0 142H356" fill="none" stroke="#A896FF" strokeWidth="2" />
-        <path d="M20 165H336" fill="none" stroke="rgba(255,255,255,.4)" strokeWidth="2" strokeDasharray="8 7" />
-        {[0, 6, 12, 18, 24].map(h => <text key={h} x={xy(h)} y="190" fill="#C9C5FF"
-          fontSize="11" textAnchor={h === 0 ? "start" : h === 24 ? "end" : "middle"}>{h} h</text>)}
-        <g transform={`translate(${Math.max(20, Math.min(336, position))}, 160)`}>
-          {glow && <path d="M16 -4L80 -12V5L16 2Z" fill="#FFF1A6" opacity=".26" />}
-          <path d="M-17 -2H-12L-7 -9H5L11 -4L16 -2V3H-17Z" fill="#fff" />
-          <path d="M-6 -8H0V-4H-10ZM2 -8H5L9 -4H2Z" fill="#6A4CE2" />
-          <circle cx="-9" cy="3" r="3" fill="#100D30" stroke="#fff" strokeWidth="1.5" />
-          <circle cx="9" cy="3" r="3" fill="#100D30" stroke="#fff" strokeWidth="1.5" />
+      <svg className="mobile-day-art" viewBox="0 0 326 109" aria-hidden="true">
+        <defs><clipPath id={id}><rect x="0" y="0" width={x} height="109" /></clipPath></defs>
+        <path d={arc} fill="none" stroke="#99A9C2" strokeWidth="1" strokeDasharray="2 4" />
+        <path d={arc} fill="none" stroke="#6A4CE2" strokeWidth="1.5" clipPath={`url(#${id})`} />
+        <path d={`M${x} ${y}V84`} stroke="#A896FF" opacity=".65" strokeDasharray="1 4" />
+        <circle cx={x} cy={y} r="19" fill="#FFC94D" opacity=".18" />
+        <circle cx={x} cy={y} r="12" fill="#FFC94D" opacity=".42" />
+        <circle cx={x} cy={y} r="6.5" fill="#FFC94D" />
+        <text className="mobile-day-clock" x={x + (timeOnLeft ? -24 : 24)} y={y - 2} textAnchor={timeOnLeft ? "end" : "start"}>{clockLabel}</text>
+        <rect y="84" width="326" height="10" rx="5" fill="#110D30" />
+        <path d="M10 89H316" stroke="#fff" opacity=".55" strokeDasharray="7 7" />
+        <g transform={`translate(${carX} 80)`}>
+          <path d="M-21 1V-1Q-21 -3 -11 -4L-5 -9Q-3 -11 7 -10L14 -4L20 -2Q22 -1 22 1Z" fill="#6A4CE2" />
+          <path d="M-5 -5L-2 -8H1V-5ZM4 -8H7L11 -5H4Z" fill="#EAF2FF" />
+          <circle cx="-12" cy="1" r="3.3" fill="#110D30" stroke="#fff" strokeWidth="1.4" />
+          <circle cx="12" cy="1" r="3.3" fill="#110D30" stroke="#fff" strokeWidth="1.4" />
         </g>
-        <g transform={`translate(${Math.max(27, Math.min(329, position))}, 120)`}>
-          <rect x="-24" y="-11" width="48" height="20" rx="10" fill="#fff" />
-          <text x="0" y="4" textAnchor="middle" fill="#0A2540" fontSize="11" fontWeight="800">{clockLabel}</text>
-        </g>
+        {[0, 6, 12, 18, 24].map(h => <text key={h} x={mobileSunPosition(h).x} y="106" fill="#44506B"
+          fontSize="10" fontWeight="600" textAnchor={h === 0 ? "start" : h === 24 ? "end" : "middle"}>{h} h</text>)}
+        {stops.flatMap(stop => stop.rows.map(row => <circle key={`${row.kind}:${row.id}`}
+          cx={mobileSunPosition(civilHour(row.at) ?? 0).x} cy="89" r="2.5" fill={row.kind === "departure" ? "#A7F3D0" : "#C4B5FD"} />))}
       </svg>
-      <div className="mobile-day-intro">
-        <h1><bdi>{fr ? `Bonjour${snapshot.user.firstName?.trim() ? `, ${snapshot.user.firstName.trim()}` : ""}` : `صباح الخير ${snapshot.user.firstName?.trim() || ""}`}</bdi></h1>
-        <p>{description}</p>
-      </div>
       {stops.map(stop => {
         const row = stop.rows[0], many = stop.rows.length > 1;
-        const Icon = row.kind === "departure" ? ArrowUpRight : ArrowDownLeft;
-        const marker = <span className="mobile-day-dot">{many ? formatCount(stop.rows.length) : <Icon size={14} aria-hidden="true" />}</span>;
-        return <span className="mobile-day-stop" key={`${row.kind}:${row.id}`} style={{ left: `${xy(stop.hour) / 356 * 100}%` }}>
-          {many ? <Popover><PopoverTrigger asChild><button type="button" aria-label={`${formatCount(stop.rows.length)} ${fr ? "mouvements" : "حركات"} : ${stop.rows.map(label).join(" ; ")}`}>{marker}</button></PopoverTrigger>
+        const marker = many ? <span className="mobile-day-dot" aria-hidden="true">{formatCount(stop.rows.length)}</span> : null;
+        return <span className="mobile-day-stop" key={`${row.kind}:${row.id}`} style={{ left: `${mobileSunPosition(stop.hour).x / 326 * 100}%` }}>
+          {many ? <Popover><PopoverTrigger asChild><button type="button" data-compact="true" aria-label={`${formatCount(stop.rows.length)} ${fr ? "mouvements" : "حركات"} : ${stop.rows.map(label).join(" ; ")}`}>{marker}</button></PopoverTrigger>
             <PopoverContent className="mobile-day-stop-list" collisionPadding={12} dir={fr ? "ltr" : "rtl"}>
               {stop.rows.map(item => <button type="button" key={`${item.kind}:${item.id}`} onClick={() => onOpen?.(item)} disabled={!onOpen}>{label(item)}</button>)}
             </PopoverContent>
-          </Popover> : <button type="button" aria-label={label(row)} onClick={() => onOpen?.(row)} disabled={!onOpen}>{marker}</button>}
+          </Popover> : <button type="button" data-compact="true" aria-label={label(row)} onClick={() => onOpen?.(row)} disabled={!onOpen}>{marker}</button>}
         </span>;
       })}
-    </div>
-    <div className="mobile-day-content">
       {showMovements && <div className="mobile-day-movements" role="group" aria-label={fr ? "Mouvements du jour" : "حركات اليوم"}>
         {(["departures", "returns"] as const).map(movement => {
           const n = movement === "departures" ? departureCount : returnCount;
           const title = movement === "departures" ? (fr ? "Départs" : "المغادرات") : (fr ? "Retours" : "الإرجاعات");
-          const Icon = movement === "departures" ? ArrowUpRight : ArrowDownLeft;
           return <button key={movement} type="button" data-compact="true" onClick={() => onMovement?.(movement)} disabled={!onMovement}
             aria-label={`${title} · ${fr ? "aujourd’hui" : "اليوم"} : ${n == null ? (fr ? "indisponible" : "غير متاح") : formatCount(n)}`}>
-            <Icon size={16} aria-hidden="true" />{title}<strong>{n == null ? "—" : formatCount(n)}</strong>
+            <strong>{n == null ? "—" : formatCount(n)}</strong><span>{title}</span>
           </button>;
         })}
       </div>}
-      {React.isValidElement<{ now: string }>(mobileReturn) ? React.cloneElement(mobileReturn, { now: clock }) : mobileReturn}
-      {(onNew || onRefresh) && <div className="mobile-day-actions">
-        {onNew && <button type="button" className="mobile-day-create" onClick={onNew}><Plus size={18} aria-hidden="true" />{fr ? "Nouvelle réservation" : "حجز جديد"}</button>}
-        {onRefresh && <button type="button" className="mobile-day-refresh" disabled={pending} onClick={onRefresh}
-          aria-label={pending ? (fr ? "Actualisation en cours" : "جارٍ التحديث") : (fr ? "Actualiser" : "تحديث")}><RefreshCw size={19} aria-hidden="true" /></button>}
-      </div>}
+    </div>
+    <div className="mobile-day-content">
+      {nextReturn && onOpen && <MobileHeroReturn row={nextReturn} now={clock} lang={lang} onOpen={onOpen} horizon />}
+      {onNew && <button type="button" className="mobile-day-create" onClick={onNew}><Plus size={16} aria-hidden="true" />{fr ? "Nouvelle réservation" : "حجز جديد"}</button>}
       {stale && <small>{fr ? "Données à actualiser" : "يجب تحديث البيانات"}</small>}
       <span className="sr-only" role="status">{pending ? (fr ? "Actualisation en cours" : "جارٍ التحديث") : ""}</span>
     </div>

@@ -2,8 +2,9 @@ import { cleJour, jourCivilMaroc } from "../date-maroc";
 import type { DashboardSnapshot, MovementRow } from "./dashboard-types";
 import { civilHour } from "./day-horizon";
 
-export function mobileSkyPhase(hour: number) {
-  return hour < 6 || hour >= 21 ? "night" : hour < 11 ? "morning" : hour < 17 ? "day" : "evening";
+export function mobileSunPosition(hour: number) {
+  const t = Math.max(0, Math.min(24, hour)) / 24;
+  return { x: 8 + 310 * t, y: 84 - 268 * t * (1 - t) };
 }
 
 export function mobileHorizonStops(snapshot: Pick<DashboardSnapshot, "now" | "movements">) {

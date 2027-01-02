@@ -437,7 +437,7 @@ export function CockpitDashboard({
     onNew={canNavigate("reservations") ? onNewReservation : undefined}
     onRefresh={onRefresh ?? (error ? onRetry : undefined) ?? (isLive ? undefined : () => window.location.reload())}
     pending={loading || refreshing} stale={stale} loading={loading} error={error} showMovements={canSeeMovementDetails} onOpenMovement={onMovementAction}
-    mobileReturn={!loading && !error && nextHeroReturn && (isMobile || !actions.some(action => action.kind === "late_return" && (action.recordId === nextHeroReturn.id || action.id === `ret-${nextHeroReturn.id}`))) ? <MobileHeroReturn row={nextHeroReturn} now={snapshot.now} lang={lang} onOpen={onMovementAction} horizon={isMobile} /> : undefined}
+    mobileReturn={!loading && !error && nextHeroReturn && !isMobile && !actions.some(action => action.kind === "late_return" && (action.recordId === nextHeroReturn.id || action.id === `ret-${nextHeroReturn.id}`)) ? <MobileHeroReturn row={nextHeroReturn} now={snapshot.now} lang={lang} onOpen={onMovementAction} /> : undefined}
     attention={!loading && !error && attention ? <AttentionBrief attention={attention} now={snapshot.now} movement={attentionMovement} linkedReturn={linkedReturn} summaryOnly={attention.kind === "movement" || visibleActions.some(item => "action" in attention && item.id === attention.action.id)} lang={lang} canNavigate={canNavigate} onLocateAction={locateAction} onMovement={onMovementAction} /> : undefined}
     onMovement={(movement) => {
       setMovementQuery("");

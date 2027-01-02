@@ -4,12 +4,14 @@ import { describe, expect, it } from "vitest";
 import { MobileDayHorizon } from "@/components/cockpit/mobile-day-horizon";
 import { MobileHeroReturn } from "@/components/cockpit/mobile-hero-return";
 import { buildDemoSnapshot } from "@/lib/cockpit/dashboard-demo";
-import { mobileHorizonStops, mobileSkyPhase } from "@/lib/cockpit/mobile-day-horizon";
+import { mobileHorizonStops, mobileSunPosition } from "@/lib/cockpit/mobile-day-horizon";
 
 describe("Horizon mobile", () => {
-  it("change de ciel aux heures demandées", () => {
-    expect([0, 5.99, 6, 10.99, 11, 16.99, 17, 20.99, 21, 23.99].map(mobileSkyPhase))
-      .toEqual(["night", "night", "morning", "morning", "day", "day", "evening", "evening", "night", "night"]);
+  it("place le soleil aux extrémités et au sommet de l’arc", () => {
+    expect([0, 12, 24].map(mobileSunPosition)).toEqual([
+      { x: 8, y: 84 }, { x: 163, y: 17 }, { x: 318, y: 84 },
+    ]);
+    expect(mobileSunPosition(14 + 6 / 60).x).toBeCloseTo(190.125);
   });
 
   it("regroupe les mouvements proches du jour civil marocain sans inclure les autres jours", () => {
@@ -33,7 +35,7 @@ describe("Horizon mobile", () => {
     expect(html).toContain('<section class="reference-day-detail mobile-day"');
     expect(html).toContain('aria-labelledby="mobile-day-heading"');
     expect(html).not.toContain("<summary");
-    expect(html).toContain('viewBox="0 0 356 200"');
+    expect(html).toContain('viewBox="0 0 326 109"');
     expect(html).toContain("Nouvelle réservation");
     expect(html).toContain("Mouvements du jour");
     expect(html).toContain("aria-label=\"Actualiser\"");
