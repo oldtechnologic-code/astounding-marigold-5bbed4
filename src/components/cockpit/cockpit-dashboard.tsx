@@ -432,6 +432,7 @@ export function CockpitDashboard({
   const attentionMovement = attention && "action" in attention ? [...departures, ...returns].find(row =>
     attention.action.id === `${row.kind === "departure" ? "dep" : "ret"}-${row.id}`) : undefined;
   const nextHeroReturn = canSeeMovementDetails && !stale ? heroReturn(snapshot) : undefined;
+  const todayHeading = <h2 className="home-section-title home-section-title-first">{lang === "fr" ? "Aujourd’hui" : "اليوم"}</h2>;
   const hero = <DispatchHero snapshot={snapshot} lang={lang} mobile={isMobile} canViewFleet={canNavigate("vehicles")}
     onNew={canNavigate("reservations") ? onNewReservation : undefined}
     onRefresh={onRefresh ?? (error ? onRetry : undefined) ?? (isLive ? undefined : () => window.location.reload())}
@@ -447,7 +448,8 @@ export function CockpitDashboard({
 
   if (loading) {
     return (
-      <div className="pilot-root" aria-busy="true">
+      <div className="pilot-root" data-home-overview="" aria-busy="true">
+        {todayHeading}
         {hero}
         <DashboardLoading lang={lang} canNavigate={canNavigate} period={urlState.period} periodLabels={periodLabels}
           onPeriodChange={value => updateDashboardUrl({ period: parseDashboardPeriod(value) })} />
@@ -458,7 +460,8 @@ export function CockpitDashboard({
 
   if (error) {
     return (
-      <div className="pilot-root">
+      <div className="pilot-root" data-home-overview="">
+        {todayHeading}
         {hero}
         <div className="ops-error" role="alert"><ErrorState
           title={lang === "fr" ? "Le tableau de bord n’a pas pu se charger" : "تعذّر تحميل لوحة التحكم"}
@@ -973,6 +976,7 @@ export function CockpitDashboard({
         </section>;
   const operations = (!isMobile || hasActionSources || canSeeMovementDetails) && (
     <div className="shift-grid-primary">
+      <h2 className="home-section-title">{fr ? "À suivre" : "للمتابعة"}</h2>
       {isMobile ? <>{prioritiesPanel}{movementsPanel}</> : <>{movementsPanel}{prioritiesPanel}</>}
     </div>
   );
@@ -991,7 +995,8 @@ export function CockpitDashboard({
           setBilling(true);
         } : undefined} />;
   return (
-    <div className="pilot-root" data-hierarchy={attention?.kind ?? "calm"} data-lower-entry={lowerEntry || undefined} data-mobile-reference={isMobile || undefined} aria-busy={refreshing || undefined}>
+    <div className="pilot-root" data-home-overview="" data-hierarchy={attention?.kind ?? "calm"} data-lower-entry={lowerEntry || undefined} data-mobile-reference={isMobile || undefined} aria-busy={refreshing || undefined}>
+      {todayHeading}
       {hero}
       {billing && canNavigate("reservations") && canNavigate("invoices") && <BillingQueue lang={lang} demo={snapshot.source === "demo"} onClose={(restoreFocus = true) => {
         setBilling(false);
@@ -1035,6 +1040,8 @@ export function CockpitDashboard({
       )}
       {(!isMobile || !revenue) && finances}
       {canNavigate("calendar") && (
+        <>
+        <h2 className="home-section-title">{fr ? "7 prochains jours" : "الأيام السبعة القادمة"}</h2>
         <div className="shift-grid-planning" data-desk-target="fleet-planning-title">
           <div className="gantt-panel">
             <FleetPlanning
@@ -1053,6 +1060,7 @@ export function CockpitDashboard({
             />
           </div>
         </div>
+        </>
       )}
     </div>
   );

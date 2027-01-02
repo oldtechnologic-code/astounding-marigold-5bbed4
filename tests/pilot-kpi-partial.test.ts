@@ -73,6 +73,24 @@ it("conserve les outils de flotte dans la carte principale sans afficher de doub
   expect(html).not.toContain("reference-fleet-detail");
 });
 
+it.each([
+  { fleet: true, reservations: true, invoices: true },
+  { fleet: false, reservations: true, invoices: false },
+  { fleet: true, reservations: false, invoices: true },
+  { fleet: false, reservations: false, invoices: false },
+])("affiche les titres seulement pour les groupes accessibles : %o", access => {
+  for (const mobileOverview of [true, false]) {
+    const html = renderToStaticMarkup(createElement(PilotKpis, {
+      snapshot: buildDemoSnapshot(), lang: "fr", mobileOverview, access,
+    }));
+    expect(html.includes(">Ma flotte</h2>")).toBe(html.includes('data-kpi="available"'));
+    expect(html.includes(">Argent</h2>")).toBe(html.includes('data-kpi="revenue"'));
+    expect(html.includes(">Facturation</h2>")).toBe(html.includes('data-kpi="collect"'));
+    if (access.fleet) expect(html.indexOf(">Ma flotte</h2>")).toBeLessThan(html.indexOf('data-kpi="available"'));
+    if (access.reservations) expect(html.indexOf(">Argent</h2>")).toBeLessThan(html.indexOf('data-kpi="revenue"'));
+  }
+});
+
 it("ne crée pas de montant impayé ou d'action de facturation sans données ou droit", () => {
   const demo = buildDemoSnapshot();
   const snapshot = { ...demo, kpis: demo.kpis.filter(kpi => kpi.id !== "unpaid") };
