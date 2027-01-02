@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowDownRight, ArrowRight, Banknote, ArrowUpRight, Minus, ReceiptText, FileClock, CircleCheck, CarFront, CalendarDays, Phone, RefreshCw, Plus, Info, Wallet } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Banknote, ArrowUpRight, Minus, ReceiptText, FileClock, CircleCheck, ChevronRight, CarFront, CalendarDays, Phone, RefreshCw, Plus, Info, Wallet } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { ActionItemData, DashboardSnapshot, KpiData, Locale, MovementRow, PlanningRow } from "@/lib/cockpit/dashboard-types";
 import { formatCount, formatMAD, formatPct, formatPeriodRange, formatSigned, greetingFirst, localized, todayLabel, arabicUnbilledCount } from "@/lib/cockpit/dashboard-cockpit";
@@ -11,7 +11,7 @@ import { IconTip } from "../icon-tip";
 import { InstrumentPixels } from "../instrument-pixels";
 import { FleetParking } from "./fleet-parking";
 import { ReservationOdometer, ReservationsRoad } from "./reservations-road";
-import { AverageFile, DueRing } from "./billing-visuals";
+import { MobileRevenueTrace } from "./mobile-revenue-trace";
 import { animateInstrument, kpiEase } from "./instrument-motion";
 import { whatsappLink } from "@/lib/cockpit/contact-links";
 import { ajouterJours, cleJour, jourCivilMaroc } from "@/lib/date-maroc";
@@ -210,7 +210,10 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
   const delta = revenue?.delta;
   const showDelta = delta != null && Number.isFinite(delta) && revenue?.prevTotal !== 0
     && !(revenue?.prevTotal == null && snapshot.source === "live" && revenue?.compareLabel);
-  const revenueRange = formatPeriodRange(snapshot.period.from, snapshot.period.to, lang);
+  const shortDate = new Intl.DateTimeFormat(fr ? "fr-FR" : "ar-MA", { day: "numeric", month: "short", timeZone: "Africa/Casablanca", numberingSystem: "latn" });
+  const revenueRange = mobileOverview
+    ? `${shortDate.format(new Date(snapshot.period.from))} – ${shortDate.format(new Date(Math.max(Date.parse(snapshot.period.from), Date.parse(snapshot.period.to) - 1)))}`.replace(/[\u2009\u202f\u00a0]/g, " ")
+    : formatPeriodRange(snapshot.period.from, snapshot.period.to, lang);
   const deltaTone = delta == null || delta === 0 || snapshot.period.key === "month" && dayOfMonth < 10 ? "neutral" : delta > 0 ? "success" : "danger";
   const TrendIcon = !delta ? Minus : delta > 0 ? ArrowUpRight : ArrowDownRight;
   const isNewRevenue = !!revenue?.compareLabel && revenue.value > 0
@@ -279,7 +282,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
           <div className="pilot-kpi-heading">
             <h3 id="pilot-kpi-revenue"><span className="pilot-kpi-icon" aria-hidden="true">{mobileOverview ? <Wallet size={20} /> : <ArrowUpRight size={20} />}</span><span>{fr ? "Encaissements" : "المبالغ المحصلة"}<span className="sr-only"> · {fr ? t(snapshot.period.label, lang).replace(/^./, letter => letter.toLowerCase()) : t(snapshot.period.label, lang)}</span></span></h3>
             {mobileOverview && onNew && <button className="reference-new" type="button" onClick={onNew}
-              aria-label={fr ? "Nouvelle réservation" : "حجز جديد"}><Plus size={17} aria-hidden="true" />{fr ? "Nouveau" : "جديد"}</button>}
+              aria-label={fr ? "Nouvelle réservation" : "حجز جديد"}><Plus size={17} aria-hidden="true" />{fr ? "Ajouter" : "إضافة"}</button>}
             <KpiInformation lang={lang} label={fr ? "Comprendre les encaissements" : "فهم الحجوزات شاملة الضريبة"}>
               <p>{fr ? "Montant encaissé des réservations" : "المبلغ المحصل من الحجوزات"} : {revenue ? <bdi dir="ltr">{formatMAD(revenue.value)}</bdi> : "—"}</p>
               <p>{t(snapshot.period.label, lang)} : <bdi>{revenueRange}</bdi></p>
@@ -297,7 +300,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
             </span>}
             {isNewRevenue && <span className="pilot-new-badge">{fr ? "Nouveau" : "جديد"}</span>}
           </div>
-          <p className="pilot-revenue-range">{mobileOverview && <CalendarDays size={15} aria-hidden="true" />}<span className="pilot-revenue-period" aria-hidden="true">{t(snapshot.period.label, lang)} · </span><bdi>{revenueRange}</bdi></p>
+          <p className="pilot-revenue-range"><span className="pilot-revenue-period" aria-hidden="true">{t(snapshot.period.label, lang)} · </span><bdi>{revenueRange}</bdi></p>
           {revenue?.compareLabel && revenue.prevTotal !== 0 && !(revenue.prevTotal == null && snapshot.source === "live") && revenue.value > 0 && <p className="pilot-revenue-comparison">
             {fr && t(revenue.compareLabel, lang).startsWith("vs ") && <span>vs</span>}
             {revenue.prevTotal != null && <strong><bdi dir="ltr">{formatMAD(revenue.prevTotal)}</bdi></strong>}
@@ -310,7 +313,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
           <p>{fr ? "Aucun paiement déclaré" : "لا توجد دفعات مسجلة"}<small>{fr ? "Les montants apparaîtront dès qu’une réservation créée sur la période sera payée." : "ستظهر المبالغ عند دفع حجز أُنشئ خلال الفترة."}</small></p>
           {onNew && <button type="button" onClick={onNew}>{fr ? "Nouvelle réservation" : "حجز جديد"}</button>}
         </div>}
-        {revenue?.spark && revenue.reservationCount !== 0 && <RevenueTrace scope={financialScope} points={revenue.spark} from={snapshot.period.from} lang={lang} />}
+        {revenue?.spark && (mobileOverview ? <MobileRevenueTrace values={revenue.spark} from={snapshot.period.from} lang={lang} /> : revenue.reservationCount !== 0 && <RevenueTrace scope={financialScope} points={revenue.spark} from={snapshot.period.from} lang={lang} />)}
         {mobileFinance && <div className="pilot-revenue-finance">{mobileFinance}</div>}
       </KpiCard>}
 
@@ -325,7 +328,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
         {mobilePeriodControl}
         <div className="road-metrics">
           <p className="road-reservation-count"><bdi>{formatCount(reservationCount)}</bdi>
-            <span>{fr ? "réservations encaissées" : "حجوزات محصلة"}</span>
+            <span>{fr ? (reservationCount === 1 ? "réservation encaissée" : "réservations encaissées") : "حجوزات محصلة"}</span>
           </p>
           <ReservationOdometer value={revenue?.value} lang={lang} />
         </div>
@@ -337,21 +340,21 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
         {showUnbilled && <KpiCard as="section" className="pilot-billing-side" data-billing="unbilled" data-status={unbilled && (unbilled.count > 0 || unbilled.amount > 0) ? "pending" : !unbilledIncomplete && unbilled?.count === 0 && unbilled.amount === 0 ? "clear" : "unknown"} aria-labelledby="pilot-kpi-unbilled">
           <h3 id="pilot-kpi-unbilled"><span className="pilot-kpi-icon" aria-hidden="true"><FileClock className="pilot-status-default" size={20} /><CircleCheck className="pilot-status-check" size={20} /></span><span className="pilot-kpi-title">{fr ? "À facturer" : "للفوترة"}</span></h3>
           <p className="pilot-kpi-value" data-zero={unbilled?.amount === 0 && unbilled.count === 0 && !unbilledIncomplete || undefined}>{unbilled ? <Money value={unbilled.amount} /> : "—"}</p>
-          <div className="pilot-billing-status pilot-billing-count">{unbilledIncomplete ? (fr ? "Données incomplètes" : "بيانات غير مكتملة") : unbilled && <>{unbilled.count === 0 && unbilled.amount === 0 && <CircleCheck size={14} aria-hidden="true" />}{fr ? (unbilled.count === 0 && unbilled.amount === 0 ? "Aucun dossier à facturer" : `${formatCount(unbilled.count)} ${unbilled.count === 1 ? "dossier" : "dossiers"} à facturer`) : unbilled.count === 0 && unbilled.amount === 0 ? "لا توجد ملفات للفوترة" : arabicUnbilledCount(unbilled.count)}</>}</div>
-          {unbilled && unbilled.count > 0 && !unbilledIncomplete && <AverageFile count={unbilled.count} amount={unbilled.amount} lang={lang} />}
-          {unbilled && unbilled.count > 0 && onBill && <button type="button" className="pilot-billing-action" onClick={onBill}
-            aria-label={fr ? (unbilled.count === 1 ? "Voir le dossier à facturer" : `Voir les ${formatCount(unbilled.count)} dossiers à facturer`) : `عرض ${arabicUnbilledCount(unbilled.count)}`}>
-            <span>{fr ? (unbilled.count === 1 ? "Voir le dossier" : "Voir les dossiers") : "عرض الملفات"}</span>
-            <ArrowRight size={14} className="pilot-dir" aria-hidden="true" />
+          <div className="pilot-billing-status pilot-billing-count">{unbilledIncomplete ? (fr ? "Données incomplètes" : "بيانات غير مكتملة") : unbilled ? <>{unbilled.count === 0 && unbilled.amount === 0 && <CircleCheck size={14} aria-hidden="true" />}{fr ? (unbilled.count === 0 && unbilled.amount === 0 ? "Aucun dossier à facturer" : `${formatCount(unbilled.count)} ${unbilled.count === 1 ? "dossier" : "dossiers"} à facturer`) : unbilled.count === 0 && unbilled.amount === 0 ? "لا توجد ملفات للفوترة" : arabicUnbilledCount(unbilled.count)}</> : (fr ? "Données indisponibles" : "البيانات غير متاحة")}</div>
+          {onBill && <button type="button" className="pilot-billing-action" onClick={onBill}
+            aria-label={fr ? (unbilled?.count === 1 ? "Voir le dossier à facturer" : unbilled && unbilled.count > 1 ? `Voir les ${formatCount(unbilled.count)} dossiers à facturer` : "Ouvrir les dossiers à facturer") : unbilled && unbilled.count > 0 ? `عرض ${arabicUnbilledCount(unbilled.count)}` : "فتح ملفات الفوترة"}>
+            <span>{fr ? "Voir les dossiers" : "عرض الملفات"}</span>
+            <ChevronRight size={18} className="pilot-dir" aria-hidden="true" />
           </button>}
         </KpiCard>}
-        {showUnpaid && <KpiCard as="section" className="pilot-billing-side" data-billing="unpaid" data-status={unpaid && unpaid.value > 0 ? "due" : !unpaidIncomplete && unpaid?.unpaidCount === 0 && unpaid.value === 0 ? "clear" : "unknown"} data-due={unpaid != null && unpaid.value > 0 || undefined} aria-labelledby="pilot-kpi-unpaid">
+        {showUnpaid && <KpiCard as="section" className="pilot-billing-side" data-billing="unpaid" data-status={unpaid && (unpaid.value > 0 || (unpaidCount ?? 0) > 0) ? "due" : !unpaidIncomplete && unpaid?.unpaidCount === 0 && unpaid.value === 0 ? "clear" : "unknown"} data-due={unpaid != null && (unpaid.value > 0 || (unpaidCount ?? 0) > 0) || undefined} aria-labelledby="pilot-kpi-unpaid">
           <h3 id="pilot-kpi-unpaid"><span className="pilot-kpi-icon" aria-hidden="true"><ReceiptText className="pilot-status-default" size={20} /><CircleCheck className="pilot-status-check" size={20} /></span><span className="pilot-kpi-title"><span className="pilot-desktop-label">{fr ? "Factures impayées" : "فواتير غير مسددة"}</span><span className="pilot-mobile-label" aria-hidden="true">{fr ? "Impayées" : "فواتير غير مسددة"}</span></span></h3>
           <p className="pilot-kpi-value" data-zero={unpaid?.value === 0 && unpaidCount === 0 && !unpaidIncomplete || undefined}>{unpaid ? <Money value={unpaid.value} /> : "—"}</p>
           <div className="pilot-billing-status">
             {unpaidIncomplete ? <p>{fr ? "Données incomplètes" : "بيانات غير مكتملة"}</p> : unpaidCount === 0 && unpaid?.value === 0
-              ? <p className="pilot-billing-clear"><CircleCheck size={14} aria-hidden="true" /><span><span className="pilot-desktop-label">{fr ? "Aucune facture impayée" : "لا توجد فواتير غير مسددة"}</span><span className="pilot-mobile-label" aria-hidden="true">{fr ? "Aucune facture" : "لا توجد فواتير غير مسددة"}</span></span></p>
-              : unpaidCount != null && <div>{formatCount(unpaidCount)} {fr ? (unpaidCount === 1 ? "facture impayée" : "factures impayées") : "فواتير غير مسددة"}</div>}
+              ? <p className="pilot-billing-clear"><CircleCheck size={14} aria-hidden="true" /><span>{fr ? "Rien à relancer" : "لا شيء للمتابعة"}</span></p>
+              : unpaidCount != null && unpaidCount > 0 ? <div>{formatCount(unpaidCount)} {fr ? (unpaidCount === 1 ? "facture à relancer" : "factures à relancer") : "فواتير للمتابعة"}</div>
+              : unpaid && unpaid.value > 0 ? <div>{fr ? "Factures à relancer" : "فواتير للمتابعة"}</div> : <div>{fr ? "Données indisponibles" : "البيانات غير متاحة"}</div>}
             {overdueBalance > 0 && unpaid && <p className="pilot-overdue">
               {overdue || unpaidCount === invoices.length ? (fr ? "Dont factures en retard" : "منها متأخرة") : (fr ? "Factures en retard (aperçu)" : "متأخرة في المعاينة")} <bdi>{formatMAD(overdueBalance)}</bdi>
               {onCollections && <button type="button" className="pilot-billing-action" onClick={() => onCollections("overdue")}>
@@ -359,9 +362,8 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
               </button>}
             </p>}
           </div>
-          {!unpaidIncomplete && unpaid && (unpaid.value > 0 ? overdue && <DueRing share={overdueBalance / unpaid.value} lang={lang} /> : unpaidCount === 0 && <DueRing share={null} lang={lang} />)}
           {(onCollections || onInvoices) && <button type="button" className="pilot-billing-action" onClick={onCollections ? () => onCollections("outstanding") : onInvoices} aria-label={fr ? "Voir les factures impayées" : "عرض الفواتير غير المسددة"}>
-            <span>{fr ? "Voir les factures" : "عرض الفواتير"}</span><ArrowRight size={14} className="pilot-dir" aria-hidden="true" />
+            <span>{fr ? "Voir les factures" : "عرض الفواتير"}</span><ChevronRight size={18} className="pilot-dir" aria-hidden="true" />
           </button>}
         </KpiCard>}
       </article>}
