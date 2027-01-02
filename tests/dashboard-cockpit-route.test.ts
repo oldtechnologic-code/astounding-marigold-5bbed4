@@ -46,6 +46,21 @@ describe("Snapshot live du cockpit", () => {
     for (const read of [...reads, db.reservation.count, db.reservation.aggregate, db.invoice.aggregate]) expect(read).not.toHaveBeenCalled();
   });
 
+  it("associe uniquement les retours actifs autorisés à leurs véhicules loués", async () => {
+    db.vehicle.findMany.mockResolvedValueOnce([
+      { id: "v1", plate: "1-A-1", brand: "Opel", model: "Astra", status: "rented" },
+      { id: "v2", plate: "2-A-1", brand: "Dacia", model: "Logan", status: "available" },
+    ]);
+    db.reservation.findMany.mockImplementation(async q => q.select.vehicleId ? [
+      { id: "r1", vehicleId: "v1", endDate: lt },
+      { id: "r2", vehicleId: "v2", endDate: lt },
+    ] : []);
+    const data = await body();
+    expect(data.parkingVehicles?.[0]).toMatchObject({ brand: "Opel", model: "Astra", returnAt: lt.toISOString(), reservationId: "r1" });
+    expect(data.parkingVehicles?.[1]).not.toHaveProperty("reservationId");
+    expect(db.reservation.findMany).toHaveBeenCalledWith({ where: { status: "active" }, select: { id: true, vehicleId: true, endDate: true }, orderBy: [{ endDate: "asc" }, { id: "asc" }] });
+  });
+
   it("n’interroge ni le planning ni les sinistres pour un agent sans calendrier ni agence", async () => {
     signIn("agent", "");
     db.vehicle.findMany.mockResolvedValueOnce([{ id: "v", plate: row.vehicle.plate, status: "available" }]);

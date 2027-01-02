@@ -114,6 +114,10 @@ export interface ParkingVehicle {
   id: string;
   plate: string;
   status: string;
+  brand?: string;
+  model?: string;
+  returnAt?: string;
+  reservationId?: string;
 }
 
 /** Barre du mini-Gantt (planning 7 jours). */

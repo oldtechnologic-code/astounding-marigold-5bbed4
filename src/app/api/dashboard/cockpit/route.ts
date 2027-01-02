@@ -102,7 +102,7 @@ export async function GET(req: NextRequest) {
      lectures décoratives indépendantes sont placées en fin de Promise.all. */
   const [vehicles, planningVehicles, amount, comparison, activeCount, departureCount, returnCount, overdueCount,
     departureRows, returnRows, overdueRows, invoiceBalance, invoices, unbilledBalance, maintenance, infractions, claims,
-    searchVehicles, searchClients, searchReservations, overdueInvoices, missedRows, futureReturnRows] = await Promise.all([
+    searchVehicles, searchClients, searchReservations, overdueInvoices, missedRows, futureReturnRows, fleetReturns] = await Promise.all([
     read(canVehicles, ["fleet", "kpis.occupancy", "kpis.available", "actions.document"], () => db.vehicle.findMany({
       select: { id: true, plate: true, brand: true, model: true, status: true, insuranceExpiry: true, technicalInspection: true, vignetteExpiry: true },
       orderBy: { plate: "asc" },
@@ -181,7 +181,19 @@ export async function GET(req: NextRequest) {
       select: { ...movementSelect, endDate: true, reference: true },
       orderBy: [{ endDate: "asc" }, { id: "asc" }], take: 1,
     })),
+    read(canVehicles && canReservations, [], () => db.reservation.findMany({
+      where: { status: "active" }, select: { id: true, vehicleId: true, endDate: true },
+      orderBy: [{ endDate: "asc" }, { id: "asc" }],
+    })),
   ]);
+
+  // Only authorized reservation data is attached, and only to its vehicle.
+  const fleetReturnByVehicle = new Map<string, { id: string; endDate: Date }>();
+  for (const row of fleetReturns ?? []) {
+    if (row.vehicleId && row.id && row.endDate instanceof Date && !Number.isNaN(row.endDate.getTime()) && !fleetReturnByVehicle.has(row.vehicleId)) {
+      fleetReturnByVehicle.set(row.vehicleId, row);
+    }
+  }
 
   const fullName = guard.user.name?.trim() || guard.user.email.split("@")[0];
   const firstName = fullName.split(/\s+/)[0] ?? fullName;
@@ -413,7 +425,11 @@ export async function GET(req: NextRequest) {
   const snapshot: DashboardSnapshot = {
     source: "live", user: { firstName, fullName, role, agency: agency?.trim() || "—" }, now: now.toISOString(),
     kpis, actions, fleet, planning: { days: planningDays(now), rows: planningRows }, movements: { departures, returns },
-    ...(vehicles !== null && { parkingVehicles: vehicles.map(({ id, plate, status }) => ({ id, plate, status })) }),
+    ...(vehicles !== null && { parkingVehicles: vehicles.map(({ id, plate, status, brand, model }) => {
+      const rental = status === "rented" ? fleetReturnByVehicle.get(id) : undefined;
+      return { id, plate, status, ...(brand && { brand }), ...(model && { model }),
+        ...(rental && { returnAt: rental.endDate.toISOString(), reservationId: rental.id }) };
+    }) }),
     ...(amount !== null && { revenueReservations: amount.map(row => ({
       reference: row.reference, day: cleJour(jourCivilMaroc(row.createdAt)), amount: reservationRevenue(row),
     })) }),

@@ -10,6 +10,7 @@ import { useChartMotion } from "../chart-motion";
 import { IconTip } from "../icon-tip";
 import { InstrumentPixels } from "../instrument-pixels";
 import { FleetParking } from "./fleet-parking";
+import { FleetCompact } from "./fleet-compact";
 import { ReservationOdometer, ReservationsRoad } from "./reservations-road";
 import { MobileRevenueTrace } from "./mobile-revenue-trace";
 import { animateInstrument, kpiEase } from "./instrument-motion";
@@ -175,13 +176,15 @@ export function freeOnDay(snapshot: Pick<DashboardSnapshot, "fleet" | "planning"
   return Math.max(0, total - blocked - busy.size);
 }
 
-export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpenFleet, onBill, onInvoices, onCollections, onAvailability, onAvailabilitySearch, onNew, access, mobileFinance, mobilePeriodControl, mobileOverview = false, mobileAfterMetrics, onReservations }: {
+export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpenFleet, onReserveVehicle, onOpenReservation, onBill, onInvoices, onCollections, onAvailability, onAvailabilitySearch, onNew, access, mobileFinance, mobilePeriodControl, mobileOverview = false, mobileAfterMetrics, onReservations }: {
   snapshot: DashboardSnapshot; lang: Locale; mobileFinance?: React.ReactNode; mobilePeriodControl?: React.ReactNode;
   mobileOverview?: boolean; mobileAfterMetrics?: React.ReactNode; onReservations?: () => void;
   access?: { fleet: boolean; reservations: boolean; invoices: boolean };
   onFleetStatus?: (status: "rented" | "reserved" | "available" | "maintenance" | "out") => void;
   onOpenVehicle?: (id: string) => void;
   onOpenFleet?: () => void;
+  onReserveVehicle?: (id: string) => void;
+  onOpenReservation?: (id: string) => void;
   onInvoices?: () => void;
   onNew?: () => void;
   onBill?: () => void;
@@ -270,9 +273,11 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
     <section className="pilot-kpis" aria-label={fr ? "Indicateurs clés" : "المؤشرات الرئيسية"}>
       {showFleet && <h2 className="home-section-title" data-home-section="fleet">{fr ? "Ma flotte" : "أسطولي"}</h2>}
       {showFleet && <article className="pilot-kpi parking-overview" data-kpi="available" aria-labelledby="pilot-kpi-available">
-        <FleetParking vehicles={fleetKnown ? snapshot.parkingVehicles : undefined} lang={lang}
+        {mobileOverview ? <FleetCompact vehicles={fleetKnown ? snapshot.parkingVehicles : undefined} now={snapshot.now} lang={lang}
           onOpenVehicle={onOpenVehicle} onOpenFleet={onOpenFleet} onFleetStatus={onFleetStatus}
-          tools={mobileOverview ? fleetDetails : undefined} />
+          onReserveVehicle={onReserveVehicle} onOpenReservation={onOpenReservation} tools={fleetDetails} />
+          : <FleetParking vehicles={fleetKnown ? snapshot.parkingVehicles : undefined} lang={lang}
+            onOpenVehicle={onOpenVehicle} onOpenFleet={onOpenFleet} onFleetStatus={onFleetStatus} />}
         {!mobileOverview && <div className="parking-overview-details">{fleetDetails}</div>}
       </article>}
 

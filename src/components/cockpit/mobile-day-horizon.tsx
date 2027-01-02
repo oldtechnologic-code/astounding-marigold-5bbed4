@@ -87,8 +87,8 @@ export function MobileDayHorizon({ snapshot, lang, onNew, onRefresh, pending, st
         <rect y="84" width="326" height="10" rx="5" fill="#110D30" />
         <path d="M10 89H316" stroke="#fff" opacity=".55" strokeDasharray="7 7" />
         <g transform={`translate(${carX} 80)`}>
-          <path d="M-21 1V-1Q-21 -3 -11 -4L-5 -9Q-3 -11 7 -10L14 -4L20 -2Q22 -1 22 1Z" fill="#6A4CE2" />
-          <path d="M-5 -5L-2 -8H1V-5ZM4 -8H7L11 -5H4Z" fill="#EAF2FF" />
+          <path d="M-22 1Q-22 -2 -17 -2.5L-11 -3.5Q-5 -8 2 -8Q9 -8 14 -3.5L20 -2Q22 -1 22 1Z" fill="#6A4CE2" />
+          <path d="M-8 -4L-3 -6.5H1V-4ZM3 -6.5H6Q9 -6.5 12 -4H3Z" fill="#EAF2FF" />
           <circle cx="-12" cy="1" r="3.3" fill="#110D30" stroke="#fff" strokeWidth="1.4" />
           <circle cx="12" cy="1" r="3.3" fill="#110D30" stroke="#fff" strokeWidth="1.4" />
         </g>
