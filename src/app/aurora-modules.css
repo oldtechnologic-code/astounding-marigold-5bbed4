@@ -27,9 +27,10 @@
 .form-summary-title { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
 .form-summary-total { display: grid; gap: .25rem; margin-top: 1rem; }
 .form-summary-total strong { font-size: 1.5rem; }
-.form-summary-total small, .form-summary-empty { opacity: .9; }
 .form-summary dl { display: grid; gap: .5rem; margin-top: 1rem; }
 .form-summary dl div { display: flex; justify-content: space-between; gap: 1rem; }
+/* Keep the text and icon legible on the violet summary in every theme. */
+:root:root body:has(.dispatch-shell) [data-slot="dialog-content"] .form-summary :is(p, span, strong, small, dt, dd, bdi, svg) { color: #fff; }
 .form-with-summary { display: grid; gap: 1rem; align-items: start; }
 .form-with-summary-main { display: grid; gap: 1rem; min-width: 0; }
 @media (min-width: 768px) {
@@ -39,6 +40,14 @@
 body:has(.dispatch-shell) [data-dialog-layout="sections"] > [data-slot="dialog-header"],
 body:has(.dispatch-shell) [data-dialog-layout="sections"] [data-slot="dialog-footer"] { background: var(--aurora-card); color: var(--aurora-text); border-color: var(--aurora-line); }
 body:has(.dispatch-shell) [data-dialog-layout="sections"] [data-slot="dialog-body"] { background: var(--aurora-bg); color: var(--aurora-text); }
+/* Form headers share the scrollable body's surface, while staying in place. */
+:root:root body:has(.dispatch-shell) [data-slot="dialog-content"]:is(:has(> form), :has(> [data-slot="dialog-body"] .form-section), [data-inspection-form]) > [data-slot="dialog-header"] {
+  background: inherit;
+  border-radius: 0;
+  border-block-end: 0;
+  border-inline-start: 0;
+}
+:root:root body:has(.dispatch-shell) [data-dialog-layout="sections"]:is(:has(> form), :has(> [data-slot="dialog-body"] .form-section), [data-inspection-form]) > [data-slot="dialog-header"] { background: var(--aurora-bg); }
 body:has(.dispatch-shell) [data-slot="dialog-content"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select, [data-slot="select-trigger"]) { border: 1px solid var(--aurora-line); background: var(--aurora-card); color: var(--aurora-text); }
 body:has(.dispatch-shell) [data-slot="dialog-content"] :is(input, textarea, select, [data-slot="select-trigger"]):focus-visible { outline-color: var(--aurora-link); }
 [data-inspection-form] [data-slot="dialog-body"] section { border: 1px solid var(--aurora-line); border-radius: 1rem; background: var(--aurora-card); color: var(--aurora-text); }

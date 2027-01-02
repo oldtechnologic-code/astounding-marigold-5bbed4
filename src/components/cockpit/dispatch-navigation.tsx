@@ -136,7 +136,7 @@ function Directory({ groups, ...props }: NavigationProps & { compact?: boolean }
 
 function WorkspaceBrand({ compact }: { compact?: boolean }) {
   return <div className="dispatch-brand-lock" title={compact ? "AHMED RED CARS" : undefined}>
-    <Image src="/logo-agence.png" width={26} height={26} alt="" />
+    <Image src="/logo-agence-violet.png" width={26} height={26} alt="" />
     <span className={compact ? "sr-only" : undefined}>Ahmed Red Cars</span>
   </div>;
 }
@@ -230,7 +230,7 @@ export function DispatchHeader({
           <Panel size={18} aria-hidden="true" />
         </button>}
         <div className="mobile-header-brand">
-          <Image src="/logo-agence.png" width={34} height={34} alt="" />
+          <Image src="/logo-agence-violet.png" width={34} height={34} alt="" />
           <div><strong>Ahmed Red Cars</strong><span><MapPin className="reference-location" size={12} aria-hidden="true" /><bdi>{agency}</bdi></span></div>
         </div>
         <div className="dispatch-header-context">

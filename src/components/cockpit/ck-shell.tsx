@@ -93,7 +93,7 @@ export function BrandLock({
   return (
     <div className={cn("flex min-w-0 items-center gap-2.5", collapsed && "justify-center")}>
       <img
-        src="/logo-agence.png"
+        src="/logo-agence-violet.png"
         alt=""
         width={32}
         height={32}
