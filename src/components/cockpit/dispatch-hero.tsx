@@ -31,8 +31,7 @@ export function DispatchHero({snapshot, lang, onNew, onRefresh, pending, stale, 
   const now = new Date(snapshot.now), fr = lang === "fr";
   const [missing, setMissing] = useState<{ light?: boolean; dark?: boolean }>({});
   if (mobile && !loading && !error) return <MobileDayHorizon snapshot={snapshot} lang={lang} onNew={onNew} onRefresh={onRefresh}
-    pending={pending} stale={stale} showMovements={showMovements} onMovement={onMovement} onOpen={onOpenMovement}
-    mobileReturn={mobileReturn} />;
+    pending={pending} stale={stale} showMovements={showMovements} onMovement={onMovement} onOpen={onOpenMovement} />;
   const photo = !image || missing.light ? null : missing.dark ? { light: image.light } : image;
   // Une photo remplace la course du jour.
   const showHorizon = !photo && !loading && !error;

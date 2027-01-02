@@ -17,3 +17,12 @@ export function heroReturn(snapshot: Pick<DashboardSnapshot, "now" | "movements"
   const next = snapshot.nextReturn;
   return next?.kind === "return" && next.offsetDays > 0 && Number.isFinite(Date.parse(next.at)) ? next : undefined;
 }
+
+/** The horizon card shows future returns only; overdue returns stay in the alerts. */
+export function upcomingHeroReturn(snapshot: Parameters<typeof heroReturn>[0]): MovementRow | undefined {
+  const now = Date.parse(snapshot.now);
+  if (snapshot.warnings?.includes("movements.returns")) return undefined;
+  return [...snapshot.movements.returns, snapshot.nextReturn]
+    .filter((row): row is MovementRow => row?.kind === "return" && Date.parse(row.at) >= now)
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
+}

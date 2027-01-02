@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { heroReturn } from "@/lib/cockpit/hero-return";
+import { heroReturn, upcomingHeroReturn } from "@/lib/cockpit/hero-return";
 import { MobileHeroReturn } from "@/components/cockpit/mobile-hero-return";
 import type { DashboardSnapshot, MovementRow } from "@/lib/cockpit/dashboard-types";
 
@@ -34,6 +34,17 @@ describe("retour du bandeau mobile", () => {
     expect(heroReturn(state([], tomorrow, ["movements.returns"]))).toBeUndefined();
     expect(heroReturn(state([row("bad", "not-a-date", 0)]))).toBeUndefined();
   });
+  it("choisit le premier retour à venir de l’horizon sans reprendre les retards", () => {
+    const late = row("late", "2026-12-30T10:00:00Z", -1);
+    const past = row("past", "2026-12-31T11:00:00Z", 0);
+    const today = row("today", "2026-12-31T18:00:00Z", 0);
+    const tomorrow = row("tomorrow", "2027-01-01T12:00:00Z", 1);
+    expect(upcomingHeroReturn(state([late, past, today], tomorrow))?.id).toBe("today");
+    expect(upcomingHeroReturn(state([late, past], tomorrow))?.id).toBe("tomorrow");
+    expect(upcomingHeroReturn(state([late, past]))).toBeUndefined();
+    expect(upcomingHeroReturn(state([today], tomorrow, ["movements.returns"]))).toBeUndefined();
+  });
+
   it("signale le retard en rouge via son état et conserve le véhicule et sa plaque", () => {
     const late = row("late", "2026-12-30T10:00:00Z", -1);
     const html = renderToStaticMarkup(createElement(MobileHeroReturn, { row: late, now, lang: "fr", onOpen: () => {} }));
