@@ -82,6 +82,7 @@ import { alerteDepartDejaPasse, champsDatesReservation, datesDepuisDisponibilite
 import { parseAvailabilityWindow, type AvailabilityDates, type AvailabilityResult } from "@/lib/rental-availability";
 import { dateDuJourMaroc, FUSEAU_MAROC } from "@/lib/date-maroc";
 import { toWhatsAppPhone } from "@/lib/phone";
+import { reservationRoadProgress, sortActiveByReturn } from "@/lib/reservation-road";
 import { DEFAULT_DISPATCH_FILTERS, isLateDispatchDeparture, isLateDispatchReturn, matchesDispatchFilters, mobileReservationGroup, rentalProgress, reservationBalance, type MobileReservationGroup } from "@/lib/reservation-dispatch";
 import {
   displaySecondDriverName,
@@ -492,7 +493,7 @@ function ReservationTable({ reservations, loading, sortBy, onSort, onOpen, onSta
   );
 }
 
-function MobileReservationCard({ reservation: r, onOpen, onMovement, onStatusChange, onEdit, now, group }: {
+function MobileReservationCard({ reservation: r, onOpen, onMovement, onStatusChange, onEdit, now, group, primary }: {
   reservation: Reservation;
   onOpen: () => void;
   onMovement: () => void;
@@ -500,6 +501,7 @@ function MobileReservationCard({ reservation: r, onOpen, onMovement, onStatusCha
   onEdit: () => void;
   now: Date;
   group: MobileReservationGroup;
+  primary: boolean;
 }) {
   const { t, lang } = useI18n();
   const dial = toWhatsAppPhone(r.client.phone);
@@ -510,30 +512,57 @@ function MobileReservationCard({ reservation: r, onOpen, onMovement, onStatusCha
   };
   const movement = r.status === "confirmed" ? "ui.depart"
     : r.status === "active" && Date.parse(r.actualStartDate || r.startDate) <= +now ? "ui.retour" : null;
-  return <article className="reservation-mobile-card">
+  const progress = reservationRoadProgress(r, now);
+  const late = group === "late";
+  const finished = r.status === "completed";
+  const upcoming = r.status === "confirmed" || r.status === "pending" || (r.status === "active" && Date.parse(r.startDate) > +now);
+  const statusDate = finished ? (r.actualEndDate || r.endDate) : upcoming ? r.startDate : r.endDate;
+  const formattedStatusDate = `${dateLabel(statusDate)} ${dispatchTime(statusDate)}`;
+  const lateFrom = Date.parse(upcoming ? r.startDate : r.endDate);
+  const lateHours = Number.isFinite(lateFrom) ? Math.max(1, Math.floor((+now - lateFrom) / 3_600_000)) : null;
+  const lateDuration = lateHours === null ? "" : lateHours >= 24
+    ? `${Math.floor(lateHours / 24)} ${lang === "ar" ? "يوم" : "j"}`
+    : `${lateHours} h`;
+  const targetDate = new Date(statusDate);
+  const dayDifference = Number.isFinite(+targetDate)
+    ? (Date.parse(`${dateDuJourMaroc(targetDate)}T00:00:00Z`) - Date.parse(`${dateDuJourMaroc(now)}T00:00:00Z`)) / 86_400_000
+    : NaN;
+  const relativeDate = dayDifference === 0 ? (lang === "ar" ? "اليوم" : "aujourd’hui")
+    : dayDifference === 1 ? (lang === "ar" ? "غداً" : "demain") : dateLabel(statusDate);
+  const roadLabel = late ? (lang === "ar" ? `متأخر ${lateDuration}`.trim() : lateDuration ? `En retard de ${lateDuration}` : "En retard")
+    : finished ? (lang === "ar" ? `أُعيدت في ${formattedStatusDate}` : `Rendue le ${formattedStatusDate}`)
+    : upcoming ? `${t("ui.depart")} ${relativeDate} ${dispatchTime(statusDate)}` : `${t("ui.retour")} ${relativeDate} ${dispatchTime(statusDate)}`;
+  return <article className="reservation-mobile-card" data-road-state={late ? "late" : finished ? "completed" : "normal"}>
     <button type="button" className="rental-ticket-open" onClick={onOpen}
       aria-label={t("reservations.open").replace("{reference}", `⁨${r.reference}⁩`)} />
     <div className="rental-ticket-content">
-      <div className="reservation-record-identity">
-        <span className="reservation-record-photo"><VehicleImage vehicle={r.vehicle} alt="" className="h-full w-full object-contain" /></span>
-        <span className="min-w-0">
-          <strong className="reservation-mobile-vehicle"><bdi>{r.vehicle.brand} {r.vehicle.model}</bdi></strong>
-          <PlateBadge plate={r.vehicle.plate} compact className="mt-0.5" />
-        </span>
-        <DispatchStatus reservation={r} now={now} mobileGroup={group} />
+      <div className="reservation-mobile-identity">
+        <span className="reservation-record-photo"><VehicleImage vehicle={r.vehicle} alt="" className="h-full w-full object-cover" /></span>
+        <div className="reservation-mobile-name"><strong className="reservation-mobile-vehicle"><bdi>{r.vehicle.brand} {r.vehicle.model}</bdi></strong></div>
+        <PlateBadge plate={r.vehicle.plate} compact className="reservation-mobile-plate" />
+        <div className="reservation-mobile-client"><strong><bdi>{clientName(r)}</bdi></strong><span aria-hidden="true"> · </span><bdi className="reservation-mobile-reference">{r.reference}</bdi></div>
       </div>
-      <div className="reservation-mobile-client"><strong><bdi>{clientName(r)}</bdi></strong> · <bdi>{r.reference}</bdi></div>
-      <div className="reservation-mobile-period">
-        <time dateTime={r.startDate}><bdi>{dateLabel(r.startDate)} {dispatchTime(r.startDate)}</bdi></time>
-        <span aria-hidden="true" className="rtl:rotate-180">→</span>
-        <time dateTime={r.endDate}><bdi>{dateLabel(r.endDate)} {dispatchTime(r.endDate)}</bdi></time>
+      {(r.status !== "active" || upcoming || late) && <DispatchStatus reservation={r} now={now} mobileGroup={group} />}
+      <div className="reservation-mobile-road" aria-label={`${t("ui.depart")} : ${dateLabel(r.startDate)} ${dispatchTime(r.startDate)} ; ${roadLabel}`}>
+        <div className="reservation-mobile-road-track" aria-hidden="true">
+          {progress !== null && <>
+            <span className="reservation-mobile-road-progress" style={{ width: `${progress * 100}%` }} />
+            <svg className="reservation-mobile-road-car" style={{ left: `clamp(12px, ${progress * 100}%, calc(100% - 12px))` }} viewBox="0 0 36 18" fill="none">
+              <path d="M2 11 8 9l6-6h10l6 6 4 2v4H2z" fill="currentColor"/><path d="m15 5-4 4h7V5zm5 0v4h7l-4-4z" fill="white"/><circle cx="9" cy="15" r="3" fill="#110D30" stroke="white" strokeWidth="1.5"/><circle cx="27" cy="15" r="3" fill="#110D30" stroke="white" strokeWidth="1.5"/>
+            </svg>
+          </>}
+        </div>
+        <div className="reservation-mobile-period">
+          <time dateTime={r.startDate}><bdi>{dateLabel(r.startDate)} {dispatchTime(r.startDate)}</bdi></time>
+          <time dateTime={statusDate}><bdi>{roadLabel}</bdi></time>
+        </div>
       </div>
       <div className="rental-ticket-footer">
         <DispatchAmount reservation={r} />
         <div className="rental-ticket-actions">
           {dial && <Button asChild variant="outline" size="icon"><a href={`tel:+${dial}`} aria-label={t("dispatch.reservations.call")}><Phone /></a></Button>}
           <ReservationDispatchMenu reservation={r} onOpen={onOpen} onStatusChange={onStatusChange} onEdit={onEdit} showContact={false} />
-          {movement && <Button type="button" variant="outline" onClick={onMovement}>{t(movement)}</Button>}
+          {movement && <Button type="button" variant="outline" data-primary={primary} onClick={onMovement}>{t(movement)}</Button>}
         </div>
       </div>
     </div>
@@ -787,7 +816,7 @@ export function ReservationsView({
   useNavigationReady(!loading);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [advanced, setAdvanced] = useState(DEFAULT_DISPATCH_FILTERS);
-  const [sortBy, setSortBy] = useState<SortKey>("recent");
+  const [sortBy, setSortBy] = useState<SortKey>("end_asc");
   const [search, setSearch] = useInitialSearch(initialSearch);
   const [selected, setSelected] = useState<Reservation | null>(null);
   const [focusMovement, setFocusMovement] = useState(false);
@@ -881,7 +910,12 @@ export function ReservationsView({
     return () => cancelAnimationFrame(frame);
   }, [initialReservationId, loading, loadError, allReservations]);
 
-  const now = new Date();
+  const [clock, setClock] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setClock(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const now = new Date(clock);
   const lateFilterInstant = statusFilter === "late" ? +now : 0;
   const categories = useMemo(() => Array.from(new Map(allReservations.flatMap(r => {
     const id = r.vehicle.categoryId ?? r.vehicle.category.id;
@@ -957,7 +991,7 @@ export function ReservationsView({
     setSearch("");
     setMobileFilter("all");
     setStatusFilter("all");
-    setSortBy("recent");
+    setSortBy("end_asc");
     setAdvanced(DEFAULT_DISPATCH_FILTERS);
   };
 
@@ -977,7 +1011,7 @@ export function ReservationsView({
   const headerActions = <Button ref={createButtonRef} type="button" variant="brand" onClick={() => openForm()} aria-label={trUi("dash.new_reservation")}>
     <Plus /> <span className="lg:hidden">{trUi("workspace.new_reservation")}</span><span className="hidden lg:inline">{trUi("dash.new_reservation")}</span>
   </Button>;
-  const filterCount = Number(statusFilter !== "all") + Number(sortBy !== "recent") + activeAdvanced;
+  const filterCount = Number(statusFilter !== "all") + Number(sortBy !== "end_asc") + activeAdvanced;
 
   const groups = [
     { key: "late", label: lang === "ar" ? "متأخرة" : "En retard", icon: Clock3 },
@@ -988,6 +1022,21 @@ export function ReservationsView({
   ] as const;
   const grouped = { late: [], today: [], active: [], upcoming: [], history: [] } as Record<MobileReservationGroup, Reservation[]>;
   for (const r of reservations) grouped[mobileReservationGroup(r, now)].push(r);
+  // Default mobile ordering follows the closest return while keeping explicit user sorts.
+  const displayGroups = { ...grouped, today: [...grouped.today], active: [...grouped.active] };
+  if (sortBy === "end_asc") {
+    displayGroups.active.push(...displayGroups.today.filter(r => r.status === "active"));
+    displayGroups.today = displayGroups.today.filter(r => r.status !== "active");
+    displayGroups.active = sortActiveByReturn(displayGroups.active);
+  }
+  const visibleReservations = mobileFilter === "all" ? reservations
+    : mobileFilter === "pending" ? reservations.filter(r => r.status === "pending") : grouped[mobileFilter];
+  const activeReturns = visibleReservations.filter(r => r.status === "active" && Date.parse(r.startDate) <= +now && Number.isFinite(Date.parse(r.endDate)));
+  const nearestActive = activeReturns.sort((a, b) => {
+    const aEnd = Date.parse(a.endDate), bEnd = Date.parse(b.endDate);
+    if ((aEnd >= +now) !== (bEnd >= +now)) return aEnd >= +now ? -1 : 1;
+    return aEnd >= +now ? aEnd - bEnd : bEnd - aEnd;
+  })[0]?.id;
   const pendingCount = reservations.filter(r => r.status === "pending").length;
   const showHistoryByDefault = reservations.length === grouped.history.length;
   const openMobileRecord = (r: Reservation, movement = false) => {
@@ -1043,10 +1092,10 @@ export function ReservationsView({
                 </TabsList>
             </div>
           </WorkspaceCommandBar>
-            <div className={cn("workspace-result-note", !hasFilters && sortBy === "recent" && "sr-only")}>
+            <div className={cn("workspace-result-note", !hasFilters && sortBy === "end_asc" && "sr-only")}>
               <p role="status">{loading ? trUi("reservations.loading") : loadError ? (allReservations.length ? trUi("reservations.last_result") : trUi("reservations.unavailable")) :
                 `${trUi(reservations.length === 1 ? "reservations.results_one" : "reservations.results").replace("{count}", String(reservations.length))}${hasFilters ? trUi("reservations.of_total").replace("{total}", String(allReservations.length)) : ""}${filteredStatusLabel ? ` · ${filteredStatusLabel}` : ""}`}</p>
-              {(hasFilters || sortBy !== "recent") &&
+              {(hasFilters || sortBy !== "end_asc") &&
                 <Button type="button" variant="ghost" size="sm" onClick={clearFilters}>{trUi("ui.reinitialiser")}</Button>}
             </div>
 
@@ -1096,12 +1145,14 @@ export function ReservationsView({
                           )}
                         </div>
                         {groups.map(({ key, label, icon: Icon }) => {
-                          const rows = mobileFilter === "pending" ? grouped[key].filter(r => r.status === "pending")
-                            : mobileFilter === key || mobileFilter === "all" ? grouped[key] : [];
+                          const displayRows = mobileFilter === "all" ? displayGroups[key] : grouped[key];
+                          const selectedRows = mobileFilter === "pending" ? grouped[key].filter(r => r.status === "pending")
+                            : mobileFilter === key || mobileFilter === "all" ? displayRows : [];
+                          const rows = sortBy === "end_asc" ? sortActiveByReturn(selectedRows) : selectedRows;
                           if (!rows.length) return null;
                           const cards = <div className="reservation-card-list grid gap-2 md:grid-cols-2">
                             {rows.map(r => <MobileReservationCard key={r.id} reservation={r} onOpen={() => openMobileRecord(r)}
-                              onMovement={() => openMobileRecord(r, true)} onStatusChange={handleStatusChange} onEdit={() => openForm(r)} now={now} group={key} />)}
+                              onMovement={() => openMobileRecord(r, true)} onStatusChange={handleStatusChange} onEdit={() => openForm(r)} now={now} group={key} primary={r.id === nearestActive} />)}
                           </div>;
                           if (key === "history" && mobileFilter === "all" && !showHistoryByDefault) return <details key={key} className="reservation-mobile-history">
                             <summary>{label} <bdi>{formatNumber(rows.length)}</bdi></summary>{cards}
