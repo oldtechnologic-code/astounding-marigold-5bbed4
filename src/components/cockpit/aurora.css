@@ -664,6 +664,63 @@
 }
 /* Le fond de page reste uni : la hiérarchie vient des cartes. */
 #contenu-principal.dispatch-scroll:has(.pilot-root) { background: var(--aurora-bg); }
+:root:not(.dark):not(.midnight) #contenu-principal.dispatch-scroll:has(.pilot-root[data-home-overview]) { background: #eef0f5; }
+
+#contenu-principal#contenu-principal .pilot-root[data-home-overview] .home-section-title {
+  grid-column: 1 / -1;
+  margin-block: 12px -6px;
+  padding-inline-start: 4px;
+  color: #0b2540;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 22px;
+}
+#contenu-principal#contenu-principal .pilot-root[data-home-overview] .home-section-title-first { margin-block-start: 0; }
+#contenu-principal#contenu-principal .pilot-root[data-home-overview] .shift-grid-primary > .home-section-title { order: -2; }
+#contenu-principal#contenu-principal .pilot-root[data-home-overview] .shift-grid-primary { gap: 12px; }
+#contenu-principal#contenu-principal .pilot-root[data-home-overview] .shift-grid-primary > .home-section-title { margin-block-end: -2px; }
+#contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis .pilot-billing[data-kpi="collect"] { gap: 12px; }
+:is(.midnight, .dark) #contenu-principal#contenu-principal .pilot-root[data-home-overview] .home-section-title { color: var(--aurora-text); }
+
+@media (max-width: 600px) {
+  #contenu-principal#contenu-principal .pilot-root[data-home-overview] .home-section-title { margin-block: 16px -2px; }
+  #contenu-principal#contenu-principal .pilot-root[data-home-overview] .home-section-title-first { margin-block-start: 4px; }
+}
+
+/* Les titres des cartes côte à côte occupent leur propre ligne sur les écrans larges. */
+@media (min-width: 601px) {
+  #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]) {
+    row-gap: 10px;
+    & > [data-home-section] { margin-block: 12px 0; }
+    & > [data-home-section="fleet"] { grid-area: fleet-title; }
+    & > [data-home-section="money"] { grid-area: money-title; }
+    & > [data-home-section="billing"] { grid-area: billing-title; }
+    & > [data-kpi="available"] { grid-area: fleet; }
+    & > [data-kpi="revenue"] { grid-area: money; }
+    & > [data-kpi="collect"] { grid-area: billing; }
+  }
+  #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:not(:has(> [data-home-section="fleet"])) > .home-section-title { grid-column: 1 / -1; }
+  @container agency (min-width: 1000px) {
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):has(> [data-home-section="money"]) { grid-template-areas: "fleet-title money-title billing-title" "fleet money billing"; }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):not(:has(> [data-home-section="money"])):has(> [data-home-section="billing"]) { grid-template-areas: "fleet-title billing-title ." "fleet billing ."; }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):not(:has(> [data-home-section="billing"])) { grid-template-areas: "fleet-title ." "fleet ."; }
+  }
+  @container agency (max-width: 999.98px) {
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):has(> [data-home-section="money"]) { grid-template-areas: "fleet-title money-title" "fleet money" "billing-title billing-title" "billing billing"; }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):not(:has(> [data-home-section="money"])):has(> [data-home-section="billing"]) { grid-template-areas: "fleet-title fleet-title" "fleet fleet" "billing-title billing-title" "billing billing"; }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):not(:has(> [data-home-section="billing"])) { grid-template-areas: "fleet-title ." "fleet ."; }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]) > [data-home-section="billing"] { margin-block-start: 18px; }
+  }
+  @container agency (max-width: 700px) {
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]) { grid-template-columns: minmax(0, 1fr); }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):has(> [data-home-section="money"]):has(> [data-home-section="billing"]) { grid-template-areas: "fleet-title" "fleet" "money-title" "money" "billing-title" "billing"; }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):not(:has(> [data-home-section="money"])):has(> [data-home-section="billing"]) { grid-template-areas: "fleet-title" "fleet" "billing-title" "billing"; }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):has(> [data-home-section="money"]):not(:has(> [data-home-section="billing"])) { grid-template-areas: "fleet-title" "fleet" "money-title" "money"; }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]):not(:has(> [data-home-section="money"])):not(:has(> [data-home-section="billing"])) { grid-template-areas: "fleet-title" "fleet"; }
+    #contenu-principal#contenu-principal .pilot-root[data-home-overview] .pilot-kpis:has(> [data-home-section="fleet"]) > [data-home-section="money"] { margin-block-start: 18px; }
+  }
+}
 
 @keyframes horizon-draw { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
 @keyframes ring-draw { from { stroke-dasharray: 0 var(--ring); } }

@@ -265,6 +265,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
 
   return (
     <section className="pilot-kpis" aria-label={fr ? "Indicateurs clés" : "المؤشرات الرئيسية"}>
+      {showFleet && <h2 className="home-section-title" data-home-section="fleet">{fr ? "Ma flotte" : "أسطولي"}</h2>}
       {showFleet && <article className="pilot-kpi parking-overview" data-kpi="available" aria-labelledby="pilot-kpi-available">
         <FleetParking vehicles={fleetKnown ? snapshot.parkingVehicles : undefined} lang={lang}
           onOpenVehicle={onOpenVehicle} onOpenFleet={onOpenFleet} onFleetStatus={onFleetStatus}
@@ -272,6 +273,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
         {!mobileOverview && <div className="parking-overview-details">{fleetDetails}</div>}
       </article>}
 
+      {showReservations && <h2 className="home-section-title" data-home-section="money">{fr ? "Argent" : "المالية"}</h2>}
       {showReservations && <KpiCard className="pilot-kpi" data-kpi="revenue" data-wide-comparison={revenue?.prevTotal != null && Math.abs(Math.round(revenue.prevTotal)) >= 10_000_000 || undefined} aria-labelledby="pilot-kpi-revenue">
         <header>
           <div className="pilot-kpi-heading">
@@ -330,6 +332,7 @@ export function PilotKpis({ snapshot, lang, onFleetStatus, onOpenVehicle, onOpen
         <ReservationsRoad key={snapshot.period.key} period={snapshot.period} records={snapshot.revenueReservations} lang={lang} />
       </KpiCard>}
       {mobileAfterMetrics}
+      {(showUnpaid || showUnbilled) && <h2 className="home-section-title" data-home-section="billing">{fr ? "Facturation" : "الفوترة"}</h2>}
       {(showUnpaid || showUnbilled) && <article className="pilot-kpi pilot-billing" data-kpi="collect" aria-label={fr ? "Facturation" : "الفوترة"}>
         {showUnbilled && <KpiCard as="section" className="pilot-billing-side" data-billing="unbilled" data-status={unbilled && (unbilled.count > 0 || unbilled.amount > 0) ? "pending" : !unbilledIncomplete && unbilled?.count === 0 && unbilled.amount === 0 ? "clear" : "unknown"} aria-labelledby="pilot-kpi-unbilled">
           <h3 id="pilot-kpi-unbilled"><span className="pilot-kpi-icon" aria-hidden="true"><FileClock className="pilot-status-default" size={20} /><CircleCheck className="pilot-status-check" size={20} /></span><span className="pilot-kpi-title">{fr ? "À facturer" : "للفوترة"}</span></h3>
