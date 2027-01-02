@@ -61,11 +61,22 @@
     outline-offset: 2px;
   }
 
+  /* Le parking remplace la surface et le filet décoratif de l’ancienne carte. */
+  & .pilot-kpis > .parking-overview {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  & .pilot-kpis > .parking-overview::before { content: none; }
+  & .parking-row > .parking-bay { border-radius: 0; }
+  & .parking-board button:focus-visible { outline-color: var(--parking-white); outline-offset: -4px; }
+
   /* ---------- Cartes ---------- */
   & :is(.command-hero, .operational-inbox, .dispatch-ticket, .gantt,
     .finance-mini:not(.finance-mini-mobile) > .finance-performance,
     .finance-mini:not(.finance-mini-mobile) > .finance-analysis,
-    .pilot-kpis .pilot-kpi[data-kpi]:not(.pilot-billing), .pilot-kpis .pilot-billing-side) {
+    .pilot-kpis .pilot-kpi[data-kpi]:not(.pilot-billing, .parking-overview), .pilot-kpis .pilot-billing-side) {
     border: 1px solid var(--aurora-line);
     border-radius: var(--r-card);
     background: var(--aurora-card);
@@ -174,9 +185,9 @@
   & .shift-movement strong { color: var(--aurora-text); font-size: 14px; font-weight: 700; }
   & .shift-heading .shift-movement-icon { width: auto; height: auto; background: none; color: var(--aurora-muted); }
   & .shift-heading .shift-refresh { width: 40px; padding: 0; }
-  & .shift-heading .shift-create { border-color: transparent; background: var(--aurora-indigo); color: #fff; font-weight: 600; box-shadow: var(--aurora-shadow-cta); }
-  & .shift-heading .shift-create:enabled:hover { border-color: transparent; background: var(--aurora-indigo-hover); }
-  & .shift-heading .shift-create:enabled:active { background: var(--aurora-indigo-press); }
+  & .shift-heading .shift-create { border-color: transparent; background: var(--aurora-cta); color: #fff; font-weight: 600; box-shadow: var(--aurora-shadow-cta); }
+  & .shift-heading .shift-create:enabled:hover { border-color: transparent; background: var(--aurora-cta-hover); }
+  & .shift-heading .shift-create:enabled:active { background: var(--aurora-cta-press); }
 
   /* Photo facultative : à droite, fondue vers le texte. */
   & .hero-photo {
@@ -233,7 +244,7 @@
   /* ---------- Indicateurs ---------- */
   & .pilot-kpis { gap: 16px; align-items: stretch; }
   & .pilot-kpis .pilot-billing[data-kpi="collect"] { gap: 16px; }
-  & .pilot-kpis :is(.pilot-kpi[data-kpi]:not(.pilot-billing), .pilot-billing-side) { min-height: 0; padding: var(--pad); }
+  & .pilot-kpis :is(.pilot-kpi[data-kpi]:not(.pilot-billing, .parking-overview), .pilot-billing-side) { min-height: 0; padding: var(--pad); }
   & .pilot-kpis .pilot-kpi-card h3 { gap: 10px; color: var(--aurora-text); font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: 0; }
   & .pilot-kpis .pilot-kpi-value { color: var(--aurora-text); font-size: 28px; font-weight: 700; line-height: 36px; letter-spacing: -.025em; font-variant-numeric: lining-nums tabular-nums; }
   & .pilot-kpis .pilot-kpi-card h3 { min-height: 32px; }
@@ -374,8 +385,8 @@
   & .pilot-kpis [data-kpi="revenue"] .finance-mobile-disclosure { color: var(--revenue-series); }
   & .pilot-revenue-empty { display: grid; flex: 1; justify-items: start; align-content: center; gap: 8px; margin-block: 16px 8px; color: var(--aurora-text); font-size: 14px; font-weight: 600; }
   & .pilot-revenue-empty small { display: block; margin-block-start: 2px; color: var(--aurora-muted); font-size: 13px; font-weight: 500; }
-  & .pilot-revenue-empty button { min-height: 36px; padding: 0 12px; border-radius: var(--r-ctl); background: var(--aurora-indigo); color: #fff; font-size: 13px; font-weight: 600; }
-  & .pilot-revenue-empty button:hover { background: var(--aurora-indigo-hover); }
+  & .pilot-revenue-empty button { min-height: 36px; padding: 0 12px; border-radius: var(--r-ctl); background: var(--aurora-cta); color: #fff; font-size: 13px; font-weight: 600; }
+  & .pilot-revenue-empty button:hover { background: var(--aurora-cta-hover); }
 
   /* ---------- Actions prioritaires ---------- */
   & .shift-grid-primary { gap: 16px; align-items: stretch; }
@@ -443,9 +454,9 @@
   & .dispatch-ticket-balance[data-clear] :is(dt, dd) { color: var(--status-success-ink); }
   & .dispatch-ticket-actions a, & .dispatch-ticket-pager button { border: 1px solid var(--aurora-line); border-radius: var(--r-ctl); background: var(--aurora-card); box-shadow: var(--aurora-shadow); }
   & .dispatch-ticket-actions a:hover, & .dispatch-ticket-pager button:not([aria-disabled="true"]):hover { border-color: var(--aurora-line-strong); background: var(--aurora-inset); }
-  & .dispatch-reservation-action { min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-ctl); background: var(--aurora-indigo); color: #fff; font-size: 14px; font-weight: 600; box-shadow: var(--aurora-shadow-cta); }
-  & .dispatch-reservation-action:hover { background: var(--aurora-indigo-hover); }
-  & .dispatch-reservation-action:active { background: var(--aurora-indigo-press); }
+  & .dispatch-reservation-action { min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-ctl); background: var(--aurora-cta); color: #fff; font-size: 14px; font-weight: 600; box-shadow: var(--aurora-shadow-cta); }
+  & .dispatch-reservation-action:hover { background: var(--aurora-cta-hover); }
+  & .dispatch-reservation-action:active { background: var(--aurora-cta-press); }
   & .dispatch-ticket-empty { display: grid; justify-items: start; gap: 4px; padding: 0; text-align: start; }
   & .dispatch-ticket-empty > svg { display: none; }
   & .dispatch-ticket-empty > strong { font-size: 14px; font-weight: 600; }
@@ -698,36 +709,6 @@
     & .pilot-kpis .pilot-kpi-heading { min-height: 32px; gap: 5px; }
     & .pilot-kpis .pilot-kpi-heading h3 { flex: 1; gap: 10px; min-width: 0; font-size: 16px; }
     & .pilot-kpis .pilot-kpi-heading .pilot-kpi-info { width: 28px; min-width: 28px; height: 32px; min-height: 32px; padding: 0; }
-    & .pilot-kpis > .pilot-kpi-card[data-kpi="available"] {
-      isolation: isolate;
-      min-height: 130px;
-      padding: 13px var(--pad) 6px;
-      gap: 3px;
-      background:
-        linear-gradient(90deg, var(--aurora-card) 51%, color-mix(in srgb, var(--aurora-card) 32%, transparent) 100%),
-        url("/cockpit/fleet/suv-white-side.webp") right -19px center / 48% auto no-repeat,
-        linear-gradient(128deg, var(--aurora-card) 55%, var(--aurora-blue-soft));
-    }
-    & .pilot-kpis > .pilot-kpi-card[data-kpi="available"]:dir(rtl) {
-      background-image:
-        linear-gradient(270deg, var(--aurora-card) 51%, color-mix(in srgb, var(--aurora-card) 32%, transparent) 100%),
-        url("/cockpit/fleet/suv-white-side.webp"),
-        linear-gradient(232deg, var(--aurora-card) 55%, var(--aurora-blue-soft));
-      background-position: center, left -19px center, center;
-    }
-    & .pilot-kpis > [data-kpi="available"] h3 {
-      min-height: 24px;
-      padding-inline-start: var(--reference-inline-indent);
-      font-size: clamp(13px, 3.55vw, 17px);
-    }
-    & .pilot-kpis > [data-kpi="available"] h3 .pilot-kpi-icon { position: absolute; inset-inline-start: 0; inset-block-start: 5px; }
-    & .reference-operational {
-      display: inline-flex; align-items: center; gap: 5px; align-self: end;
-      position: absolute; inset-block-start: 6px; inset-inline-end: 9px;
-      border-radius: 99px; padding: 2px 6px; background: var(--status-success-soft);
-      color: var(--status-success-ink); font-size: 10px; line-height: 1.2; font-weight: 650;
-    }
-    & .reference-operational::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--status-success); }
     & .pilot-kpis .pilot-fleet-stage { padding-inline-start: var(--reference-inline-indent); margin: 0; }
     & .pilot-kpis .pilot-fleet-reading .pilot-kpi-value { font-size: 32px; line-height: 1; }
     & .pilot-kpis .pilot-fleet-reading .pilot-kpi-of { font-size: 18px; }
@@ -798,23 +779,6 @@
       border-radius: 99px; padding: 0 8px; height: 32px; color: var(--kpi-feature-text); font-size: 12px;
     }
 
-    & .pilot-kpis > .pilot-kpi-card.reference-reservations { min-height: 184px; padding: 5px var(--pad) 5px; gap: 2px; }
-    & .reference-reservations .pilot-kpi-heading { margin-block-end: -4px; }
-    & .reference-reservations .pilot-kpi-icon { width: 32px; height: 32px; }
-    & .reference-reservations .finance-period-mobile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 0; padding: 0; gap: 2px; background: transparent; }
-    & .pilot-kpis .reference-reservations .finance-period-mobile > button { min-height: 36px; border: 6px solid transparent; border-inline: 0; border-radius: 99px; background: var(--aurora-inset) padding-box; padding-inline: 2px; }
-    & .reference-reservations .finance-period-mobile > button[aria-pressed="false"] { color: var(--reference-meta); }
-    & .reference-reservations .finance-period-mobile > button[aria-pressed="true"] { background: var(--aurora-selected) padding-box; box-shadow: none; }
-    & .reference-reservation-reading { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin: 0; color: var(--aurora-text); font-size: 13px; }
-    & .reference-reservation-reading bdi { font-size: 34px; font-weight: 750; line-height: 1; letter-spacing: -.04em; }
-    & .reference-reservation-chart { display: grid; gap: 2px; color: var(--reference-meta); font-size: 10px; line-height: 13px; }
-    & .reference-reservation-chart .revenue-trace { color: var(--aurora-series); }
-    & .reference-reservation-chart .revenue-plot { height: 44px; }
-    & .reference-reservation-chart .revenue-stroke { stroke: var(--revenue-line-paint); stroke-width: 2px; }
-    & .reference-reservation-chart :is(.revenue-grid, .revenue-trace-caption) { display: none; }
-    & .reference-reservation-chart .revenue-marker { background: currentColor; border-color: var(--aurora-card); box-shadow: 0 0 0 1px currentColor; }
-    & .reference-reservation-chart .revenue-tooltip { background: var(--aurora-card); color: var(--aurora-text); }
-
     & .shift-grid-primary { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     & .shift-grid-primary > :is(.operational-inbox, .dispatch-ticket-shell) { grid-area: auto; order: 0; }
     & .operational-inbox[data-status="clear"] { position: relative; min-height: 60px; padding: 7px var(--pad); background: radial-gradient(ellipse at 115% 135%, var(--status-warning-soft), transparent 51%), var(--aurora-inset); }
@@ -850,10 +814,6 @@
       & .pilot-kpis [data-kpi="revenue"] .reference-new:hover {
         background: color-mix(in srgb, var(--revenue-series) 12%, var(--kpi-feature-surface));
       }
-      & .reference-reservations .finance-period-mobile > button[aria-pressed="false"]:hover {
-        background: var(--aurora-selected) padding-box;
-        color: var(--aurora-link);
-      }
       & .dispatch-ticket[data-clear] .dispatch-agenda-trigger:hover {
         background: color-mix(in srgb, var(--aurora-selected) 84%, var(--aurora-link));
       }
@@ -865,9 +825,6 @@
     @media (max-width: 355px) {
       --reference-inline-indent: 43px;
 
-      & .pilot-kpis > [data-kpi="available"] h3 { padding-inline-end: 68px; line-height: 1.2; overflow-wrap: normal; }
-      & .pilot-kpis > [data-kpi="available"] h3 .pilot-kpi-icon { width: 32px; height: 32px; }
-      & .reference-operational { font-size: 9px; }
       & .pilot-kpis .pilot-fleet-reading > p:last-child { font-size: 10px; }
       & .pilot-kpis .pilot-fleet-summary > span + span { padding-inline-start: 4px; }
       & .pilot-kpis .pilot-fleet-summary svg { width: 13px; height: 13px; }
@@ -881,3 +838,428 @@
 
   }
 }
+
+/* Parking de la flotte — réservé à la carte de l’Accueil. */
+.parking-board {
+  --parking-white: #fff;
+  --parking-secondary: #e4e2ff;
+  --parking-mid: #4036c4;
+  --parking-lines: rgb(255 255 255 / .5);
+  --parking-amber: #fbbf24;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 28px;
+  background: radial-gradient(120% 75% at 90% 0%, #6258f5 0%, var(--parking-mid) 45%, #241d6e 100%);
+  box-shadow: 0 14px 30px rgb(55 45 180 / .3);
+  color: var(--parking-white);
+}
+
+.parking-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.pilot-kpi.parking-overview .parking-title {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.parking-badge {
+  flex: none;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--parking-white);
+  color: #2a2380;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.parking-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 11px;
+  margin: 0;
+  color: var(--parking-secondary);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.parking-reading bdi {
+  color: var(--parking-white);
+  font-size: 64px;
+  font-weight: 850;
+  line-height: .9;
+  letter-spacing: -.055em;
+}
+
+.parking-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  block-size: 96px;
+  border-inline-end: 2px solid var(--parking-lines);
+}
+
+.parking-row:first-child { border-block-start: 2px solid var(--parking-lines); }
+.parking-row:last-child { border-block-end: 2px solid var(--parking-lines); }
+
+.parking-row + .parking-row { margin-block-start: 22px; }
+.parking-row + .parking-row::before {
+  position: absolute;
+  inset-block-start: -12px;
+  inset-inline: 0 -2px;
+  border-block-start: 2px dashed rgb(255 255 255 / .35);
+  content: "";
+}
+
+.parking-row > .parking-bay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-inline-size: 0;
+  padding: 8px 0 0;
+  border: 0;
+  border-inline-start: 2px solid var(--parking-lines);
+  background: none;
+  color: var(--parking-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.parking-bay[data-status="available"] { color: #a7f3d0; }
+.parking-bay[data-status="maintenance"] { color: #fcd34d; }
+.parking-bay[data-status="maintenance"] > span:last-child { letter-spacing: -.02em; }
+
+.parking-car {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 58px;
+  border: 2px dashed var(--parking-lines);
+  border-radius: 13px 13px 9px 9px;
+  color: var(--parking-white);
+}
+
+[data-status="available"] > .parking-car,
+[data-status="maintenance"] > .parking-car { border: 0; background: var(--parking-white); }
+
+[data-status="maintenance"] > .parking-car { background: var(--parking-amber); color: #3b2a00; }
+
+[data-status="available"] > .parking-car::before {
+  position: absolute;
+  inset: 17px -4px auto;
+  block-size: 6px;
+  background: linear-gradient(to right, var(--parking-white) 4px, transparent 4px calc(100% - 4px), var(--parking-white) calc(100% - 4px));
+  content: "";
+}
+
+.parking-windshield,
+.parking-rear-window {
+  position: absolute;
+  top: 14px;
+  inline-size: 24px;
+  block-size: 11px;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--parking-mid);
+}
+
+.parking-rear-window {
+  top: auto;
+  bottom: 8px;
+  inline-size: 22px;
+  block-size: 7px;
+  border-radius: 2px 2px 5px 5px;
+}
+
+.parking-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 6px 2px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / .12);
+}
+
+.parking-count {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-inline-size: 0;
+  min-block-size: 53px;
+  padding: 3px 1px;
+  border-radius: 12px;
+  color: var(--parking-secondary);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.parking-count bdi { color: var(--parking-white); font-size: 22px; font-weight: 800; line-height: 1; }
+.parking-count > span { display: flex; align-items: baseline; justify-content: center; gap: 4px; overflow-wrap: anywhere; }
+.parking-count i { inline-size: 7px; block-size: 7px; flex: none; border-radius: 50%; background: #c4b5fd; }
+.parking-count[data-status="available"] i { background: #4ade80; }
+.parking-count[data-status="maintenance"] i { background: var(--parking-amber); }
+
+.parking-fleet-link,
+.parking-extra-status button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  color: var(--parking-white);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.parking-extra-status { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.parking-overview-details {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 6px;
+  padding: 12px var(--pad);
+  border: 1px solid var(--aurora-line);
+  border-radius: var(--r-card);
+  background: var(--aurora-card);
+}
+
+@media (hover: hover) {
+  .parking-board button:hover { background-color: rgb(255 255 255 / .1); }
+}
+
+/* Réservations — compteur et route de l’Accueil. */
+#contenu-principal#contenu-principal .pilot-root.pilot-root.pilot-root[data-mobile-reference] .pilot-kpis > .pilot-kpi-card.reference-reservations[data-kpi="reservations"] {
+  --road-ink: #0b2540;
+  --road-muted: #55607a;
+  --road-active: #4036c4;
+  --road-surface: #201a57;
+  --road-mint: #a7f3d0;
+  --road-height: 112px;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--road-ink);
+  box-shadow: 0 14px 30px rgb(36 29 110 / .12);
+
+  &:hover { box-shadow: 0 14px 30px rgb(36 29 110 / .12); }
+  & .pilot-kpi-heading { min-height: 26px; }
+  & .pilot-kpi-heading h3 { min-height: 0; color: var(--road-ink); font-size: 17px; font-weight: 800; }
+  & .pilot-kpi-heading .pilot-kpi-info {
+    display: grid; place-items: center; width: 44px; min-width: 44px; height: 44px;
+    color: var(--road-muted); background: none; border: 0; margin: -8px -10px -8px 0;
+  }
+  & .finance-period-mobile {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    padding: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: #f1f0fb;
+  }
+  & .finance-period-mobile > button[type="button"] {
+    min-height: 36px;
+    height: 36px;
+    padding: 2px 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--road-muted);
+    font-size: 13px;
+    font-weight: 750;
+    box-shadow: none;
+  }
+  & .finance-period-mobile > button[aria-pressed="true"] { background: var(--road-active); color: #fff; }
+  & .finance-period-mobile > button[aria-pressed="false"]:hover { color: var(--road-active); }
+  & .road-segment { border-radius: 0; }
+  & .road-lane:first-child .road-segment { border-start-start-radius: 18px; border-end-start-radius: 18px; }
+  & .road-lane:last-child .road-segment { border-start-end-radius: 18px; border-end-end-radius: 18px; }
+  & .road-segment:focus-visible { outline-color: #fff; outline-offset: -4px; z-index: 2; }
+}
+
+.road-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px 12px;
+}
+
+.road-reservation-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--road-muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.road-reservation-count > span { max-inline-size: 10ch; }
+.road-reservation-count bdi { color: var(--road-ink); font-size: 52px; font-weight: 800; line-height: .95; letter-spacing: -.04em; }
+
+.road-odometer {
+  display: grid;
+  justify-items: end;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+  gap: 4px;
+  color: var(--road-muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.road-digits { display: flex; flex-wrap: wrap; justify-content: end; gap: 3px; }
+.road-digits > span {
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 38px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #120e3d, #3a31a8 50%, #120e3d);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.road-segments {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  margin-block-start: 22px;
+}
+
+.road-segments::before,
+.road-segments::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.road-segments::before {
+  inset: 0 0 auto;
+  block-size: var(--road-height);
+  border-radius: 18px;
+  background: var(--road-surface);
+}
+
+.road-segments::after {
+  inset: 8px 0 auto;
+  block-size: calc(var(--road-height) - 16px);
+  border-block: 2px solid rgb(255 255 255 / .35);
+  border-radius: 6px;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / .55) 0 4px, transparent 4px 6px) center / 100% 2px no-repeat;
+}
+
+.road-lane { min-inline-size: 0; text-align: center; }
+.road-segment {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: var(--road-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.road-segment[data-lit] { background: rgb(255 255 255 / .10); }
+.road-segment:hover, .road-segment[aria-expanded="true"] { background: rgb(255 255 255 / .18); }
+
+.road-amount {
+  position: absolute;
+  inset-block-start: -23px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: block;
+  padding: 3px 4px;
+  border-radius: 999px;
+  background: var(--road-mint);
+  color: #064c3c;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.road-amount:dir(rtl) { transform: translateX(50%); }
+.road-amount:dir(ltr) { inset-inline-start: auto; left: 50%; }
+
+.road-cars {
+  position: absolute;
+  inset: 12px 1px;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  place-items: center;
+}
+
+.road-car {
+  position: relative;
+  display: block;
+  inline-size: min(35px, 100%);
+  block-size: 20px;
+  border-radius: 5px 11px 11px 5px;
+  background: #fff;
+}
+
+.road-car::before, .road-car::after {
+  position: absolute;
+  inset-block: 4px;
+  background: var(--road-active);
+  content: "";
+}
+.road-car::before { inset-inline-start: 14%; inline-size: 13%; border-radius: 3px; }
+.road-car::after { inset-inline-end: 20%; inline-size: 23%; border-radius: 4px 8px 8px 4px; }
+
+.road-extra {
+  position: absolute;
+  inset: auto 0 1px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.road-date {
+  display: block;
+  margin-block-start: 7px;
+  color: var(--road-muted);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.road-date[data-lit] { color: var(--road-active); }
+.road-empty { margin: 8px 0 0; color: var(--road-muted); text-align: center; font-size: 13px; }
+
+.road-detail { max-inline-size: calc(100vw - 24px); font-size: 13px; }
+.road-detail h4 { font-weight: 750; }
+.road-detail p { margin-block-start: 4px; }
+.road-detail ul { max-block-size: 45dvh; overflow: auto; margin-block-start: 8px; }
+.road-detail li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding-block: 5px; border-block-start: 1px solid var(--aurora-line); }

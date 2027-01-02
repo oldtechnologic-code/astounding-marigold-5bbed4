@@ -485,6 +485,15 @@ export function buildDemoSnapshot(
       }
     : baseMovements;
 
+  const indicators = kpis(windows, Boolean(extreme), Boolean(empty));
+  const firstRevenueDay = jourCivilMaroc(windows.current.gte);
+  // The design fixture already has synthetic daily totals. Show a demo
+  // receipt for each nonzero day without changing the finance card's series.
+  const revenueReservations = (indicators.find(kpi => kpi.id === "revenue")?.spark ?? []).flatMap((amount, i) => {
+    const day = cleJour(ajouterJours(firstRevenueDay, i));
+    return amount ? [{ reference: `DEMO-${day}`, day, amount }] : [];
+  });
+
   return {
     source: "demo",
     warnings: flags.partial ? ["todayCounts.returns"] : [],
@@ -499,10 +508,12 @@ export function buildDemoSnapshot(
       agency: "Casablanca",
     },
     now: iso(now),
-    kpis: kpis(windows, Boolean(extreme), Boolean(empty)),
+    kpis: indicators,
+    revenueReservations,
     unbilledReservations: empty ? { amount: 0, count: 0 } : DEMO_UNBILLED,
     actions: allActions,
     fleet: FLEET,
+    parkingVehicles: DEMO_VEHICLES.map(({ id, plate, status }) => ({ id, plate, status })),
     planning: { days: planningDays(now), rows: planningRows() },
     movements: allMovements,
     notices: [],

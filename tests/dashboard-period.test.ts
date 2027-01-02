@@ -83,7 +83,8 @@ describe("Contrat de démonstration", () => {
       amounts.add(ttc.value);
       expect(ttc.compareLabel).toEqual(dashboardPeriod(now, key).compareLabel);
       expect(snapshot.period).toEqual(dashboardPeriod(now, key).period);
-      expect({ ...snapshot, period: month.period, kpis: snapshot.kpis.filter(k => k.id !== "revenue") })
+      expect(snapshot.revenueReservations?.reduce((sum, row) => sum + row.amount, 0)).toBe(ttc.value);
+      expect({ ...snapshot, period: month.period, revenueReservations: month.revenueReservations, kpis: snapshot.kpis.filter(k => k.id !== "revenue") })
         .toEqual({ ...month, kpis: month.kpis.filter(k => k.id !== "revenue") });
     }
     expect(amounts.size).toBe(3);

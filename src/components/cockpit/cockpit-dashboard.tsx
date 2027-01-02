@@ -981,6 +981,8 @@ export function CockpitDashboard({
         access={{ fleet: canNavigate("vehicles"), reservations: canNavigate("reservations"), invoices: canNavigate("invoices") }}
         onInvoices={canNavigate("invoices") ? () => onNavigate("invoices") : undefined}
         onFleetStatus={canNavigate("vehicles") ? onFleetStatus : undefined}
+        onOpenVehicle={id => onNavigate("vehicles", { kind: "vehicle", id })}
+        onOpenFleet={() => onNavigate("vehicles")}
         onAvailabilitySearch={onAvailabilitySearch}
         onNew={canNavigate("reservations") ? onNewReservation : undefined}
         onCollections={canNavigate("invoices") ? scope => onNavigate("invoices", { kind: "collections", scope }) : undefined}

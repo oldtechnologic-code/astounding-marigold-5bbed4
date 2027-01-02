@@ -44,8 +44,9 @@
   --status-danger-solid: #c9302f;
   /* Aplat de marque : résumé des formulaires. */
   --aurora-feature: var(--aurora-indigo);
-  --aurora-cta: var(--aurora-indigo);
-  --aurora-cta-hover: var(--aurora-indigo-hover);
+  --aurora-cta: #6A4CE2;
+  --aurora-cta-hover: color-mix(in srgb, var(--aurora-cta) 86%, var(--aurora-navy));
+  --aurora-cta-press: color-mix(in srgb, var(--aurora-cta) 74%, var(--aurora-navy));
   --aurora-shadow: 0 1px 2px rgb(20 26 38 / .05);
   --aurora-shadow-hover: 0 1px 2px rgb(20 26 38 / .06), 0 6px 16px -8px rgb(20 26 38 / .16);
   --aurora-shadow-cta: 0 1px 2px rgb(17 23 41 / .12), inset 0 1px 0 rgb(255 255 255 / .14);
@@ -185,22 +186,28 @@
 }
 
 /* ---------- Actions principales des autres modules ---------- */
-:root:root:is(.signature, .midnight, .dark) .dispatch-shell .dispatch-workspace .dispatch-module.dispatch-module button.bg-brand-solid,
-:root:root:is(.signature, .midnight, .dark) .workspace-register.workspace-register .workspace-header-actions > [data-slot="button"],
+:root:root:is(.signature, .midnight, .dark, .vivid) .dispatch-shell .dispatch-workspace .dispatch-module.dispatch-module button.bg-brand-solid,
+:root:root:is(.signature, .midnight, .dark, .vivid) :is(.dispatch-shell, body:has(.dispatch-shell) [data-slot="dialog-content"], body:has(.dispatch-shell) [data-slot="sheet-content"]) :is(button, a).bg-brand-solid,
+:root:root:is(.signature, .midnight, .dark, .vivid) .workspace-register.workspace-register .workspace-header-actions > [data-slot="button"],
+:root:root:is(.signature, .midnight, .dark, .vivid) .mobile-dock.mobile-dock .mobile-dock-create > span { background: var(--aurora-cta); color: #fff; }
+:root:root:is(.signature, .midnight, .dark, .vivid) .dispatch-shell .dispatch-workspace .dispatch-module.dispatch-module button.bg-brand-solid:not(:disabled):hover,
+:root:root:is(.signature, .midnight, .dark, .vivid) :is(.dispatch-shell, body:has(.dispatch-shell) [data-slot="dialog-content"], body:has(.dispatch-shell) [data-slot="sheet-content"]) :is(button, a).bg-brand-solid:not(:disabled):hover,
+:root:root:is(.signature, .midnight, .dark, .vivid) .workspace-register.workspace-register .workspace-header-actions > [data-slot="button"]:not(:disabled):hover,
+:root:root:is(.signature, .midnight, .dark, .vivid) .mobile-dock.mobile-dock .mobile-dock-create:hover > span { background: var(--aurora-cta-hover); color: #fff; }
+:root:root:is(.signature, .midnight, .dark, .vivid) .dispatch-shell .dispatch-workspace .dispatch-module.dispatch-module button.bg-brand-solid:not(:disabled):active,
+:root:root:is(.signature, .midnight, .dark, .vivid) :is(.dispatch-shell, body:has(.dispatch-shell) [data-slot="dialog-content"], body:has(.dispatch-shell) [data-slot="sheet-content"]) :is(button, a).bg-brand-solid:not(:disabled):active,
+:root:root:is(.signature, .midnight, .dark, .vivid) .workspace-register.workspace-register .workspace-header-actions > [data-slot="button"]:not(:disabled):active,
+:root:root:is(.signature, .midnight, .dark, .vivid) .mobile-dock.mobile-dock .mobile-dock-create:active > span { background: var(--aurora-cta-press); color: #fff; }
 :root:root:is(.signature, .midnight, .dark) .calendar-selected-date.calendar-selected-date[aria-current="date"],
-:root:root:is(.signature, .midnight, .dark) .mobile-create-list.mobile-create-list > button:first-child .mobile-create-icon,
-:root:root:is(.signature, .midnight, .dark) .mobile-dock.mobile-dock .mobile-dock-create > span { background: var(--aurora-indigo); color: #fff; }
-:root:root:is(.signature, .midnight, .dark) .dispatch-shell .dispatch-workspace .dispatch-module.dispatch-module button.bg-brand-solid:hover,
-:root:root:is(.signature, .midnight, .dark) .workspace-register.workspace-register .workspace-header-actions > [data-slot="button"]:hover { background: var(--aurora-indigo-hover); color: #fff; }
+:root:root:is(.signature, .midnight, .dark) .mobile-create-list.mobile-create-list > button:first-child .mobile-create-icon { background: var(--aurora-indigo); color: #fff; }
 :root:root:is(.signature, .midnight, .dark) .mobile-dock.mobile-dock .mobile-dock-item[aria-current="page"]::after,
 :root:root:is(.signature, .midnight, .dark) .fleet-filter-sheet [data-slot="slider-range"] { background: var(--aurora-indigo); }
 :root:root:is(.signature, .midnight, .dark) .mobile-sheet-list.mobile-sheet-list > button[aria-current="page"] > svg:first-child { color: var(--aurora-link); }
-:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) :is([data-slot="dialog-content"], [data-slot="sheet-content"]) button.bg-brand-solid { background: var(--aurora-indigo); color: #fff; }
-:root:root:is(.signature, .midnight, .dark) body:has(.dispatch-shell) :is([data-slot="dialog-content"], [data-slot="sheet-content"]) button.bg-brand-solid:hover { background: var(--aurora-indigo-hover); }
 :root:root.signature body:has(.dispatch-shell) [data-slot="dialog-content"]:where(:not([data-fleet-detail])) > [data-slot="dialog-header"] { border-inline-start-color: var(--aurora-indigo); }
 /* Barre du bas sur tablette : même bouton d'ajout que partout ailleurs. */
-:root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-indigo); color: #fff; }
-:root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock button:hover .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-indigo-hover); }
+:root:root:is(.signature, .midnight, .dark, .vivid) .dispatch-mobile-dock .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-cta); color: #fff; }
+:root:root:is(.signature, .midnight, .dark, .vivid) .dispatch-mobile-dock button:hover .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-cta-hover); }
+:root:root:is(.signature, .midnight, .dark, .vivid) .dispatch-mobile-dock button:active .dispatch-quick-action.dispatch-quick-action { background: var(--aurora-cta-press); }
 :root:root:is(.signature, .midnight, .dark) .dispatch-mobile-dock button[aria-current="page"] { color: var(--aurora-link); }
 
 /* Le dock reprend les rôles de la coque sans changer sa géométrie. */

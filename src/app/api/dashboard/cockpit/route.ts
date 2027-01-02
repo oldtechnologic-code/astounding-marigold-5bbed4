@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { requireUser } from "@/lib/api-auth";
 import { receivablesWhere, unbilledWhere } from "@/lib/cockpit/receivables";
 import { canAccess, PERMISSIONS } from "@/lib/permissions";
-import { ajouterJours, FUSEAU_MAROC, instantEnMaroc, jourCivilMaroc } from "@/lib/date-maroc";
+import { ajouterJours, cleJour, FUSEAU_MAROC, instantEnMaroc, jourCivilMaroc } from "@/lib/date-maroc";
 import type {
   ActionItemData, DashboardSnapshot, DashboardWarning, FleetSlice, KpiData, Locale, MovementRow, PlanningRow, SearchIndexEntry,
 } from "@/lib/cockpit/dashboard-types";
@@ -95,10 +95,8 @@ export async function GET(req: NextRequest) {
       return null;
     }
   }
-  const paidReservations = (createdAt: typeof current) => db.reservation.findMany({
-    where: { paymentStatus: { in: ["paid", "partial"] }, createdAt },
-    select: { createdAt: true, paymentStatus: true, paidAmount: true, totalTTC: true },
-  });
+  const paidWhere = (createdAt: typeof current) => ({ paymentStatus: { in: ["paid", "partial"] }, createdAt });
+  const revenueSelect = { createdAt: true, paymentStatus: true, paidAmount: true, totalTTC: true } as const;
 
   /* Les montants et leur courbe utilisent les mêmes réservations. Les
      lectures décoratives indépendantes sont placées en fin de Promise.all. */
@@ -119,8 +117,10 @@ export async function GET(req: NextRequest) {
         },
       }, orderBy: { plate: "asc" },
     })),
-    read(canReservations, ["kpis.revenue"], () => paidReservations(current)),
-    read(canReservations, ["kpis.revenue.delta"], () => paidReservations(reference)),
+    read(canReservations, ["kpis.revenue"], () => db.reservation.findMany({
+      where: paidWhere(current), select: { ...revenueSelect, reference: true },
+    })),
+    read(canReservations, ["kpis.revenue.delta"], () => db.reservation.findMany({ where: paidWhere(reference), select: revenueSelect })),
     read(canReservations, ["kpis.active"], () => db.reservation.count({ where: { status: "active" } })),
     read(canReservations, ["todayCounts.departures"], () => db.reservation.count({ where: departuresDue })),
     read(canReservations, ["todayCounts.returns"], () => db.reservation.count({ where: returnsDue })),
@@ -413,6 +413,10 @@ export async function GET(req: NextRequest) {
   const snapshot: DashboardSnapshot = {
     source: "live", user: { firstName, fullName, role, agency: agency?.trim() || "—" }, now: now.toISOString(),
     kpis, actions, fleet, planning: { days: planningDays(now), rows: planningRows }, movements: { departures, returns },
+    ...(vehicles !== null && { parkingVehicles: vehicles.map(({ id, plate, status }) => ({ id, plate, status })) }),
+    ...(amount !== null && { revenueReservations: amount.map(row => ({
+      reference: row.reference, day: cleJour(jourCivilMaroc(row.createdAt)), amount: reservationRevenue(row),
+    })) }),
     ...(nextReturn && { nextReturn }),
     todayCounts: { departures: departureCount, returns: returnCount }, notices: [], searchIndex, period,
     ...(unbilledReservations && { unbilledReservations }),

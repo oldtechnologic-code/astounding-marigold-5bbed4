@@ -109,6 +109,13 @@ export interface FleetSlice {
   tone: Tone;
 }
 
+/** Identité et statut courant issus de la lecture autorisée de la flotte. */
+export interface ParkingVehicle {
+  id: string;
+  plate: string;
+  status: string;
+}
+
 /** Barre du mini-Gantt (planning 7 jours). */
 export interface PlanningRow {
   id: string;
@@ -184,6 +191,13 @@ export type DashboardWarning =
   | `actions.${ActionKind}`
   | `movements.${"departures" | "returns" | "overdueReturns"}` | `todayCounts.${"departures" | "returns"}`;
 
+/** Dossier compté dans les encaissements de la période, par jour civil de création. */
+export interface RevenueReservation {
+  reference: string;
+  day: string;
+  amount: number;
+}
+
 export interface DashboardSnapshot {
   /** Ne jamais substituer le jeu de démonstration à une section live en échec. */
   source?: "demo" | "live";
@@ -195,6 +209,8 @@ export interface DashboardSnapshot {
   kpis: KpiData[];
   actions: ActionItemData[];
   fleet: FleetSlice[];
+  parkingVehicles?: ParkingVehicle[];
+  revenueReservations?: RevenueReservation[];
   planning: { days: PlanningDay[]; rows: PlanningRow[] };
   movements: { departures: MovementRow[]; returns: MovementRow[] };
   /** Premier retour actif prévu après aujourd’hui, distinct des mouvements du jour. */

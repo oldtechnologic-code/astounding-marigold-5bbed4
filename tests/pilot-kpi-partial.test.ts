@@ -30,7 +30,7 @@ it("ne présente pas un parc non autorisé comme vide", () => {
 it("annonce que le bouton ouvre les dossiers à facturer", () => {
   const html = renderToStaticMarkup(createElement(PilotKpis, { snapshot: buildDemoSnapshot(), lang: "fr", onBill: () => {} }));
   expect(html).toContain("Voir les 25 dossiers à facturer");
-  expect(html).toContain("Répartition du parc");
+  expect(html).toContain("Disponibilité de la flotte");
 });
 
 it("sépare le solde des factures émises du montant des dossiers à facturer", () => {
@@ -46,23 +46,21 @@ it("sépare le solde des factures émises du montant des dossiers à facturer", 
   expect(details).toMatch(/148(?:&nbsp;|\s)367/);
 });
 
-it.each([0, 1, 14, 50, 200])("affiche le fonds de flotte pour %s véhicules avec un DOM borné", count => {
-  const demo = buildDemoSnapshot();
-  const snapshot = { ...demo, fleet: demo.fleet.map(slice => ({
-    ...slice, count: slice.id === "available" ? count : 0,
-  })), kpis: demo.kpis.map(kpi => kpi.id === "available" ? { ...kpi, value: count } : kpi) };
-  const html = renderToStaticMarkup(createElement(PilotKpis, { snapshot, lang: "fr" }));
-  expect(html).toContain(`<span class="sr-only">${count}</span> <span class="sr-only">véhicules</span>`);
-  // Une place par véhicule tant que c'est lisible, puis une barre proportionnelle.
-  const bays = html.match(/class="fleet-bay"/g) ?? [];
-  if (count > 0 && count <= 28) {
-    expect(bays).toHaveLength(count);
-    return;
-  }
-  expect(bays).toHaveLength(0);
-  const visual = html.split('class="pilot-fleet-visual"')[1].split('class="pilot-fleet-summary"')[0];
-  expect(visual.match(/flex-grow:/g) ?? []).toHaveLength(count > 0 ? 1 : 0);
-});
+it.each([[0, 8], [1, 8], [8, 8], [9, 12], [12, 12], [14, 12], [200, 12]])(
+  "affiche le parking de %s véhicules dans %s places", (count, capacity) => {
+    const snapshot = buildDemoSnapshot();
+    snapshot.parkingVehicles = Array.from({ length: count }, (_, i) => ({
+      id: String(i).padStart(3, "0"), plate: `${i}-A-1`, status: "available",
+    }));
+    const html = renderToStaticMarkup(createElement(PilotKpis, {
+      snapshot, lang: "fr", onOpenVehicle: () => {}, onOpenFleet: () => {},
+    }));
+    expect(html.match(/class="parking-bay"/g)).toHaveLength(capacity);
+    expect(html.match(/<button type="button" class="parking-bay"/g) ?? []).toHaveLength(Math.min(count, 12));
+    expect(html.includes("Voir toute la flotte")).toBe(count > 12);
+    if (count) expect(html).toContain('aria-label="0-A-1 · Disponible"');
+  },
+);
 
 it("ne crée pas de montant impayé ou d'action de facturation sans données ou droit", () => {
   const demo = buildDemoSnapshot();
